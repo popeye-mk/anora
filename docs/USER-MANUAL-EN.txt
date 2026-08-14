@@ -1,0 +1,348 @@
+====================================================
+  Anora — User Manual (English)
+  Version: April 2026
+====================================================
+
+TABLE OF CONTENTS
+-----------------
+1. What Is Anora?
+2. How to Start Anora (PC)
+3. How to Start Anora (Phone)
+4. First Time Setup
+5. All Commands & Features
+6. Tips & Tricks
+7. Troubleshooting
+8. Project Progress
+
+====================================================
+1. WHAT IS ANORA?
+====================================================
+
+Anora is your personal AI assistant.
+She runs locally on your PC, uses a local LLM (Ollama),
+and speaks English, Dutch, and French.
+
+She can:
+- Remember things you tell her
+- Manage tasks, reminders, and notes
+- Answer questions using local AI + web search
+- Search and summarize your documents
+- Tell you the weather, news, and Belgian info
+- Open apps and websites for you
+- Tell jokes, stories, and flip coins
+- Work from your phone via the Android app
+
+All your data stays on YOUR machine. Nothing goes to the cloud.
+
+====================================================
+2. HOW TO START ANORA (PC - Desktop)
+====================================================
+
+OPTION A — Desktop Shortcut (recommended)
+  Double-click the "Anora" shortcut on your Desktop.
+  This runs: V:\jarvis\Start-Anora.ps1
+  It starts Ollama + the web console automatically.
+
+OPTION B — PowerShell
+  1. Open PowerShell
+  2. Type:
+       cd V:\jarvis
+       .\Start-Anora.ps1
+  3. Anora opens in your browser at https://127.0.0.1:8787
+
+OPTION C — Python directly (no GUI)
+  1. Open PowerShell
+  2. Type:
+       cd V:\jarvis
+       .\.venv\Scripts\python.exe anora.py
+  3. Type commands in the terminal window.
+
+WHAT HAPPENS ON STARTUP:
+  - Ollama (local AI engine) starts automatically
+  - The Anora server starts on port 8787
+  - Your default browser opens the Anora web console
+  - You can type or speak to Anora
+
+====================================================
+3. HOW TO START ANORA (PHONE - Android)
+====================================================
+
+The phone app connects to your PC over your local network (WiFi).
+Your PC must be running Anora for the phone app to work.
+
+FIRST TIME SETUP:
+  1. Make sure Anora is running on your PC (see section 2).
+  2. Install the APK from: V:\anora app\Anora.apk
+     - Connect phone via USB cable → copy APK → install
+     - Or share via WhatsApp/Telegram/Google Drive
+  3. Open the Anora app on your phone.
+  4. On the Pairing Screen, enter:
+     - Server address: https://<your-pc-ip>:8787
+       (find your PC IP by asking Anora: "what is my ip")
+     - PIN: your Anora PIN (set in data\anora_config.json)
+  5. Tap "Connect" — the app gets an auth token.
+  6. You can now chat with Anora from your phone.
+
+REQUIREMENTS:
+  - Phone and PC must be on the same WiFi network
+  - PC must be running Anora (server mode)
+  - Android 8.0 or newer
+
+XIAOMI / MIUI USERS:
+  Xiaomi phones block APK installs by default, even after
+  enabling "Install from unknown sources". Extra steps:
+  1. Go to Settings → Additional settings → Developer options
+     (tap MIUI version 7× to unlock Developer options first)
+  2. Enable "Install via USB"
+  3. Enable "USB debugging"
+  4. When installing the APK, MIUI may show a warning —
+     tap "Install anyway" or check "Allow from this source"
+  5. Some MIUI versions require an active internet connection
+     to verify the APK — connect to WiFi before installing
+
+====================================================
+4. FIRST TIME SETUP
+====================================================
+
+LANGUAGE:
+  Type: "set language to dutch" (or english / french)
+  Anora remembers your preference.
+
+TEACH ANORA ABOUT YOU:
+  Type: "learn my_name=Alice"
+  Type: "learn city=Brussels"
+  Type: "learn that I work at Syntra"
+  Anora will remember these facts.
+
+LOCATION (for weather):
+  Type: "location on"
+  Type: "where am i" (to verify)
+
+====================================================
+5. ALL COMMANDS & FEATURES
+====================================================
+
+----- HELP -----
+  help                    Show all available commands
+  status                  Show Anora system status
+
+----- CONVERSATION -----
+  history                 Show last 10 conversation turns
+  repeat                  Repeat the last answer
+  set language to dutch   Switch language (english/dutch/french)
+
+----- MEMORY & LEARNING -----
+  remember X=Y            Save a fact temporarily (needs approval)
+  learn X=Y               Learn a fact permanently
+  learn that ...          Teach in natural language
+  recall X                Recall a learned fact
+  what do you know        Show all known facts
+  what do you know about X  Search memory for topic X
+  forget X                Remove a fact from memory
+  who am i                Show what Anora knows about you
+  export memory           Export all facts to a file
+  clear memory            Erase all facts (asks confirmation)
+  autolearn               Toggle auto-learning mode
+  correct                 Correct a wrong fact
+
+----- APPROVAL -----
+  pending                 Show facts waiting for approval
+  approve 1               Approve pending fact #1
+  reject 1                Reject pending fact #1
+  clean pending           Auto-clean risky pending facts
+
+----- NOTES -----
+  note Buy groceries      Create a new note
+  notes                   List your notes
+  summarize 1             Read note #1
+  search notes groceries  Find notes by keyword
+  delete note 1           Delete note #1
+
+----- TASKS -----
+  add task Fix the sink    Add a task
+  tasks                    Show pending tasks
+  tasks all                Show all tasks including done
+  done 1                   Mark task #1 complete
+  delete task 1            Delete task #1
+  clear completed          Remove all completed tasks
+
+----- REMINDERS -----
+  remind 15:30 lunch       Set reminder at 15:30
+  remind in 10 minutes X   Set relative reminder
+  reminders                List active reminders
+  delete reminder 1        Delete reminder #1
+
+----- ENTERTAINMENT -----
+  joke                    Tell a random joke
+  quote                   Inspirational quote
+  story                   Tell a short story
+  dice d6                 Roll a 6-sided die
+  dice 2d20               Roll two 20-sided dice
+  flip                    Flip a coin (heads/tails)
+
+----- TIME & DATE -----
+  time                    Current time
+  date                    Today's date
+  timer 30                Set 30-second timer
+  timer 30 pasta          Timer with label
+  stopwatch start         Start stopwatch
+  stopwatch stop          Stop and show elapsed time
+
+----- INFORMATION -----
+  ask How far is the moon?   Ask a general question
+  define serendipity         Dictionary definition
+  news                       Top headlines
+  news technology            News by topic
+  wiki Albert Einstein       Wikipedia lookup
+  why                        Explain last answer's reasoning
+
+----- CALCULATOR -----
+  calc 2+2                 Calculate math
+  convert 100 km to miles  Unit conversion
+
+----- WEB & APPS -----
+  open youtube              Open YouTube
+  open notepad              Open Notepad
+  open gmail.com            Open a website
+  search best restaurants   Google search
+  youtube funny cats        YouTube search
+
+----- MUSIC -----
+  spotify                  Open Spotify
+  play spotify Adele       Search Spotify for Adele
+  play music jazz          Play jazz radio stream
+
+----- LOCATION & WEATHER -----
+  location on              Enable location access
+  location off             Disable location access
+  where am i               Show current location
+  weather                  Weather for your city
+  weather London           Weather for specific city
+
+----- BELGIUM -----
+  belgium taxes             Belgian tax info
+  belgium doctor            How to book a GP
+  belgium transport         Public transport info
+  belgium pharmacy          Find duty pharmacy
+  belgium holidays          Public holidays
+  belgium ebox              eBox digital mailbox
+
+----- DOCUMENTS & FILES -----
+  file search report.pdf    Find a file
+  summarize C:\doc.txt      Summarize a document
+
+----- VOICE & SOUND -----
+  mute                     Mute Anora's voice
+  unmute                   Unmute voice
+  volume up                Increase system volume
+  volume down              Decrease system volume
+
+----- SYSTEM -----
+  sysinfo                  PC specs (OS, CPU, RAM)
+  ping google.com          Ping a host
+  ip                       Show your IP address
+  speedtest                Internet speed test
+  doctor                   Health diagnostics
+  voice diagnostics        TTS voice check
+  security test            Test security email alert
+
+====================================================
+6. TIPS & TRICKS
+====================================================
+
+- Use natural language — you don't need exact keywords.
+  "What time is it?" works just as well as "time".
+
+- Anora remembers context. Ask follow-up questions:
+  "Tell me about taxes" → "When is the deadline?"
+
+- Mix languages if comfortable. Anora handles EN/NL/FR.
+
+- Your first conversation? Start with "hello" or "help".
+
+- Use "why" after any answer to see Anora's reasoning.
+
+- Use "what do you know about X" for deep memory search.
+
+- Use "learn that ..." for natural teaching:
+  "learn that my favorite color is blue"
+
+====================================================
+7. TROUBLESHOOTING
+====================================================
+
+PROBLEM: Anora doesn't start
+  - Check PowerShell is open as normal user (not admin)
+  - Run: cd V:\jarvis; .\Start-Anora.ps1
+  - Check if Python is available: .\.venv\Scripts\python.exe --version
+
+PROBLEM: "Ollama not found"
+  - Ollama should be at V:\jarvis\OllamaApp\ollama.exe
+  - If not found, Anora still works but uses web fallback
+
+PROBLEM: Phone app can't connect
+  - Make sure Anora is running on PC first
+  - Make sure phone and PC are on same WiFi
+  - Check PC IP: type "ip" in Anora
+  - Check firewall allows port 8787
+  - Try: https://<pc-ip>:8787 in phone browser first
+
+PROBLEM: Voice not working
+  - Type "voice diagnostics" to check TTS setup
+  - Make sure speakers/headphones are connected
+  - Try "unmute" in case Anora is muted
+
+PROBLEM: Weather not showing
+  - Type "location on" to enable location
+  - Type "where am i" to verify location
+
+RUNNING TESTS (for developers):
+  cd V:\jarvis
+  .\.venv\Scripts\python.exe -m pytest tests\ -x
+
+====================================================
+8. PROJECT PROGRESS
+====================================================
+
+Anora Development Phases — Status as of April 2026:
+
+  REFACTORING (Phases 1-10)          ✅ ALL COMPLETE
+    Code extracted into modules, all tests passing.
+
+  PHASE 1 — PROACTIVE BEHAVIOR       ✅ COMPLETE
+    Daily brief, proactive tips, mood detection,
+    context-aware greetings, birthday tracking.
+
+  PHASE 2 — PERSONALITY & IDENTITY    ✅ COMPLETE
+    Personality traits, humor, empathy, conversation
+    style, small talk, identity consistency.
+
+  PHASE 3 — SMARTER ANSWERS           ✅ COMPLETE
+    Query understanding, answer verification,
+    multi-source fusion, caching, honesty scoring,
+    correction learning, answer feedback, teach mode.
+
+  PHASE 4 — KNOWLEDGE EXPANSION       ✅ COMPLETE
+    File search, document summarization, document Q&A,
+    multi-page web research, news RSS, credibility scoring.
+
+  PHASE 5 — DEEPER MEMORY & REASONING ✅ COMPLETE
+    Knowledge graph (nodes, edges, queries),
+    chain-of-thought reasoning, inference from facts,
+    "why?" explanation support.
+
+  PHASE 6 — DESKTOP INTEGRATION       ⬜ NOT STARTED
+    System tray, global hotkey, clipboard integration,
+    desktop notifications for reminders, daily brief toast.
+
+  PHASE 7 — MULTI-USER SUPPORT        ⬜ NOT STARTED (optional)
+    Per-user memory, user management, role-based access.
+
+  ANDROID APP                          ✅ BUILT
+    APK at V:\anora app\Anora.apk
+    Connects to PC over WiFi (LAN).
+
+====================================================
+  END OF USER MANUAL
+  Questions? Type "help" in Anora!
+====================================================

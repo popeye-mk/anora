@@ -1,0 +1,727 @@
+====================================================
+  ANORA — RÉFÉRENCE DE VOCABULAIRE (FRANÇAIS)
+  Mis à jour: 2026-06-19 | Tous les mots-clés pour 195+ compétences
+====================================================
+
+Ce guide répertorie tous les mots-clés et phrases qu'Anora reconnaît
+en français. Utilisez ces mots pour activer les compétences. Anora
+comprend aussi les variations — pas besoin de mémoriser les mots exacts.
+
+
+====================================================
+  1. CONTRÔLE MAISON INTELLIGENTE
+====================================================
+
+MOTS-CLÉS:
+allume, allumer, éteins, eteins, éteindre, règle le thermostat,
+regle le thermostat, thermostat à, température à, est-ce que le,
+est-ce que la, lampe, lumière, cuisine, chambre, salon,
+quels appareils sont connectés
+
+COMMANDES D'EXEMPLE:
+- "Allume la cuisine"
+- "Éteins la chambre"
+- "Allumer le salon"
+- "Règle le thermostat à 21"
+- "Thermostat à 19 degrés"
+- "Température à 20"
+- "Est-ce que le salon est allumé?"
+- "Est-ce que la lampe est allumée?"
+
+
+====================================================
+  2. ROUTINES MAISON INTELLIGENTE
+====================================================
+
+MOTS-CLÉS:
+crée routine, créer routine, nouvelle routine, cree routine,
+creer routine, lance routine, lance la routine, exécute routine,
+execute routine, liste routines, mes routines, quelles routines,
+montre routines, affiche routines, supprime routine, efface routine
+
+COMMANDES D'EXEMPLE:
+- "Crée routine bonne nuit: éteindre salon, verrouiller porte"
+- "Lance routine bonne nuit"
+- "Liste routines"
+- "Supprime routine bonne nuit"
+
+
+====================================================
+  3. ADMINISTRATION RÉSEAU
+====================================================
+
+MOTS-CLÉS:
+qui est sur mon réseau, appareils réseau, scanner le réseau,
+analyser le réseau, identifier les appareils, quels appareils,
+analyse approfondie, identifier réseau, nommer appareil,
+renommer appareil, nom appareil, types d'appareils,
+montrer les appareils, quels appareils ai-je, appareils connus,
+nouveaux appareils, appareils inconnus, vérifier nouveaux appareils,
+bloquer, bloquer domaine, bloquer site, bloquer le site,
+bloque, bloque domaine, bloque site, bloque le site,
+débloquer, débloquer domaine, débloquer site, débloquer le site,
+statistiques dns, statut dns, combien de sites bloqués,
+vérifier menaces, connexions suspectes, menaces réseau,
+vérifier les menaces
+
+COMMANDES D'EXEMPLE:
+- "Qui est sur mon réseau?"
+- "Scanner le réseau"
+- "Identifier les appareils"
+- "Nommer appareil 192.168.1.23 Thermostat Cuisine"
+- "Nouveaux appareils?"
+- "Bloquer facebook.com"
+- "Débloquer facebook.com"
+- "Statistiques DNS"
+- "Combien de sites bloqués?"
+- "Vérifier menaces"
+
+
+====================================================
+  4. INTERNET & ALIMENTATION MONITORING
+====================================================
+
+MOTS-CLÉS:
+statut internet, est-ce que internet fonctionne, suis-je en ligne,
+statut connectivité, vérifier internet, internet est en panne,
+statut alimentation, statut batterie, statut onduleur,
+suis-je sur batterie, vérifier alimentation
+
+COMMANDES D'EXEMPLE:
+- "Statut internet"
+- "Est-ce que internet fonctionne?"
+- "Suis-je en ligne?"
+- "Statut alimentation"
+- "Statut batterie"
+- "Suis-je sur batterie?"
+
+
+====================================================
+  5. MÉMOIRE & APPRENTISSAGE
+====================================================
+
+MOTS-CLÉS:
+retiens, retiens que, apprends, apprends que, rappelle, que sais-tu,
+qui est, oublie, corrige, mémoire, montre la mémoire,
+exporte la mémoire, efface la mémoire, qu'as-tu appris,
+auto-apprentissage, active l'auto-apprentissage,
+que sais-tu de moi, que sais-tu sur moi, qui suis-je
+
+COMMANDES D'EXEMPLE:
+- "Retiens que mon anniversaire est le 5 mars"
+- "Retiens que Lucas est allergique aux arachides"
+- "Apprends que Bruxelles est la capitale de la Belgique"
+- "Que sais-tu sur Lucas?"
+- "Qui est mon médecin?"
+- "Corrige: mon anniversaire est en fait le 6 mars"
+- "Oublie mon mot de passe WiFi"
+- "Montre la mémoire"
+- "Exporte la mémoire"
+- "Qu'as-tu appris de moi?"
+- "Active l'auto-apprentissage"
+
+
+====================================================
+  6. SOINS & MÉDICAMENTS
+====================================================
+
+MOTS-CLÉS:
+ajouter médicament, ajouter medicament, nouveau médicament,
+rappel médicament, j'ai pris mes médicaments, j'ai pris mes medicaments,
+j'ai pris mes pilules, médicaments pris, medicaments pris,
+liste médicaments, liste medicaments, afficher médicaments,
+mes médicaments, quels médicaments je prends,
+statut médicament, statut medicament,
+est-ce que maman a pris ses médicaments, rapport médicament,
+supprimer médicament, supprimer medicament, retirer médicament,
+arrêter médicament, je suis tombé, je suis tombée,
+je ne peux pas me lever
+
+COMMANDES D'EXEMPLE:
+- "Ajouter médicament metformine à 8h et 20h"
+- "J'ai pris ma metformine"
+- "Quels médicaments je prends?"
+- "Est-ce que maman a pris ses médicaments?"
+- "Retirer metformine de mes médicaments"
+- "Je suis tombé"
+- "Je ne peux pas me lever"
+
+
+====================================================
+  7. SUIVI DE SANTÉ
+====================================================
+
+MOTS-CLÉS:
+ma tension est, tension artérielle, enregistrer signe vital,
+mon rythme cardiaque est, rythme cardiaque, ma température est,
+température corporelle, ma glycémie est, glycémie,
+tendance tension, historique tension, tendance poids, historique poids,
+tendance rythme cardiaque, comment est ma tension, comment est mon poids,
+je pèse, mon poids est, enregistrer poids,
+ajouter rendez-vous, nouveau rendez-vous, prendre rendez-vous,
+rendez-vous médecin, rendez-vous dentiste, prochain rendez-vous,
+prochains rendez-vous, quand est mon prochain rendez-vous,
+mes rendez-vous, afficher rendez-vous, prendre une pause,
+rappel de pause, rappelle-moi de faire une pause, faire une pause
+
+COMMANDES D'EXEMPLE:
+- "Ma tension est 130/85"
+- "Je pèse 78 kilos"
+- "Tendance tension artérielle?"
+- "Mon rythme cardiaque est 72"
+- "Médecin le 15 mars, apporter résultats sanguins"
+- "Mon prochain rendez-vous?"
+- "Rappelle-moi de faire une pause toutes les 2 heures"
+
+
+====================================================
+  8. URGENCE & SÉCURITÉ
+====================================================
+
+MOTS-CLÉS:
+je sens du gaz, fuite de gaz, il y a une fuite de gaz,
+il y a un incendie, incendie, au feu, la maison est en feu,
+quelqu'un est entré, intrus, cambriolage, il y a quelqu'un dans la maison,
+à l'aide, urgence médicale, appelez une ambulance, j'ai besoin d'aide,
+fuite d'eau, inondation, il y a une inondation, la cave est inondée,
+de l'eau sur le sol,
+définir contact d'urgence, ajouter contact d'urgence,
+lister contacts d'urgence, afficher contacts d'urgence,
+supprimer contact d'urgence,
+définir mot de panique, ajouter mot de panique,
+lister mots de panique, afficher mots de panique,
+supprimer mot de panique
+
+COMMANDES D'EXEMPLE:
+- "Je sens du gaz"
+- "Il y a un incendie"
+- "Quelqu'un est entré"
+- "Urgence médicale"
+- "Il y a une inondation"
+- "Mon contact d'urgence est Jan, jan@example.com"
+- "Liste contacts d'urgence"
+- "Définir mot de panique 'au secours' pour déclencher médical"
+
+
+====================================================
+  9. MODE GARDIEN
+====================================================
+
+MOTS-CLÉS:
+activer mode gardien, activer gardien, activer mode protection,
+mode gardien activer, désactiver mode gardien, désactiver gardien,
+desactiver mode gardien, mode gardien désactiver,
+statut mode gardien, statut gardien, mode gardien actif,
+qui est protégé, conseil de sécurité, conseil anti arnaque,
+astuce sécurité, conseil arnaque
+
+COMMANDES D'EXEMPLE:
+- "Activer mode gardien pour mamie: jan, jan@example.com"
+- "Désactiver mode gardien pour mamie"
+- "Statut mode gardien"
+- "Qui est protégé?"
+- "Conseil de sécurité"
+
+
+====================================================
+  10. TÂCHES & RAPPELS
+====================================================
+
+MOTS-CLÉS:
+ajoute tâche, tâche, todo, montre les tâches, liste les tâches,
+tâche terminée, tâche finie, supprime tâche, efface les tâches terminées,
+rappelle, rappelle-moi, rappel, montre les rappels, liste les rappels,
+annule rappel, supprime rappel
+
+COMMANDES D'EXEMPLE:
+- "Ajoute tâche faire les courses"
+- "Montre les tâches"
+- "Tâche terminée 1"
+- "Supprime tâche 3"
+- "Efface les tâches terminées"
+- "Rappelle-moi dans 5 minutes d'appeler maman"
+- "Rappelle-moi tous les jours à 9h prendre vitamines"
+- "Montre les rappels"
+- "Annule rappel 2"
+
+
+====================================================
+  11. NOTES
+====================================================
+
+MOTS-CLÉS:
+note, sauvegarde note, montre les notes, liste les notes,
+cherche notes, trouve notes, résumé note, supprime note
+
+COMMANDES D'EXEMPLE:
+- "Note réunion avec Jan sur le projet"
+- "Montre les notes"
+- "Cherche notes projet"
+- "Résumé note 3"
+- "Supprime note 5"
+
+
+====================================================
+  12. MACROS
+====================================================
+
+MOTS-CLÉS:
+crée macro, macro, lance macro, exécute macro, liste les macros,
+montre les macros, supprime macro
+
+COMMANDES D'EXEMPLE:
+- "Crée macro matin: heure, météo, tâches"
+- "Lance matin"
+- "Liste les macros"
+- "Supprime macro matin"
+
+
+====================================================
+  13. VIE PRIVÉE & COFFRE-FORT
+====================================================
+
+MOTS-CLÉS:
+statut de confidentialité, audit de confidentialité,
+stocker mon, chercher mon, quels documents ai-je, supprimer mon
+
+COMMANDES D'EXEMPLE:
+- "Statut de confidentialité"
+- "Audit de confidentialité"
+- "Stocker mon assurance incendie"
+- "Où est mon assurance incendie?"
+- "Quels documents ai-je?"
+
+
+====================================================
+  14. DÉTECTION D'ARNAQUES
+====================================================
+
+MOTS-CLÉS:
+est-ce une arnaque, vérifier ce message, est-ce du phishing,
+vérification arnaque, signaler arnaque, rapporter arnaque,
+alertes safeonweb, alertes arnaque safeonweb,
+dernières alertes arnaque, avertissements arnaque actuels,
+actualiser safeonweb, mettre à jour safeonweb,
+actualiser alertes arnaque
+
+COMMANDES D'EXEMPLE:
+- "Est-ce une arnaque action urgente cliquez ici kbc-secure.com"
+- "Signaler arnaque [texte du message]"
+- "Alertes safeonweb"
+- "Alertes safeonweb KBC"
+- "Actualiser safeonweb"
+
+
+====================================================
+  15. CONNAISSANCES BELGES
+====================================================
+
+MOTS-CLÉS:
+médecin, docteur, rendez-vous, consultation, mutualité,
+assurance maladie, remboursement, impôt, impôts, déclaration,
+tax-on-web, myminfin, spf finances, commune, mairie, adresse,
+enregistrement, domicile, identité, eID, passeport,
+train, bus, sncb, nmbs, de lijn, stib, mivb, tec, transport,
+pharmacie, pharmacie de garde, pharmacie de nuit,
+congé, congés, vacances, vacances scolaires, jour férié,
+ebox, e-box, boîte aux lettres numérique, itsme,
+logement, location, bail, emploi, travail, chômage,
+allocations, aide sociale, banque, finances,
+éducation, école, cybersécurité, Belgique, belge,
+collecte poubelles, PMC, contrat énergie
+
+COMMANDES D'EXEMPLE:
+- "J'habite à Beringen"
+- "Comment déclarer mes impôts?"
+- "Quand est la collecte des poubelles?"
+- "Pharmacie de garde 3500"
+- "Dates limites impôts"
+- "Vacances scolaires Flandre"
+- "Contrat énergie"
+- "Mon contrat d'énergie est bon?"
+
+
+====================================================
+  16. INFORMATION & CONNAISSANCES
+====================================================
+
+MOTS-CLÉS:
+qu'est-ce que, que sont, explique, parle-moi de, demande,
+définis, définition, signification, actualités, nouvelles,
+calculatrice, calculer, ollama, active ollama, désactive ollama,
+statut ollama, change de modèle, explique pourquoi
+
+COMMANDES D'EXEMPLE:
+- "Qu'est-ce que la photosynthèse?"
+- "Explique l'informatique quantique"
+- "Définis schadenfreude"
+- "Actualités"
+- "Calculatrice"
+- "Active ollama"
+- "Explique pourquoi le ciel est bleu"
+
+
+====================================================
+  17. DIVERTISSEMENT
+====================================================
+
+MOTS-CLÉS:
+blague, raconte une blague, drôle, citation, inspire, inspirant,
+histoire, raconte une histoire, dés, lance les dés, pile ou face
+
+COMMANDES D'EXEMPLE:
+- "Raconte une blague"
+- "Inspire-moi"
+- "Raconte une histoire"
+- "Lance les dés"
+- "Pile ou face"
+
+
+====================================================
+  18. HEURE & DATE
+====================================================
+
+MOTS-CLÉS:
+heure, quelle heure, horloge, date, aujourd'hui, quel jour,
+minuteur, minuterie, compte à rebours, chronomètre,
+start chronomètre, stop chronomètre
+
+COMMANDES D'EXEMPLE:
+- "Quelle heure est-il?"
+- "Quelle est la date?"
+- "Minuteur 10 minutes pâtes"
+- "Chronomètre start"
+- "Chronomètre stop"
+
+
+====================================================
+  19. LOCALISATION & MÉTÉO
+====================================================
+
+MOTS-CLÉS:
+localisation, où suis-je, gps, coordonnées, météo,
+prévisions, température, pluie, soleil, vent, humidité
+
+COMMANDES D'EXEMPLE:
+- "Où suis-je?"
+- "Quel temps fait-il?"
+- "Prévisions météo"
+
+
+====================================================
+  20. WEB & MÉDIAS
+====================================================
+
+MOTS-CLÉS:
+ouvre, naviguer, aller à, url, site web, cherche, google,
+wikipedia, wiki, youtube, vidéo, photos, google photos,
+spotify, joue, musique, stream, écoute
+
+COMMANDES D'EXEMPLE:
+- "Ouvre youtube.com"
+- "Cherche recettes de chocolat belge"
+- "Wikipedia Albert Einstein"
+- "YouTube chats drôles"
+- "Joue Spotify jazz"
+- "Joue musique"
+
+
+====================================================
+  21. SON & VOIX
+====================================================
+
+MOTS-CLÉS:
+muet, son, volume, volume plus, volume moins, plus fort,
+moins fort, haut-parleur, silencieux, muet système
+
+COMMANDES D'EXEMPLE:
+- "Muet"
+- "Son"
+- "Volume plus"
+- "Volume moins"
+- "Muet système"
+
+
+====================================================
+  22. DIAGNOSTICS SYSTÈME
+====================================================
+
+MOTS-CLÉS:
+statut, statut système, santé, docteur, vérification,
+diagnostics, diagnostics voix, test sécurité, alerte sécurité
+
+COMMANDES D'EXEMPLE:
+- "Statut"
+- "Docteur"
+- "Diagnostics voix"
+- "Test sécurité"
+
+
+====================================================
+  23. SYSTÈME & RÉSEAU
+====================================================
+
+MOTS-CLÉS:
+info système, information système, os, cpu, ram,
+utilisation mémoire, ping, connectivité, ip, adresse ip,
+quelle est mon ip, test de vitesse, débit, vitesse internet
+
+COMMANDES D'EXEMPLE:
+- "Info système"
+- "Ping google.com"
+- "Quelle est mon IP?"
+- "Test de vitesse"
+
+
+====================================================
+  24. CONVERSATION
+====================================================
+
+MOTS-CLÉS:
+historique de conversation, historique conversation,
+montre-moi l'historique de conversation, montre-moi l'historique,
+de quoi avons-nous parlé, répète, répète ça, repete, repete ca,
+peux-tu répéter, peux tu repeter, qu'est-ce que tu as dit,
+redis-moi, langue, langue vocale, change la langue,
+langue actuelle, changer de langue, définir la langue,
+règle mon ton, change mon ton, sois formel, sois décontracté,
+sois amical, règle mon expertise, change mon expertise,
+explique simplement, pour un débutant, explication technique,
+donne des détails
+
+COMMANDES D'EXEMPLE:
+- "Montre l'historique"
+- "Répète ça"
+- "Définis la langue en anglais"
+- "Définis la langue en néerlandais"
+- "Règle mon ton en formel"
+- "Règle mon expertise en débutant"
+
+
+====================================================
+  25. APPROBATION
+====================================================
+
+MOTS-CLÉS:
+en attente, montre en attente, approuve, accepte, rejette,
+refuse, nettoie en attente, approbation
+
+COMMANDES D'EXEMPLE:
+- "Montre en attente"
+- "Approuve 1"
+- "Rejette 2"
+- "Nettoie en attente"
+
+
+====================================================
+  26. PRESSE-PAPIERS
+====================================================
+
+MOTS-CLÉS:
+presse-papiers, résume presse-papiers, résume mon presse-papiers,
+qu'y a-t-il dans mon presse-papiers, lis le presse-papiers,
+sauvegarde presse-papiers, presse-papiers en notes
+
+COMMANDES D'EXEMPLE:
+- "Résume mon presse-papiers"
+- "Sauvegarde le presse-papiers en note"
+
+
+====================================================
+  27. DOCUMENTS
+====================================================
+
+MOTS-CLÉS:
+résume fichier, résumé fichier, résumé document, sommaire fichier,
+tldr, pdf, docx, pptx
+
+COMMANDES D'EXEMPLE:
+- "Résume fichier C:\rapport.pdf"
+- "Résumé fichier C:\notes.txt"
+
+
+====================================================
+  28. RECHERCHE DE FICHIERS
+====================================================
+
+MOTS-CLÉS:
+cherche fichier, trouve fichier, cherche fichiers, trouve fichiers,
+cherche documents, trouve document
+
+COMMANDES D'EXEMPLE:
+- "Cherche fichier budget"
+- "Cherche fichiers rapport"
+
+
+====================================================
+  29. ADMINISTRATION UTILISATEURS
+====================================================
+
+MOTS-CLÉS:
+utilisateurs, montre les utilisateurs, qui sont les utilisateurs,
+ajoute utilisateur, nouvel utilisateur, crée utilisateur,
+supprime utilisateur, définis pin, change pin, reset pin,
+permissions, permissions utilisateur, montre permissions,
+bloque utilisateur, suspends utilisateur, débloque utilisateur,
+active utilisateur
+
+COMMANDES D'EXEMPLE:
+- "Montre les utilisateurs"
+- "Ajoute utilisateur lucas"
+- "Supprime utilisateur lucas"
+- "Définis pin lucas 123456"
+- "Permissions lucas"
+- "Bloque utilisateur lucas"
+- "Débloque utilisateur lucas"
+
+
+====================================================
+  30. IMPORT DE CONNAISSANCES
+====================================================
+
+MOTS-CLÉS:
+importe, importe les téléchargements, importe fichiers,
+scan téléchargements
+
+COMMANDES D'EXEMPLE:
+- "Importe les téléchargements"
+
+
+====================================================
+  31. AUTO-ÉVOLUTION
+====================================================
+
+MOTS-CLÉS:
+vérifie ta santé, comment vas-tu en interne, santé interne,
+auto-contrôle, es-tu en bonne santé, vérifie-toi,
+diagnostique-toi, trouve tes problèmes, auto-diagnostic,
+lance un diagnostic, qu'est-ce qui ne va pas, cherche les problèmes,
+répare tes tests, répare-toi, auto-réparation, corrige-toi,
+réparation automatique, résous tes problèmes,
+construis-moi une compétence, crée une nouvelle compétence,
+nouvelle compétence, génère une compétence,
+je veux une compétence qui,
+confirme la compétence, oui construis-la, active la compétence,
+vérifie tes scores RAGAS, comment sont tes scores,
+scores d'évaluation, montre tes scores, scores de qualité,
+quelles compétences as-tu, liste tes compétences,
+montre tes compétences, tes compétences, toutes les compétences,
+quels agents as-tu, liste tes agents, montre tes agents,
+tes agents, tous les agents,
+montre ton historique de réparations, qu'as-tu réparé,
+historique de réparations, tes réparations, réparations récentes,
+reconstruis ton index, rafraîchis tes connaissances,
+mets à jour ton index, réindexe-toi,
+lancer cycle évolution, évolue maintenant, améliore-toi maintenant,
+cycle nocturne maintenant, lancer l'évolution,
+qu'as-tu fait cette nuit, rapport évolution,
+qu'as-tu réparé cette nuit, rapport nocturne,
+qu'as-tu amélioré, statut évolution,
+implémenter étape, commencer étape, construire étape,
+faire étape, travailler sur étape,
+répare ce problème, tu as un bug, il y a un bug dans,
+corrige l'erreur dans, résous ce problème
+
+COMMANDES D'EXEMPLE:
+- "Vérifie ta santé"
+- "Diagnostique-toi"
+- "Répare tes tests"
+- "Construis-moi une compétence qui suit l'eau"
+- "Quelles compétences as-tu?"
+- "Quels agents as-tu?"
+- "Montre ton historique de réparations"
+- "Reconstruis ton index"
+
+
+====================================================
+  32. WAKE-ON-LAN
+====================================================
+
+MOTS-CLÉS:
+réveille, démarre mon pc, démarre mon ordinateur,
+allume mon pc, allume mon ordinateur
+
+COMMANDES D'EXEMPLE:
+- "Réveille mon pc"
+- "Démarre mon ordinateur"
+- "Allume mon pc"
+
+
+====================================================
+  33. ROUTINES FAMILIALES & AUTOMATISATION
+====================================================
+
+MOTS-CLÉS:
+routine coucher, routine matin, routine départ, routine arrivée,
+routine famille, appliquer modèle, liste modèles, modèles routine,
+quels modèles, créer règle automatisation, nouvelle règle,
+créer règle, ajouter règle, liste règles automatisation,
+mes règles, afficher règles, quelles règles,
+supprimer règle automatisation, supprimer règle
+
+COMMANDES D'EXEMPLE:
+- "Routine coucher"
+- "Routine matin"
+- "Routine départ"
+- "Liste modèles"
+- "Quand je pars, alors éteins les lumières"
+- "Liste règles"
+- "Supprimer règle départ"
+
+
+====================================================
+  34. HUB FAMILIAL
+====================================================
+
+MOTS-CLÉS:
+dis à maman, dis à papa, laisser un message, message pour,
+envoyer message, lire mes messages, lire messages,
+lis mes messages, lis messages, vérifier messages,
+ai-je des messages, est-ce que j'ai des messages,
+ajouter à la liste de courses, mettre sur la liste de courses,
+liste de courses ajouter, qu'est-ce qu'il y a sur la liste de courses,
+afficher liste de courses, liste de courses, lire liste de courses,
+vider la liste de courses, effacer liste de courses,
+supprimer liste de courses,
+assigner corvée, rappeler corvée, nouvelle corvée, assigner tâche,
+corvée faite, j'ai fait ma corvée, tâche terminée, corvée terminée,
+qui a quelque chose aujourd'hui, aperçu famille,
+famille aujourd'hui, qu'est-ce qui se passe aujourd'hui
+
+COMMANDES D'EXEMPLE:
+- "Dis à maman que le dîner est prêt"
+- "Lis mes messages"
+- "Ajouter du lait à la liste de courses"
+- "Afficher liste de courses"
+- "Vider la liste de courses"
+- "Corvée faite"
+- "Qui a quelque chose aujourd'hui?"
+
+
+====================================================
+  CHANGEMENT DE LANGUE
+====================================================
+
+- "Définis la langue en français"
+- "Définis la langue en anglais"
+- "Définis la langue en néerlandais"
+- "Langue" (affiche la langue actuelle)
+
+Toutes les compétences avec des alias multilingues fonctionnent aussi
+avec les mots-clés anglais et néerlandais. Voir VOCABULARY-REFERENCE-EN.txt.
+
+
+====================================================
+  CONSEILS POUR DE MEILLEURS RÉSULTATS
+====================================================
+
+1. Utilisez un langage naturel — pas besoin de mots-clés exacts.
+2. Questions de suivi: "dis-m'en plus", "pourquoi?", "continue"
+3. Les pronoms fonctionnent: "ça", "cela", "ceci"
+4. Multilingue: enseignez en français, demandez en anglais.
+5. Combinez avec macros: "crée macro matin: heure, météo, tâches"
+6. Configurez votre commune pour les services belges locaux.
+7. Configurez vos contacts d'urgence pour les fonctions de sécurité.
+8. Utilisez le mode gardien pour les membres âgés de la famille.
+
+====================================================

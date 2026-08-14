@@ -1,0 +1,274 @@
+{
+  "domain": "smart_home",
+  "description": "Seed knowledge for the SmartHomeAgent — device types, Home Assistant integration, routines, automation.",
+  "entries": [
+    {
+      "id": "smarthome_home_assistant",
+      "text": "Anora integrates with Home Assistant, an open-source home automation platform. Home Assistant connects to smart devices via its REST API. Anora sends commands like turning lights on/off, adjusting thermostats, and checking sensor status through this API."
+    },
+    {
+      "id": "smarthome_device_types",
+      "text": "Anora supports common smart home device types: lights (on/off, brightness, color), switches (on/off), thermostats (temperature, mode), locks (lock/unlock), covers (blinds/shutters open/close), sensors (temperature, humidity, motion, door/window), and media players."
+    },
+    {
+      "id": "smarthome_lights",
+      "text": "Control lights by saying 'turn on the living room light', 'dim the bedroom light to 50 percent', or 'set the kitchen light to warm white'. Anora maps your room and device names to Home Assistant entity IDs. Say 'turn off all lights' to switch everything off."
+    },
+    {
+      "id": "smarthome_thermostat",
+      "text": "Control heating with 'set the thermostat to 21 degrees', 'turn up the heating', or 'what temperature is it inside'. Anora adjusts the Home Assistant climate entity. Supported modes include heat, cool, auto, and off."
+    },
+    {
+      "id": "smarthome_routines",
+      "text": "Anora supports smart home routines — sequences of device actions triggered by a single command. Say 'goodnight routine' to run a pre-configured set of actions like turning off lights, locking doors, and lowering the thermostat. Create routines with 'create routine' commands."
+    },
+    {
+      "id": "smarthome_scenes",
+      "text": "Home Assistant scenes save the state of multiple devices. Anora can activate scenes with 'activate movie scene' or 'set movie mode'. Scenes are configured in Home Assistant and Anora triggers them by name."
+    },
+    {
+      "id": "smarthome_device_status",
+      "text": "Ask 'is the front door locked', 'are the lights on', or 'what is the status of the thermostat' to check device states. Anora queries Home Assistant for real-time entity status and reports back in natural language."
+    },
+    {
+      "id": "smarthome_not_connected",
+      "text": "When Home Assistant is not configured or unreachable, Anora reports 'Smart home is not connected' or 'Could not reach Home Assistant'. Configure the connection in the settings with the Home Assistant URL and a long-lived access token."
+    },
+    {
+      "id": "smarthome_automation",
+      "text": "Home Assistant automations run actions automatically based on triggers (time, sensor change, device event). Anora can list automations with 'show my automations' and enable or disable them with 'turn off the motion light automation'."
+    },
+    {
+      "id": "smarthome_sensors_overview",
+      "text": "Smart home sensors report environmental data: temperature, humidity, motion, door/window open/close, water leak, smoke, and CO levels. Ask 'show all sensors' or 'are all windows closed' to get a status summary via Home Assistant."
+    },
+    {
+      "id": "smarthome_energy_monitoring",
+      "text": "Smart home energy monitoring tracks electricity and gas consumption from the Belgian P1 smart meter. Ask 'how much electricity have I used today' or 'what is my energy cost this week'. Data is logged and trends are analyzed over time."
+    },
+    {
+      "id": "smarthome_security_cameras",
+      "text": "Anora supports RTSP cameras for home security. Say 'show me the front door camera' for a snapshot. Motion detection can alert you when movement is detected. Camera feeds are processed locally — no cloud required."
+    },
+    {
+      "id": "smarthome_zigbee_zwave",
+      "text": "Many smart home devices use Zigbee or Z-Wave wireless protocols. These mesh networks allow devices to relay signals, extending range. Home Assistant supports both via USB dongles (ConBee, Sonoff, Aeotec). Devices include Philips Hue, IKEA TRADFRI, and Aqara sensors."
+    },
+    {
+      "id": "smarthome_smart_plugs",
+      "text": "Smart plugs turn any appliance into a smart device. Say 'turn on the coffee maker' if it is plugged into a smart plug. Smart plugs also measure energy consumption. Popular brands: Shelly, TP-Link Tapo, IKEA TRADFRI."
+    },
+    {
+      "id": "smarthome_doorbell_camera",
+      "text": "Smart doorbells with cameras let you see who is at the door. Say 'who is at the door' for a camera snapshot. Motion alerts notify you of visitors. Anora integrates with Home Assistant-compatible doorbells like Reolink and Amcrest."
+    },
+    {
+      "id": "smarthome_water_leak_sensor",
+      "text": "Water leak sensors placed near washing machines, dishwashers, and bathrooms alert you to leaks before they cause damage. Anora announces 'Water leak detected in the kitchen' when a sensor triggers. Act immediately to prevent water damage."
+    },
+    {
+      "id": "smarthome_smart_lock",
+      "text": "Control smart locks with 'lock the front door' or 'is the back door locked'. Smart locks integrate with Home Assistant for remote control and status checking. Anora can include lock status in goodnight routines and morning briefings."
+    },
+    {
+      "id": "smarthome_heating_schedule",
+      "text": "Set heating schedules through Anora: 'set heating to 20 degrees at 7am and 16 degrees at 11pm'. Programmable heating saves energy by reducing temperature when sleeping or away. Anora works with Home Assistant climate entities."
+    },
+    {
+      "id": "smarthome_curtain_blinds",
+      "text": "Motorized curtains and blinds can be controlled with 'open the bedroom blinds' or 'close all curtains'. Schedule them to open at sunrise and close at sunset. Brands like Somfy and IKEA FYRTUR integrate with Home Assistant."
+    },
+    {
+      "id": "smarthome_garage_door",
+      "text": "Control your garage door with 'open the garage' or 'close the garage door'. Check status with 'is the garage open'. Smart garage controllers integrate with Home Assistant for remote operation and status monitoring."
+    },
+    {
+      "id": "smarthome_air_quality",
+      "text": "Air quality sensors measure CO2, PM2.5, VOC, humidity, and temperature. Say 'what is the air quality' for current readings. High CO2 (above 1000 ppm) means the room needs ventilation. Anora can trigger automatic ventilation via Home Assistant."
+    },
+    {
+      "id": "smarthome_vacuum_robot",
+      "text": "Control robot vacuums through Home Assistant: 'start the vacuum', 'send the vacuum to the kitchen', or 'dock the vacuum'. Schedule cleaning with 'vacuum the house every day at 10am'. Popular brands: Roborock, Dreame, iRobot."
+    },
+    {
+      "id": "smarthome_presence_detection",
+      "text": "Presence detection determines who is home. Methods include phone WiFi connection, Bluetooth beacons, and motion sensors. Anora can automate based on presence: turn on lights when you arrive, turn off everything when everyone leaves."
+    },
+    {
+      "id": "smarthome_smart_meter_p1",
+      "text": "Belgian smart meters have a P1 port that provides real-time electricity and gas consumption data. Connect a P1 reader (like DSMR) to Home Assistant. Say 'how much electricity am I using right now' for live power consumption in watts."
+    },
+    {
+      "id": "smarthome_voice_control_rooms",
+      "text": "Anora understands room-based commands: 'turn off the living room', 'lights in the kitchen', 'bedroom temperature'. Rooms are mapped to Home Assistant areas. Group devices by room for easier control. Say 'goodnight' to run a whole-house bedtime routine."
+    },
+    {
+      "id": "smarthome_notification_alerts",
+      "text": "Anora announces smart home events: 'Motion detected at the front door', 'Washing machine finished', 'Garage door left open for 30 minutes'. Alerts are configurable — enable or disable specific notifications based on your preferences."
+    },
+    {
+      "id": "smarthome_led_strip",
+      "text": "LED strips add accent lighting under cabinets, behind TVs, or along stairs. Control colour and brightness through Home Assistant: 'set the TV lights to blue' or 'dim the stair lights to 20 percent'. RGB strips support millions of colours."
+    },
+    {
+      "id": "smarthome_smart_speaker",
+      "text": "Anora runs on a device with a speaker and microphone, functioning as a local smart speaker. Unlike cloud-based assistants, all voice processing stays on your hardware. Place in a central location for best voice pickup throughout the room."
+    },
+    {
+      "id": "smarthome_motion_lighting",
+      "text": "Motion-activated lighting saves energy and improves safety. Set up via Home Assistant: hallway lights turn on when motion is detected and off after 2 minutes of no movement. Especially useful for elderly getting up at night."
+    },
+    {
+      "id": "smarthome_sunrise_sunset",
+      "text": "Automate based on sunrise and sunset: open blinds at sunrise, turn on outdoor lights at sunset, close curtains 30 minutes after sunset. Home Assistant calculates sun position for your location automatically."
+    },
+    {
+      "id": "smarthome_smart_radiator_valve",
+      "text": "Smart radiator valves (TRVs) control individual room temperatures. Brands: Tado, Aqara, Danfoss Ally. Set different temperatures per room: 21 degrees in the living room, 18 in bedrooms, 16 in unused rooms. Saves 20-30% on heating bills."
+    },
+    {
+      "id": "smarthome_heat_pump",
+      "text": "Heat pumps are increasingly common in Belgium for heating and cooling. Types: air-to-water, ground-source, air-to-air. Home Assistant monitors heat pump status, energy consumption, and room temperatures. Flanders offers premiums for heat pump installation."
+    },
+    {
+      "id": "smarthome_solar_panels",
+      "text": "Home Assistant monitors solar panel production via inverter integration (SMA, Fronius, Enphase, Huawei). Ask 'how much solar energy today' to see production. Automate energy use: run dishwasher or charge EV when solar production is high."
+    },
+    {
+      "id": "smarthome_battery_storage",
+      "text": "Home battery systems (like Tesla Powerwall or Huawei Luna) store excess solar energy. Home Assistant tracks charge level and automates usage: discharge battery during expensive peak hours, charge from solar during the day."
+    },
+    {
+      "id": "smarthome_ev_charging",
+      "text": "Smart EV chargers (Easee, Wallbox, Zaptec) integrate with Home Assistant. Say 'start charging the car' or 'how much charge does the car have'. Schedule charging during off-peak electricity rates. Solar surplus charging maximises self-consumption."
+    },
+    {
+      "id": "smarthome_washing_machine_notify",
+      "text": "Smart plugs with energy monitoring detect when a washing machine or dryer finishes by watching the power drop. Anora announces 'The washing machine has finished' so you can hang laundry promptly. No smart appliance needed — just a smart plug."
+    },
+    {
+      "id": "smarthome_weather_station",
+      "text": "Home weather stations (Netatmo, Ecowitt) measure indoor and outdoor temperature, humidity, CO2, rain, and wind. Data flows into Home Assistant. Ask 'what is the temperature outside' or 'is it going to rain' for hyper-local data."
+    },
+    {
+      "id": "smarthome_smoke_co_sensor",
+      "text": "Smart smoke and CO detectors send alerts to your phone and Anora when triggered. Brands: Nest Protect, Fibaro Smoke Sensor. Anora announces 'Smoke detected in the kitchen' and can trigger emergency lighting and unlock doors for evacuation."
+    },
+    {
+      "id": "smarthome_irrigation",
+      "text": "Smart irrigation systems water the garden based on weather, soil moisture, and schedules. Say 'water the garden for 20 minutes' or automate: skip watering when rain is forecast. Saves water and keeps plants healthy."
+    },
+    {
+      "id": "smarthome_pet_feeder",
+      "text": "Smart pet feeders dispense food on schedule. Integrate with Home Assistant to say 'feed the cat' or set automated feeding times. Some feeders include cameras to monitor your pet while away."
+    },
+    {
+      "id": "smarthome_intercom_doorbell",
+      "text": "Smart intercoms let you answer the door from anywhere: see video, talk to visitors, and unlock the door remotely. Say 'who is at the door' for a camera snapshot or 'open the front gate'. Useful for elderly or mobility-impaired users."
+    },
+    {
+      "id": "smarthome_power_monitoring",
+      "text": "Whole-home power monitoring (Shelly EM, P1 reader) tracks total electricity consumption in real time. Ask 'how much power am I using' for current watts. Historical data shows patterns and helps identify energy-hungry appliances."
+    },
+    {
+      "id": "smarthome_gas_consumption",
+      "text": "Belgian smart meters track gas consumption via the P1 port. Ask 'how much gas have I used this month' or 'compare my gas usage to last year'. Helps monitor heating efficiency and detect abnormal consumption patterns."
+    },
+    {
+      "id": "smarthome_digital_meter_belgium",
+      "text": "Belgium is rolling out digital meters (digitale meter) managed by Fluvius. The P1 port provides real-time data to Home Assistant. Day and night tariffs are tracked separately. Digital meters enable dynamic pricing contracts."
+    },
+    {
+      "id": "smarthome_dynamic_pricing",
+      "text": "Dynamic electricity pricing (dynamisch tarief) changes hourly based on market prices. Home Assistant automates: charge batteries and EVs during cheap hours, run appliances when prices are low. Check day-ahead prices via ENTSO-E integration."
+    },
+    {
+      "id": "smarthome_capaciteitstarief",
+      "text": "Since 2023, Flanders uses a capaciteitstarief (capacity tariff) — you pay based on peak power usage, not just total kWh. Spread energy use throughout the day: do not run washing machine, dryer, and oven simultaneously. Home Assistant helps monitor peaks."
+    },
+    {
+      "id": "smarthome_zigbee_coordinator",
+      "text": "A Zigbee coordinator (like Sonoff ZBDongle-P or ConBee II) connects to Home Assistant via USB. It manages all Zigbee devices: sensors, lights, switches, locks. Zigbee devices form a mesh network — more devices improve range and reliability."
+    },
+    {
+      "id": "smarthome_matter_protocol",
+      "text": "Matter is a new smart home standard supported by Apple, Google, Amazon, and Samsung. Matter devices work across platforms. Home Assistant supports Matter. As devices adopt Matter, interoperability between brands improves significantly."
+    },
+    {
+      "id": "smarthome_wifi_smart_devices",
+      "text": "WiFi smart devices connect directly to your router without a hub. Popular WiFi devices: Shelly (relays, plugs, sensors), TP-Link Tapo, and Tuya-based devices. Advantage: no extra hub needed. Disadvantage: many devices can overload WiFi."
+    },
+    {
+      "id": "smarthome_bluetooth_proxy",
+      "text": "ESP32 devices running ESPHome act as Bluetooth proxies for Home Assistant. They extend Bluetooth range throughout the house. Useful for BLE sensors (temperature, plant moisture, door sensors) that have limited range."
+    },
+    {
+      "id": "smarthome_esphome_diy",
+      "text": "ESPHome lets you build custom smart home sensors and controllers with cheap ESP32 or ESP8266 boards. Projects: temperature sensor, PIR motion detector, LED controller, plant watering, doorbell integration. Fully local, no cloud."
+    },
+    {
+      "id": "smarthome_3d_printed_cases",
+      "text": "3D-printed cases house DIY smart home sensors neatly. Mount temperature and humidity sensors in 3D-printed enclosures that look professional. Thingiverse and Printables have free designs for ESP32 sensor housings."
+    },
+    {
+      "id": "smarthome_ha_dashboard",
+      "text": "Home Assistant dashboards show your smart home on a tablet or phone. Display room temperatures, light status, energy usage, camera feeds, and weather. Mount a tablet on the wall as a control panel. Anora complements visual dashboards with voice control."
+    },
+    {
+      "id": "smarthome_backup_ha",
+      "text": "Back up your Home Assistant configuration regularly. HA has built-in backup functionality. Store backups on external storage or network drive. A backup saves automations, integrations, device configurations, and history."
+    },
+    {
+      "id": "smarthome_update_firmware",
+      "text": "Keep smart home device firmware updated for security and bug fixes. Home Assistant shows available updates for supported devices. Zigbee devices can be updated OTA (over the air) through the coordinator. Check updates monthly."
+    },
+    {
+      "id": "smarthome_guest_mode",
+      "text": "Guest mode adjusts smart home behaviour for visitors: disable motion-based automations that might surprise guests, keep lights at standard settings, disable security cameras in common areas. Say 'enable guest mode' when visitors arrive."
+    },
+    {
+      "id": "smarthome_away_mode",
+      "text": "Away mode activates when nobody is home: lower heating, turn off unnecessary devices, enable security cameras, simulate presence with random light patterns. Say 'we are leaving' or automate based on phone GPS leaving the home zone."
+    },
+    {
+      "id": "smarthome_holiday_mode",
+      "text": "Holiday mode simulates occupancy while you are away: lights turn on and off at realistic times, blinds open and close daily, TV simulation with a smart plug. Deters burglars by making the house look occupied."
+    },
+    {
+      "id": "smarthome_noise_sensor",
+      "text": "Noise sensors detect unusual sounds: glass breaking, smoke alarms, dog barking. Anora or Home Assistant can alert you to unexpected noise events. Useful for security monitoring and baby or pet monitoring."
+    },
+    {
+      "id": "smarthome_air_purifier",
+      "text": "Smart air purifiers integrate with Home Assistant. Automate: turn on when PM2.5 or CO2 levels rise, turn off when air quality is good. Say 'turn on the air purifier' or 'what is the air quality in the bedroom'."
+    },
+    {
+      "id": "smarthome_robot_mower",
+      "text": "Robot mowers (Husqvarna, Worx, Gardena) can integrate with Home Assistant. Schedule mowing, send home when rain is forecast, and check mowing status. Say 'start the lawn mower' or 'is the mower running'."
+    },
+    {
+      "id": "smarthome_pool_control",
+      "text": "Smart pool controllers manage pump schedules, water temperature, and chemical levels. Ask 'what is the pool temperature' or 'turn on the pool pump'. Automate filtration based on temperature and usage patterns."
+    },
+    {
+      "id": "smarthome_multi_room_audio",
+      "text": "Multi-room audio systems (Sonos, Snapcast, Google Cast) let you play music throughout the house. Say 'play jazz in the kitchen' or 'play the same music everywhere'. Home Assistant groups speakers for synchronised playback."
+    },
+    {
+      "id": "smarthome_tv_control",
+      "text": "Control smart TVs through Home Assistant: 'turn on the TV', 'switch to HDMI 2', 'set volume to 30'. Supported brands: LG (WebOS), Samsung, Android TV, Roku. Combine with scenes: 'movie mode' dims lights and turns on TV."
+    },
+    {
+      "id": "smarthome_projector",
+      "text": "Smart projectors can be controlled via Home Assistant: power on/off, input switching, and automated screen lowering. A movie scene could: dim lights, lower projector screen, turn on projector, and set audio system to surround."
+    },
+    {
+      "id": "smarthome_water_consumption",
+      "text": "Smart water meters or flow sensors track water consumption. Detect leaks by monitoring unusual continuous flow. Ask 'how much water have I used today'. Helps identify wasteful habits and catch leaks early before damage occurs."
+    },
+    {
+      "id": "smarthome_mailbox_sensor",
+      "text": "A sensor in the mailbox detects when mail arrives. Anora announces 'You have new mail' when the mailbox is opened. Simple DIY project with an ESP32 and a magnetic door sensor, or commercial options are available."
+    }
+  ]
+}

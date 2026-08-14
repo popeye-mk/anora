@@ -1,0 +1,1177 @@
+﻿====================================================
+  Anora — HOW TO USE (ENGLISH)
+  Updated: 2026-07-17 | Linux build | 185 skills across 31 modules
+  Local-first, trilingual (EN/NL/FR) home assistant
+  Hardened: confidence scoring, memory protection,
+            self-correction, guardian mode v2
+====================================================
+
+
+STARTING Anora
+---------------
+Two ways to start her: a Desktop shortcut, or a terminal command.
+
+DESKTOP SHORTCUTS (easiest):
+  Anora (GUI)  → opens the web console in your browser (Text or Voice mode)
+  Anora (CLI)  → runs Anora directly in a terminal (voice + text, no browser)
+  Don't run both at once — they'll fight over the microphone.
+
+FROM A TERMINAL:
+  cd <your Anora project folder>
+  ./scripts/start-anora.sh --gui     → GUI mode, opens http://127.0.0.1:8787
+  ./scripts/start-anora.sh           → CLI mode (terminal only)
+
+First run only: start-anora.sh runs one-time setup automatically
+(creates the Python virtual environment, installs dependencies).
+Requires Python 3.10+.
+
+
+LANGUAGE AND VOICE
+------------------
+Anora supports 3 languages:
+- English (default)
+- Dutch / Nederlands (nl-NL, nl-BE)
+- French / Français (fr-FR, fr-BE)
+
+Language commands:
+- "set language to english"
+- "set language to dutch"
+- "set language to french"
+- "language" (show current language)
+
+Auto-detection: if you consistently speak one language (60% of your
+last 50 queries), Anora auto-switches to that language.
+
+
+HOW ANORA ROUTES YOUR REQUESTS
+-------------------------------
+Anora matches what you say to a skill through a fast, deterministic
+skill registry — exact matches first, then tolerant keyword rules,
+then fuzzy matching — before ever calling the LLM. That keeps her
+fast and predictable, and it's the path that handles almost
+everything you say.
+
+Underneath that, Anora also has 12 domain agents (automation, care,
+conversation, health, knowledge, memory, network, privacy, profile,
+safety, smart home, workflow) built for a more collaborative,
+multi-agent routing mode. That layer is fully built and tested but
+OFF by default — real-world A/B testing showed it made no measurable
+difference over the skill registry, so it stays disabled to keep
+things simple and fast. It can be switched on later
+(coordinator_routing_enabled in data/anora_config.json) if a use
+case genuinely needs agent-to-agent collaboration.
+
+You don't need to think about any of this — just speak naturally.
+
+
+THE GUI CONSOLE
+----------------
+Opening Anora in GUI mode gives you a browser console with Text and
+Voice modes, switchable anytime with the buttons at the top.
+
+Getting connected:
+  1. Click "Tools" (top right).
+  2. Enter your PIN and click "Get Token" — this authenticates the
+     browser session (the token is remembered for next time).
+  3. Pick your Region (Flanders/Brussels/Wallonia) and Language,
+     then "Confirm Language & Region".
+
+The Tools panel has three sections — click a header to expand it:
+  🔑 Connection            PIN, session token, region, language
+  🔊 Sound & Voice         text-to-speech on/off, Piper neural engine
+                           on/off, speech speed, GUI audio rate
+  🔐 Permissions & Access  Microphone (needed for Voice mode), Location
+                           (needed for weather/location skills), a
+                           Speaker test tone, and a real Internet
+                           on/off switch — turning it off keeps Anora
+                           fully local with no web lookups
+
+Microphone and location use your browser's own permission prompt —
+Anora doesn't control those, your browser does. Internet access is
+the one real server-side switch in that panel.
+
+
+====================================================
+  ALL SKILLS — What Anora Can Do
+====================================================
+
+
+── 1. SMART HOME CONTROL (4 skills) ──
+
+Control lights, switches, and thermostats via Home Assistant or MQTT.
+
+Commands:
+  "turn on the kitchen light"
+  "turn off the bedroom lamp"
+  "set thermostat to 21"
+  "set the temperature to 19 degrees"
+  "is the living room light on?"
+
+Dutch: "zet de keuken lamp aan", "zet uit", "thermostaat op 21"
+French: "allume la cuisine", "éteins", "thermostat à 21"
+
+Setup: configure home_assistant_url + ha_token in data/secrets.json.
+       Register devices: use the device registry to name your devices.
+
+
+── 2. SMART HOME ROUTINES (4 skills) ──
+
+Create automated routines that execute multiple smart home actions
+in sequence (lights, climate, locks, etc.).
+
+Commands:
+  "create routine goodnight: turn_off light.living_room, lock lock.front_door"
+  "run goodnight routine"
+  "list routines"
+  "delete goodnight routine"
+
+Dutch: "maak routine", "voer routine uit", "toon routines"
+French: "crée routine", "lance routine", "liste routines"
+
+
+── 3. NETWORK ADMINISTRATION (9 skills) ──
+
+Monitor your home network, identify devices, and filter dangerous
+websites.
+
+Commands:
+  "who's on my network?"       → scans for all devices on LAN
+  "scan network"               → same as above
+  "identify devices"           → fingerprint & classify connected devices
+  "name device 192.168.1.23 as Kitchen Thermostat"
+  "show device types"          → list known device categories
+  "any new devices?"           → alerts for unknown devices
+  "check network threats"      → scan for suspicious connections
+  "block facebook.com"         → adds domain to DNS blocklist
+  "unblock facebook.com"       → removes domain from blocklist
+  "dns stats"                  → shows how many sites are blocked
+
+Dutch: "wie zit op mijn netwerk?", "blokkeer domein", "dns statistieken",
+       "controleer bedreigingen", "noem apparaat", "toon apparaat types"
+French: "qui est sur mon réseau?", "bloquer site", "statistiques dns",
+        "vérifier menaces", "nommer appareil", "types d'appareils"
+
+Note: DNS proxy blocks 5.9M+ domains across ads, malware, phishing,
+      adult content, and crypto scam categories.
+
+
+── 4. NETWORK SECURITY — DDoS & Firewall (NEW) ──
+
+Advanced network protection: DDoS detection and automatic
+firewall blocking of threat IPs.
+
+DDoS DETECTION:
+  Anora monitors concurrent connections per remote IP.
+  If a single IP exceeds the threshold (default: 100 connections),
+  it is flagged as a potential DDoS attack and can be auto-blocked.
+
+  "check for DDoS"                     → scan for connection floods
+  "how many connections from 8.8.8.8?" → live count per IP
+
+AUTO-FIREWALL BLOCKING:
+  When threat IPs are detected (via threat_ips.txt or DDoS),
+  Anora can automatically add OS firewall rules:
+  - Windows: netsh advfirewall (inbound block)
+  - Linux: iptables INPUT DROP
+
+  "block IP 1.2.3.4"         → immediately block an IP
+  "unblock IP 1.2.3.4"       → remove firewall block
+  "show blocked IPs"         → list all active blocks
+  "clean expired blocks"     → remove blocks past cooloff (24h)
+
+SAFETY:
+  - Private/loopback IPs (192.168.x, 10.x, 127.x) are NEVER blocked
+  - Maximum 500 rules to prevent runaway rule creation
+  - All blocks auto-expire after 24 hours (configurable)
+  - State persisted in data/runtime/firewall_state.json
+
+Dutch: "blokkeer IP", "deblokkeer IP", "toon geblokkeerde IPs"
+French: "bloquer IP", "débloquer IP", "IPs bloqués"
+
+
+── 4b. SECURITY HARDENING (NEW — background protection) ──
+
+Three new security modules protect Anora against advanced attacks.
+These run automatically in the background — no user commands needed.
+
+SESSION GUARD (anora_core/security/session_guard.py):
+  Protects against session fixation, replay, and hijacking attacks.
+  - All session IDs are 128-bit cryptographically random
+  - Sessions are bound to client context (user agent / speaker ID)
+  - Replay detection: reuse of invalidated/expired tokens triggers alerts
+  - Concurrent IP abuse: same token from 3+ IPs auto-invalidates
+  - Session rotation on privilege elevation (e.g. PIN confirmation)
+  - Automatic expiry after 1 hour (configurable)
+
+PROMPT INJECTION GUARD (anora_core/security/prompt_injection_guard.py):
+  Blocks adversarial LLM input before it reaches the dispatcher.
+  - Hard-blocks: "ignore previous instructions", role switching ("you are
+    now DAN"), system prompt extraction, mode switch, safety bypass
+  - Soft-strips: delimiter injection (```, ---, XML tags), context resets
+  - Encoding defense: zero-width chars stripped, Cyrillic homograph
+    detection, base64 payload stripping
+  - Indirect injection: checks memory facts, KB content, and device names
+  - Trilingual safe rejection responses (EN/NL/FR)
+
+SHELL SANITIZER (anora_core/security/shell_sanitizer.py):
+  Sanitizes all strings before they touch the OS layer.
+  - Device names: blocks shell metacharacters, command substitution,
+    null bytes, newline injection, argument injection
+  - Domains: validates format, blocks path traversal
+  - IP addresses: validates IPv4/IPv6 with optional CIDR
+  - MAC addresses: validates and normalizes to colon-separated format
+  - File paths: blocks traversal, null bytes, shell expansion,
+    enforces base directory containment
+  - Subprocess args: strict metacharacter blocking
+
+These guards are wired into the server auth flow, dispatcher, and
+all OS-facing operations. 175 tests cover all attack vectors.
+
+
+── 5. MEMORY & LEARNING — Teaching Anora (12 skills) ──
+
+Anora learns from you. She stores facts in semantic memory using FAISS
+and can recall them by meaning, not just exact words.
+
+HOW TO TEACH ANORA:
+  "remember that my birthday is March 5"
+  "remember my favorite color is blue"
+  "remember that Lucas is allergic to peanuts"
+  "remember the WiFi password is Sunshine42"
+  "learn that the capital of Belgium is Brussels"
+
+HOW TO RECALL:
+  "what's my birthday?"
+  "what do you know about Lucas?"
+  "recall WiFi password"
+  "who is Lucas?"
+
+HOW TO CORRECT:
+  "correct: my birthday is actually March 6"
+
+HOW TO FORGET:
+  "forget my WiFi password"
+  "clear all memory" (wipes everything — use with care)
+
+OTHER MEMORY COMMANDS:
+  "show memory"          → list all stored facts
+  "export memory"        → save memory to a file
+  "what have you learned from me?"
+  "toggle auto-learn"    → Anora learns from conversation automatically
+
+TRAINING TIPS:
+  - Be explicit: "remember that..." is the strongest trigger
+  - Use "who is" for people: "who is my doctor?"
+  - Anora understands all 3 languages in memory — teach in any language
+  - Facts are stored as vectors — she finds them by meaning, not keywords
+  - She can store thousands of facts efficiently (FAISS scales to millions)
+
+
+── 6. CARE & MEDICATION (6 skills) ──
+
+Track medications, schedules, and request help.
+
+MEDICATION:
+  "add medication metformin at 8am and 8pm"
+  "I took my metformin"          → mark medication as taken
+  "what medications do I take?"  → list all medications
+  "did mama take her pills?"     → family medication status check
+  "remove metformin from my medications"
+
+HELP REQUEST:
+  "I fell"                       → triggers fall detection & alert
+  "I can't get up"               → same — notifies emergency contacts
+  "help"
+
+Dutch: "voeg medicatie toe", "ik heb mijn medicatie genomen",
+       "welke medicijnen neem ik?", "ik ben gevallen"
+French: "ajouter médicament", "j'ai pris mes médicaments",
+        "quels médicaments je prends?", "je suis tombé"
+
+Notes:
+  - Medication escalation: if someone misses a dose, Anora can
+    alert family contacts automatically.
+  - The Care Agent tracks check-in schedules for elderly users
+    with escalation levels (1-4) for missed check-ins.
+  - Family Hub: family members can exchange messages and
+    coordinate through Anora.
+
+
+── 7. HEALTH TRACKING (6 skills) ──
+
+Log vitals, track appointments, and set break reminders.
+
+VITALS:
+  "my blood pressure is 130/85"   → logs blood pressure
+  "I weigh 78 kilos"              → logs weight
+  "what's my blood pressure trend?" → shows recent history
+
+Supported vitals: blood pressure, weight, heart rate, temperature,
+glucose.
+
+APPOINTMENTS:
+  "doctor on March 15, bring blood results"
+  "when's my next appointment?"
+  "my appointments"
+
+BREAKS:
+  "remind me to take breaks every 2 hours"
+
+Dutch: "mijn bloeddruk is 130/85", "ik weeg 78 kilo",
+       "dokter op 15 maart", "wanneer is mijn volgende afspraak?"
+French: "ma tension est 130/85", "je pèse 78 kilos",
+        "médecin le 15 mars", "mon prochain rendez-vous?"
+
+Notes:
+  - Anora sends appointment reminders the day before and morning of.
+  - Health trends are analyzed over 30 days by default.
+
+
+── 8. EMERGENCY & SAFETY (11 skills) ──
+
+Emergency protocols, panic words, and emergency contacts.
+
+EMERGENCY TRIGGERS:
+  "I smell gas"            → gas leak protocol
+  "there's a fire"         → fire protocol
+  "someone broke in"       → intruder alert
+  "medical emergency"      → calls for help
+  "there is a flood"       → flood protocol
+
+EMERGENCY CONTACTS:
+  "my emergency contact is Jan, jan@example.com"
+  "list emergency contacts"
+  "remove emergency contact Jan"
+
+PANIC WORDS:
+  "set panic word 'help help help' to trigger medical"
+  "list panic words"
+  "remove panic word 'help help help'"
+
+Dutch: "ik ruik gas", "brand", "inbreker", "noodcontact instellen",
+       "paniekwoord instellen"
+French: "je sens du gaz", "au feu", "intrus", "contact d'urgence",
+        "mot de panique"
+
+All emergencies work in all 3 languages. Anora notifies emergency
+contacts and escalates automatically.
+
+
+── 9. GUARDIAN MODE (5 skills) — NEW ──
+
+Set up a trusted guardian (family member, caretaker) who receives
+alerts when Anora detects risky situations for an elderly user.
+
+ENABLE GUARDIAN:
+  "set guardian for oma: jan, jan@example.com, +32400000000"
+  "enable guardian for oma with alert level high"
+
+ALERT LEVELS:
+  - "low"    = daily digest of events (email summary)
+  - "medium" = immediate alert for high-risk events only (default)
+  - "high"   = immediate alert for EVERY flagged event
+
+MANAGE GUARDIANS:
+  "list guardians"           → show all active guardian configs
+  "who is oma's guardian?"   → show guardian for specific user
+  "disable guardian for oma" → remove guardian relationship
+
+Dutch: "stel voogd in voor oma", "toon voogden",
+       "schakel voogd uit voor oma"
+French: "configurer gardien pour mamie", "liste gardiens",
+        "désactiver gardien pour mamie"
+
+Config stored in: data/runtime/guardian_config.json
+
+
+── 10. TASKS & REMINDERS (8 skills) ──
+
+Manage your to-do list and set time-based reminders.
+
+TASKS:
+  "add task buy groceries"
+  "show tasks"           → list pending tasks
+  "show all tasks"       → include completed ones
+  "task done 1"          → mark task #1 as complete
+  "delete task 3"        → remove task #3
+  "clear completed"      → remove all finished tasks
+
+REMINDERS:
+  "remind me in 5 minutes to call mom"
+  "remind me daily at 9am to take vitamins"
+  "remind me every Monday at 10am team meeting"
+  "show reminders"       → list active reminders
+  "cancel reminder 2"    → cancel reminder #2
+
+
+── 11. NOTES (5 skills) ──
+
+Save and search through personal notes.
+
+Commands:
+  "note meeting with Jan about project"
+  "show notes"           → latest 10 notes
+  "search notes project" → find notes containing "project"
+  "summarize note 3"     → AI summary of note #3
+  "delete note 5"        → remove note #5
+
+
+── 12. MACROS — Command Chains (4 skills) ──
+
+Create shortcuts that run multiple voice commands in sequence.
+
+Commands:
+  "create macro morning: time, weather, tasks"
+  "run morning"          → executes time + weather + tasks
+  "list macros"          → show all saved macros
+  "delete macro morning" → remove a macro
+
+Example macros:
+  "morning routine" → time + weather + tasks + reminders
+  "night check"     → status + reminders
+
+Note: Macros chain voice commands. Routines (Section 2) chain
+      smart home device actions — they are different features.
+
+
+── 13. PRIVACY & DIGITAL VAULT (6 skills) ──
+
+Check your privacy status, run audits, and store sensitive
+documents in an encrypted vault.
+
+PRIVACY:
+  "privacy status"        → see how private your data is
+  "run a privacy audit"   → full compliance check
+
+VAULT — Encrypted Document Storage:
+  "store my fire insurance"         → save a document to vault
+  "where is my fire insurance?"     → search vault
+  "what documents do I have?"       → list vault contents
+  "delete my old insurance"         → remove from vault
+
+Dutch: "hoe privé ben ik?", "privacy controle", "bewaar mijn",
+       "zoek mijn", "welke documenten heb ik?"
+French: "statut de confidentialité", "audit de confidentialité",
+        "stocker mon", "chercher mon", "quels documents ai-je?"
+
+
+── 14. SCAM DETECTION (4 skills) ──
+
+Check suspicious messages for phishing or scams. Now with Safeonweb.be
+integration — Anora cross-references your messages against the latest
+Belgian scam alerts from the Centre for Cybersecurity Belgium (CCB).
+
+SCAM CHECK:
+  "is this a scam urgent action required click here kbc-secure.com"
+  "report scam [paste message text]"
+
+  Dutch: "is dit oplichting?", "meld oplichting"
+  French: "est-ce une arnaque?", "signaler arnaque"
+
+SAFEONWEB.BE ALERTS (NEW):
+  "safeonweb alerts"              → show latest Belgian scam alerts
+  "safeonweb alerts KBC"          → search alerts by topic
+  "refresh safeonweb"             → force-refresh the alert feed
+
+  Dutch: "safeonweb waarschuwingen", "vernieuw safeonweb"
+  French: "alertes safeonweb", "actualiser safeonweb"
+
+  The Safeonweb.be feed is cached locally and refreshed every 4 hours.
+  When you check a message with "is this a scam", Anora automatically
+  cross-references it against known Safeonweb alerts for extra accuracy.
+
+
+── 15. BELGIUM KNOWLEDGE (10 skills) ──
+
+Ask about Belgian life in any language. Covers 13 knowledge topics
+including garbage collection, pharmacy, taxes, energy, and holidays.
+
+MUNICIPALITY & ADMIN:
+  "I live in Beringen"           → set your gemeente/commune
+  "how do I file my taxes?"
+  "open belgian tax portal"      → opens government link safely
+
+GARBAGE COLLECTION:
+  "when is garbage collection?"
+  "when is PMD day?"
+
+PHARMACY ON CALL:
+  "pharmacy on call 3500"        → finds open pharmacy by postcode
+
+TAX & ADMIN DEADLINES:
+  "tax deadlines"                → shows upcoming deadlines
+  "my car insurance renews on November 15"  → set custom deadline
+
+SCHOOL HOLIDAYS:
+  "school holidays Flanders"
+  "when is the next school holiday?"
+
+ENERGY CONTRACTS:
+  "energy contract"                → review current contract
+  "set energy contract Engie 0.28 EUR/kWh ends 2027-03-15"
+  "is my energy contract good?"
+
+OTHER TOPICS COVERED:
+  - Doctor appointments & mutualité/ziekenfonds
+  - Municipality services (registration, ID, passport)
+  - Public transport (NMBS, De Lijn, TEC, STIB)
+  - Public holidays
+  - eBox digital government mailbox
+  - Housing & rental
+  - Work & employment
+  - Social benefits, banking, education, cybersecurity
+
+Dutch: "vuilnisophaling", "apotheek van wacht", "belasting deadline",
+       "schoolvakantie", "energiecontract"
+French: "collecte poubelles", "pharmacie de garde", "date limite impôts",
+        "vacances scolaires", "contrat énergie"
+
+
+── 16. INFORMATION & KNOWLEDGE (6 skills) ──
+
+Ask Anora anything — she tries local AI first, then web search.
+
+Commands:
+  "what is photosynthesis?"
+  "explain quantum computing"
+  "define schadenfreude"
+  "news"                 → latest headlines
+  "explain why the sky is blue"  → deep analysis
+
+AI control:
+  "enable ollama"        → turn on local AI
+  "disable ollama"       → turn off local AI
+  "ollama status"        → check if AI is running
+  "switch model to mistral"  → change LLM model
+
+Advanced:
+  - Multi-step reasoning with chain-of-thought planning
+  - Source attribution — answers cite where info came from
+  - Document Q&A — ask questions about local files
+
+
+── 17. ENTERTAINMENT (5 skills) ──
+
+  "tell me a joke"
+  "inspire me"           → motivational quote
+  "tell me a story"
+  "roll dice"            → roll a d6
+  "roll d20"             → roll a 20-sided die
+  "flip a coin"
+
+
+── 18. TIME & DATE (4 skills) ──
+
+  "what time is it?"
+  "what's the date?"
+  "set timer 10 minutes pasta"    → countdown with label
+  "stopwatch start" / "stopwatch stop" / "stopwatch lap"
+
+
+── 19. LOCATION & WEATHER (3 skills) ──
+
+  "where am I?"          → GPS coordinates
+  "what's the weather?"
+  "weather forecast"
+
+
+── 20. WEB & MEDIA (8 skills) ──
+
+  "open youtube.com"
+  "search for Belgian chocolate recipes"
+  "wikipedia Albert Einstein"
+  "youtube funny cats"
+  "play Spotify jazz"
+  "play music"
+  "open Google Photos"
+
+
+── 21. VOICE & SOUND (5 skills) ──
+
+  "mute" / "unmute"
+  "volume up" / "volume down"
+  "mute system"          → toggle OS mute
+
+
+── 22. SYSTEM DIAGNOSTICS (4 skills) ──
+
+  "status"               → full system health check
+  "doctor"               → file integrity + dependency check
+  "voice diagnostics"    → TTS backend + audio check
+  "security test"        → test security alert email
+
+
+── 23. SYSTEM & NETWORK (4 skills) ──
+
+  "system info"          → OS, CPU, RAM, Python version
+  "ping google.com"      → connectivity test (needs approval)
+  "what's my ip?"        → public + local IP
+  "speed test"           → internet bandwidth test
+
+
+── 24. CONVERSATION (3 skills) ──
+
+  "show history"         → last 10 conversation turns
+  "repeat that"          → repeat last response
+  "set language to dutch"
+
+Session memory: Anora tracks topics across turns, resolves pronouns
+("it", "that", "this"), and can summarize conversations.
+
+
+── 25. APPROVAL (4 skills) ──
+
+  "show pending"         → items awaiting approval
+  "approve 1"            → approve item #1
+  "reject 2"             → reject item #2
+  "clean pending"        → remove expired items
+
+
+── 26. CLIPBOARD (2 skills) ──
+
+  "summarize my clipboard"    → AI summary of clipboard content
+  "save clipboard to notes"   → store clipboard as a note
+
+
+── 27. DOCUMENTS (1 skill) ──
+
+  "summarize file C:\report.pdf"
+  "summarize file C:\notes.txt"
+
+Supported formats: TXT, PDF, DOCX, PPTX, XLSX, and code files.
+Maximum: 12,000 characters processed.
+
+
+── 28. FILE SEARCH (1 skill) ──
+
+  "find file budget"           → searches by filename
+  "search files report"        → searches in Documents folder
+  "file search content:hello"  → searches file contents
+
+
+── 29. USER ADMINISTRATION (7 skills) ──
+
+Admin-only commands for managing multiple users.
+
+  "show users"           → list all users with roles
+  "add user lucas"       → create new user
+  "delete user lucas"    → remove user (admin only)
+  "set pin lucas 123456" → set a user's PIN
+  "permissions lucas"    → view user permissions
+  "block user lucas"     → disable account
+  "unblock user lucas"   → re-enable account
+
+
+── 30. KNOWLEDGE INGESTION (1 skill) ──
+
+  "ingest downloads"     → auto-import files from Downloads folder
+                           into searchable knowledge base
+
+
+── 31. SELF-EVOLVING — Anora Can Fix & Build Herself (10 skills) ──
+
+All 4 self-evolving phases are COMPLETE. Anora can:
+  ✅ Know her own code (FAISS index of her codebase)
+  ✅ Find her own problems (test failures, bad scores)
+  ✅ Fix her own bugs (using local AI or Claude)
+  ✅ Build NEW skills from your description
+  ✅ Roll back if she breaks something
+
+JUST SAY THESE COMMANDS (they work NOW in Anora Debug):
+
+CHECK HEALTH:
+  "check your health"               → shows skills, agents, index status
+  "are you healthy?"
+  Dutch: "controleer je gezondheid"
+  French: "vérifie ta santé"
+
+FIND PROBLEMS:
+  "diagnose yourself"               → finds failing tests, bad scores
+  "find your problems"
+  Dutch: "diagnose jezelf"
+  French: "diagnostique-toi"
+
+FIX PROBLEMS:
+  "fix your tests"                  → auto-repairs what she can
+  "repair yourself"
+  Dutch: "repareer je tests"
+  French: "répare tes tests"
+
+BUILD NEW SKILLS:
+  "build me a skill that tracks water intake"
+  "create a new skill for tracking packages"
+  Dutch: "bouw me een vaardigheid die waterinname bijhoudt"
+  French: "construis-moi une compétence qui suit l'eau"
+
+  → Anora shows a PREVIEW first. Then say:
+  "confirm build skill tracks water intake"
+  → She creates the skill file + test file automatically!
+
+CHECK SCORES:
+  "check your RAGAS scores"         → shows quality metrics
+  "how are your scores?"
+  Dutch: "controleer je RAGAS scores"
+  French: "vérifie tes scores RAGAS"
+
+LIST SKILLS & AGENTS:
+  "what skills do you have?"        → lists all skills from her index
+  "what agents do you have?"        → lists all agents with domains
+  Dutch: "welke vaardigheden heb je?", "welke agents heb je?"
+  French: "quelles compétences as-tu?", "quels agents as-tu?"
+
+FIX HISTORY:
+  "show your fix history"           → what she's fixed before
+  "what have you fixed?"
+  Dutch: "toon je reparatiegeschiedenis"
+  French: "montre ton historique de réparations"
+
+REBUILD INDEX:
+  "rebuild your index"              → refreshes her code knowledge
+  "refresh your knowledge"
+  Dutch: "herbouw je index"
+  French: "reconstruis ton index"
+
+HOW IT WORKS BEHIND THE SCENES:
+  When you say "fix your tests", Anora:
+  1. Scans for problems (failing tests, bad scores, stale index)
+  2. Picks the right AI model:
+     - Simple fix (typo, import) → llama3.2:3b (fast, free, on GPU)
+     - Medium fix (test failure) → qwen2.5-coder:7b (slower, free, on CPU)
+     - Hard fix (new logic)      → Claude API (costs money, last resort)
+  3. Generates a fix
+  4. Checks the fix is safe (valid code, not too big, no dangerous patterns)
+  5. Creates a backup of the original file
+  6. Applies the fix
+  7. Runs tests to verify
+  8. If tests break → automatically rolls back to the backup
+  9. Records what she did so she learns for next time
+
+SAFETY RULES (she NEVER breaks these):
+  - Always creates a backup before changing any file
+  - Never modifies: anora.py, server.py, config files (needs your OK)
+  - Never uses dangerous code (eval, exec, os.system)
+  - Maximum 200 lines changed per fix
+  - If tests get worse → automatic rollback
+  - All fixes are logged in data/self_evolving/fix_history.json
+
+BUILDING WHOLE NEW STAGES:
+  Anora can fix bugs and build individual skills, but she can't
+  build a whole new stage of the project by herself (too complex).
+  For that, work directly with Claude in this project folder —
+  describe what you want and go through it step by step, the same
+  way this whole system has been built and stabilized.
+
+See docs/SELF-EVOLVING-PLAN.md for the full technical roadmap.
+See anora_core/self_evolving/ANORA_CONSTITUTION.md for all rules.
+See anora_core/self_evolving/HOW-TO-USE-ANORA-SELF-EVOLVING.md for
+    advanced Python commands (for developers).
+
+
+====================================================
+  HOW TO TRAIN ANORA — Teaching Tips
+====================================================
+
+Anora gets smarter the more you use her. Here's how:
+
+1. TEACH FACTS EXPLICITLY
+   Say "remember that..." to store any fact in semantic memory.
+   Anora uses FAISS vector search, so she finds facts by meaning.
+   "Remember my doctor is Dr. Van den Berg in Leuven"
+   → Later: "who is my doctor?" → finds it even without exact words.
+
+2. CORRECT MISTAKES
+   If Anora learned something wrong:
+   "correct: the appointment is on Tuesday, not Monday"
+   She updates the existing memory, not creates a duplicate.
+
+3. USE AUTO-LEARN MODE
+   Say "toggle auto-learn" and Anora will learn from normal
+   conversation — she picks up facts you mention naturally.
+   Say it again to turn it off.
+
+4. BUILD MACROS FOR ROUTINES
+   Chain your daily commands:
+   "create macro morning: time, weather, tasks, reminders"
+   Then just say "run morning" every day.
+
+5. TRAIN IN ANY LANGUAGE
+   Anora's memory model is multilingual. Teach in Dutch, recall in
+   English — it works because all languages share the same vector space.
+   "Onthoud dat mijn verjaardag 5 maart is"
+   → "when's my birthday?" → "March 5"
+
+6. USE FOLLOW-UP QUESTIONS
+   Anora tracks conversation context. After an answer, say:
+   "tell me more", "why?", "continue", "go on"
+   She remembers what you were talking about.
+
+7. GIVE FEEDBACK
+   If an answer is wrong, tell her:
+   "that's wrong, it's actually..."
+   She adjusts her understanding.
+
+8. PRONOUNS WORK
+   After asking about something, use "it", "that", "this":
+   "What is FAISS?" → "How fast is it?" → She knows "it" = FAISS.
+   Dutch: "het", "dat", "dit" | French: "ça", "cela"
+
+9. SET UP YOUR MUNICIPALITY
+   "I live in Beringen" → unlocks garbage schedules, pharmacy lookups,
+   school holidays for your region.
+
+10. TRACK YOUR HEALTH
+    "my blood pressure is 130/85" — Anora builds a trend over time.
+    "doctor on March 15, bring blood results" — she'll remind you.
+
+11. SET UP EMERGENCY CONTACTS
+    "my emergency contact is Jan, jan@example.com"
+    "set panic word 'help help help' to trigger medical"
+    → Anora can escalate automatically if something goes wrong.
+
+12. SET UP A GUARDIAN
+    "set guardian for oma: jan, jan@example.com, +32400000000"
+    → Jan receives alerts when Anora detects risky situations for oma.
+    Choose alert level: "low" (daily digest), "medium" (high-risk only),
+    or "high" (everything).
+
+
+====================================================
+  CONVERSATION EXAMPLES
+====================================================
+
+Getting started:
+  You: Hello
+  Anora: Hello! I'm Anora, your Belgian assistant.
+
+Teaching a fact:
+  You: Remember that my cat's name is Whiskers
+  Anora: Got it. I'll remember that your cat's name is Whiskers.
+
+  Later:
+  You: What's my cat's name?
+  Anora: Your cat's name is Whiskers.
+
+Smart home:
+  You: Turn on the kitchen light
+  Anora: Kitchen light turned on.
+
+  You: Is it on?
+  Anora: Yes, the kitchen light is currently on.
+
+Network security:
+  You: Block facebook.com
+  Anora: facebook.com has been added to the blocklist.
+
+  You: How many sites are blocked?
+  Anora: DNS filter has 5,970,926 domains blocked across 5 categories.
+
+  You: Block IP 1.2.3.4
+  Anora: Firewall rule added — 1.2.3.4 is now blocked (expires in 24h).
+
+  You: Show blocked IPs
+  Anora: 1 IP currently blocked: 1.2.3.4 (reason: manual block).
+
+Belgian info:
+  You: When is my tax deadline?
+  Anora: The Belgian tax filing deadline is typically June 30...
+
+  You: When is garbage collection?
+  Anora: Next collection for your gemeente: PMD on Thursday...
+
+  You: Pharmacy on call 3500
+  Anora: The on-call pharmacy in 3500 Hasselt is...
+
+Medication tracking:
+  You: Add medication metformin at 8am and 8pm
+  Anora: Metformin added. I'll remind you at 8:00 and 20:00.
+
+  You: I took my metformin
+  Anora: Marked metformin as taken at 08:12.
+
+Health tracking:
+  You: My blood pressure is 130/85
+  Anora: Logged. Your average over 30 days is 128/83.
+
+  You: Doctor on March 15, bring blood results
+  Anora: Appointment scheduled. I'll remind you the day before.
+
+Guardian mode:
+  You: Set guardian for oma: jan, jan@example.com, +32400000000
+  Anora: Guardian enabled for oma → jan (alert level: medium).
+
+  You: List guardians
+  Anora: 1 active guardian: oma → jan (medium alerts).
+
+Emergency:
+  You: I smell gas
+  Anora: GAS LEAK DETECTED. Do NOT use switches. Open windows.
+         Leave the building. I'm alerting your emergency contacts.
+
+Privacy & vault:
+  You: Store my fire insurance
+  Anora: Document stored in your encrypted vault.
+
+  You: Where is my fire insurance?
+  Anora: Found: "fire insurance" — stored on 2026-03-20.
+
+Scam check:
+  You: Is this a scam urgent action required click kbc-secure.com
+  Anora: HIGH RISK — This looks like a phishing attempt. The
+         domain "kbc-secure.com" is not an official KBC domain.
+
+Safeonweb alerts:
+  You: What scams are going around?
+  Anora: 🔔 Latest Safeonweb.be scam alerts:
+         1. Phishing emails impersonating KBC bank
+         2. Fake bpost delivery SMS scam
+         3. Itsme identity theft warning
+
+Daily routine:
+  You: Create macro morning: time, weather, tasks
+  Anora: Macro "morning" created with 3 steps.
+
+  You: Run morning
+  
+
+  Anora: It's 8:15 AM. Weather: 12°C, cloudy. You have 3 pending tasks...
+
+Dutch conversation:
+  You: Stel taal in op Nederlands
+  Anora: Overgeschakeld naar Nederlands.
+
+  You: Wie zit op mijn netwerk?
+  Anora: Er zijn 7 apparaten gevonden op het netwerk...
+
+
+====================================================
+  PROJECT LAYOUT
+====================================================
+
+<your Anora project folder>/
+  anora.py               Main application
+  server.py              HTTP/HTTPS API server (GUI + remote console)
+  data/console.html      GUI console (Text/Voice modes, Tools panel)
+  anora_core/            Core modules
+    agents/              12 domain agents + coordinator (off by default)
+    care/                Check-in, medication, family, fall detection
+    config/              Schema validation, defaults
+    conversation/        Session memory, topics, summaries, references
+    health/              Vitals, appointments, trends
+    knowledge/           Belgium KB, reasoning, document Q&A, web search
+    memory/              FAISS semantic, episodic, procedural memory
+    network/             MQTT, DNS proxy, Home Assistant, DDoS, firewall
+    privacy/             Vault, encryption, audit
+    profile/             User adaptation, multi-user
+    runtime/             Skill registry, dispatcher, request context
+    safety/              Emergency protocols, escalation, guardian mode
+    security/            Auth, audit logging, rate limiting, session guard,
+                         prompt injection guard, shell sanitizer
+    self_evolving/       Self-awareness engine (codebase index, fix memory)
+    smart_home/          Device control
+    users/               User management
+    voice/               Wake word, TTS/STT, simplified mode
+    workflow/            Tasks, notes, approvals
+  anora_services/        Service layer (TTS, STT, Ollama, voice I/O)
+  skills/                31 skill modules (auto-discovered at startup)
+  languages/             Language profiles, parser, localized text
+  data/                  Runtime JSON, logs, memory, knowledge base
+  docs/                  User guides and vocabulary references
+  tests/                 200+ test files (6,300+ tests)
+  desktop/               Electron desktop app wrapper
+  scripts/               Launcher, setup, eval, and maintenance scripts
+
+
+IMPORTANT FILES
+---------------
+- Main app:       anora.py
+- Launcher:       scripts/start-anora.sh  (--gui for the browser console)
+- Server:         server.py
+- Config:         data/anora_config.json
+- Secrets:        data/secrets.json (API keys, HA token)
+- Knowledge DB:   data/knowledge/knowledge_base.db
+
+
+RUNTIME DATA FILES
+------------------
+Stored under data/:
+  memory/              Semantic memory (FAISS index + JSON)
+  runtime/             Task state, reminders, device registry, blocklists,
+                       guardian config, firewall state
+  logs/                Audit log, security events
+  session_memories/    Per-session conversation context
+  knowledge/           Belgium KB (SQLite) + ingested documents
+  security/            Auth state, brute-force tracking
+  users/               User profiles and preferences
+  vault/               Encrypted private document storage
+  self_evolving/       Codebase index, fix history (self-awareness)
+  reports/             Error/warning reports (rotating)
+
+
+DOCUMENTATION INDEX
+-------------------
+  HOW-TO-USE-EN.txt           (This file)
+  HOW-TO-USE-NL.txt           (Dutch guide)
+  HOW-TO-USE-FR.txt           (French guide)
+  VOCABULARY-REFERENCE-EN.txt (All English keywords)
+  VOCABULARY-REFERENCE-NL.txt (All Dutch keywords)
+  VOCABULARY-REFERENCE-FR.txt (All French keywords)
+  PROJECT-STRUCTURE.txt       (Detailed architecture)
+  SELF-EVOLVING-PLAN.md       (Self-evolving AI roadmap)
+  BRAINSTORM-STAGED-PLAN-v2.txt  (Future roadmap)
+
+
+── WAKE-ON-LAN (1 skill) ──
+
+Wake up computers and devices on your local network using
+Wake-on-LAN magic packets. No external dependencies needed.
+
+Commands:
+  "wake up my desktop"
+  "turn on my pc"
+  "wake my computer"
+  "start my desktop"
+
+Dutch: "zet mijn desktop aan", "start mijn pc"
+French: "réveille mon pc", "allume mon ordinateur"
+
+Setup: add WOL devices to data/anora_config.json:
+  "wol_devices": [
+    {"name": "desktop", "mac": "AA:BB:CC:DD:EE:FF"},
+    {"name": "server", "mac": "11:22:33:44:55:66", "broadcast": "192.168.1.255"}
+  ]
+Note: the target device must have WOL enabled in BIOS/UEFI.
+
+
+── INTERNET CONNECTIVITY MONITORING (1 skill) ──
+
+Anora monitors your internet connection in the background.
+When the connection drops, web-dependent skills are automatically
+disabled while local features (voice, smart home, memory, care,
+safety) continue working normally.
+
+Commands:
+  "internet status"
+  "is the internet working?"
+  "am I online?"
+  "check internet"
+
+Dutch: "internet status", "werkt het internet?"
+French: "statut internet", "suis-je en ligne?"
+
+Automatic behavior:
+  - On disconnect: "Internet connection lost. I'm still operational."
+  - On reconnect: "Internet connection restored."
+  - Web search, news, and online skills disabled while offline
+  - Smart home, voice, memory, care, safety all keep working
+
+Config: "connectivity_check_enabled": true (default) in anora_config.json
+
+
+── POWER / UPS MONITORING (1 skill) ──
+
+Monitors battery/UPS status and triggers emergency backups
+when power loss is detected. Supports Windows battery (laptops)
+and NUT (Network UPS Tools) for external UPS devices.
+
+Commands:
+  "power status"
+  "battery status"
+  "ups status"
+  "am I on battery?"
+
+Dutch: "stroom status", "batterij status"
+French: "statut alimentation", "statut batterie"
+
+Automatic behavior:
+  - On power loss: immediate backup of all critical data
+  - Low battery (< 20%): warning + reduced background operations
+  - Critical battery (< 5%): final backup + graceful shutdown
+  - On power restore: "Power restored. Back on mains electricity."
+
+Config: "ups_enabled": true, "ups_type": "wmi" or "nut" in anora_config.json
+
+
+── FAMILY ROUTINE TEMPLATES (2 skills) ──
+
+Pre-built smart home routines for common family scenarios.
+One command activates a complete sequence of actions.
+
+Commands:
+  "bedtime routine"          → dim lights, lock doors, lower thermostat
+  "morning routine"          → lights on, thermostat up, unlock door
+  "leaving home routine"     → all lights off, lock all doors, thermostat down
+  "arriving home routine"    → hallway + living room on, unlock, thermostat up
+  "list templates"           → show all available templates
+
+Dutch: "slaaptijd routine", "ochtend routine", "vertrek routine"
+French: "routine coucher", "routine matin", "routine départ"
+
+Templates are customizable in data/runtime/family_routine_templates.json.
+Each template defines steps (turn_on, turn_off, lock, set_temperature)
+and optional countdown warnings (15 min, 5 min before execution).
+
+
+── AUTOMATION RULES — IF-THEN ENGINE (3 skills) ──
+
+Create smart automation rules using natural language.
+Rules trigger automatically when conditions are met.
+
+Commands:
+  "when I leave home, then turn off all lights"
+  "if temperature in bedroom drops below 18, then turn on heating"
+  "when internet goes down, then say alert"
+  "when power goes out, then say backup started"
+  "list automation rules"
+  "delete rule leave_home"
+
+Dutch: "als ik vertrek, dan zet uit alle lichten"
+       "toon regels", "verwijder regel"
+French: "quand je pars, alors éteins les lumières"
+        "liste règles", "supprimer règle"
+
+Supported triggers:
+  - State changes (temperature, sensor values)
+  - Events (leaving home, arriving home)
+  - Connectivity (internet goes down/up)
+  - Power (power outage, battery level)
+
+Supported actions:
+  - Smart home (turn on/off, lock, set temperature)
+  - Voice alerts (announce messages)
+  - Run routines (execute named routines)
+
+Rules have a 5-minute cooldown by default to prevent rapid re-triggering.
+Rules persist in data/runtime/automation_rules.json.
+
+The AutomationAgent handles rule management through the coordinator.
+It collaborates with SmartHomeAgent and NetworkAgent for actions.
+
+
+RUNNING TESTS
+--------------
+  cd <your Anora project folder>
+  source .venv/bin/activate
+  python -m pytest tests/ -v --tb=short
+
+  Or the one-command runner: ./scripts/run-tests.sh
+
+All 6,300+ tests should pass across 200+ test files.
+
+
+TIPS
+----
+- Use natural language -- you don't need exact keywords
+- Anora understands variations in English, Dutch, and French
+- Your language preference is saved after you switch
+- Ask follow-up questions -- Anora remembers context
+- Mix languages if comfortable -- Anora handles all three
+- If voice input is disabled, type commands at the prompt
+- Start with "Hello" or simple questions for your first time
+- Set your gemeente early -- unlocks local Belgian services
+- Set up emergency contacts for safety features
+- Set up a guardian for elderly family members
+- Configure WOL devices to wake up computers by voice
+- Use "bedtime routine" for a one-command wind-down
+- Create automation rules for hands-free smart home control
+
+====================================================

@@ -1,0 +1,1117 @@
+====================================================
+  Anora — GUIDE D'UTILISATION (FRANÇAIS)
+  Mis à jour: 2026-07-17 | Build Linux | 185 compétences dans 31 modules
+  Assistant domestique local, trilingue (EN/NL/FR)
+  Renforcé: scoring de confiance, protection mémoire,
+            auto-correction, mode gardien v2
+====================================================
+
+
+DÉMARRAGE RAPIDE
+----------------
+Deux façons de démarrer : un raccourci Bureau, ou une commande terminal.
+
+RACCOURCIS BUREAU (le plus simple):
+  Anora (GUI)  → ouvre la console web dans votre navigateur (mode Texte ou Voix)
+  Anora (CLI)  → lance Anora directement dans un terminal (voix + texte, sans navigateur)
+  Ne lancez pas les deux en même temps — ils se disputeraient le microphone.
+
+DEPUIS UN TERMINAL:
+  cd <votre dossier de projet Anora>
+  ./scripts/start-anora.sh --gui     → mode GUI, ouvre http://127.0.0.1:8787
+  ./scripts/start-anora.sh           → mode CLI (terminal uniquement)
+
+Premier lancement uniquement: start-anora.sh exécute automatiquement
+une configuration initiale (crée l'environnement virtuel Python,
+installe les dépendances). Nécessite Python 3.10+.
+
+
+LANGUE ET VOIX
+--------------
+Anora prend en charge 3 langues:
+- Anglais (par défaut)
+- Néerlandais (nl-NL, nl-BE)
+- Français (fr-FR, fr-BE)
+
+Changer la langue:
+- "définis la langue en français"
+- "définis la langue en anglais"
+- "définis la langue en néerlandais"
+- "langue" (afficher la langue actuelle)
+
+Détection automatique: si vous parlez systématiquement une langue (60%
+de vos 50 dernières requêtes), Anora bascule automatiquement.
+
+
+COMMENT ANORA ROUTE VOS DEMANDES
+----------------------------------
+Anora fait correspondre ce que vous dites à une compétence via un
+registre de compétences rapide et déterministe — d'abord les
+correspondances exactes, puis des règles de mots-clés tolérantes,
+puis une correspondance approximative — avant même d'appeler le LLM.
+Cela la garde rapide et prévisible, et c'est le chemin qui gère
+presque tout ce que vous dites.
+
+En dessous, Anora dispose aussi de 12 agents de domaine
+(automatisation, soins, conversation, santé, connaissances, mémoire,
+réseau, vie privée, profil, sécurité, maison intelligente, workflow)
+conçus pour un mode de routage multi-agents plus collaboratif. Cette
+couche est entièrement construite et testée, mais elle est DÉSACTIVÉE
+par défaut — des tests A/B en conditions réelles n'ont montré aucune
+différence mesurable par rapport au registre de compétences, donc
+elle reste désactivée pour garder le système simple et rapide. Elle
+peut être réactivée plus tard (coordinator_routing_enabled dans
+data/anora_config.json) si un cas d'usage nécessite vraiment une
+collaboration agent-à-agent.
+
+Pas besoin d'y penser — parlez simplement naturellement.
+
+
+LA CONSOLE GUI
+----------------
+Ouvrir Anora en mode GUI vous donne une console navigateur avec les
+modes Texte et Voix, interchangeables à tout moment via les boutons
+en haut.
+
+Se connecter:
+  1. Cliquez sur "Tools" (en haut à droite).
+  2. Entrez votre PIN et cliquez sur "Get Token" — cela authentifie
+     la session du navigateur (le jeton est mémorisé pour la
+     prochaine fois).
+  3. Choisissez votre Région (Flandre/Bruxelles/Wallonie) et votre
+     Langue, puis "Confirm Language & Region".
+
+Le panneau Tools comporte trois sections — cliquez sur un titre
+pour l'ouvrir:
+  🔑 Connection            PIN, jeton de session, région, langue
+  🔊 Sound & Voice         synthèse vocale on/off, moteur neuronal
+                           Piper on/off, vitesse de la voix, débit
+                           audio GUI
+  🔐 Permissions & Access  Microphone (nécessaire pour le mode Voix),
+                           Localisation (nécessaire pour la météo/
+                           compétences de localisation), un test de
+                           Haut-parleur, et un véritable interrupteur
+                           Internet on/off — le désactiver garde
+                           Anora entièrement locale, sans recherches web
+
+Le microphone et la localisation utilisent l'invite d'autorisation
+propre à votre navigateur — Anora ne contrôle pas cela, votre
+navigateur si. L'accès Internet est le seul véritable interrupteur
+côté serveur de ce panneau.
+
+
+====================================================
+  TOUTES LES COMPÉTENCES — Ce qu'Anora peut faire
+====================================================
+
+
+── 1. CONTRÔLE MAISON INTELLIGENTE (4 compétences) ──
+
+Contrôlez lampes, interrupteurs et thermostats via Home Assistant ou MQTT.
+
+Commandes:
+  "allume la cuisine"
+  "éteins la chambre"
+  "allumer le salon"
+  "règle le thermostat à 21"
+  "thermostat à 19 degrés"
+  "température à 20"
+  "est-ce que le salon est allumé?"
+  "est-ce que la lampe est allumée?"
+
+Configuration: home_assistant_url + ha_token dans data/secrets.json.
+Enregistrez les appareils: utilisez le registre d'appareils pour nommer vos appareils.
+
+
+── 2. ROUTINES MAISON INTELLIGENTE (4 compétences) ──
+
+Créez des routines automatisées combinant plusieurs actions
+(lumières, climat, serrures, etc.).
+
+Commandes:
+  "crée routine bonne nuit: éteindre salon, verrouiller porte"
+  "lance routine bonne nuit"
+  "liste routines"
+  "supprime routine bonne nuit"
+
+
+── 3. ADMINISTRATION RÉSEAU (9 compétences) ──
+
+Surveillez votre réseau domestique, identifiez les appareils, et
+filtrez les sites dangereux.
+
+Commandes:
+  "qui est sur mon réseau?"       → scan tous les appareils sur le LAN
+  "scanner le réseau"             → identique
+  "identifier les appareils"      → fingerprint & classifie les appareils
+  "nommer appareil 192.168.1.23 Thermostat Cuisine"
+  "types d'appareils"             → catégories d'appareils connus
+  "nouveaux appareils?"           → alerte pour appareils inconnus
+  "vérifier menaces réseau"       → scan connexions suspectes
+  "bloquer facebook.com"          → ajoute au filtre DNS
+  "débloquer facebook.com"        → retire du filtre DNS
+  "statistiques dns"              → combien de sites bloqués
+
+Note: le proxy DNS bloque 5,9M+ domaines (publicités, malwares,
+      phishing, contenu adulte, arnaques crypto).
+
+
+── 4. SÉCURITÉ RÉSEAU — DDoS & Pare-feu (NOUVEAU) ──
+
+Protection réseau avancée: détection DDoS et blocage automatique
+par pare-feu des IP menaçantes.
+
+DÉTECTION DDoS:
+  Anora surveille les connexions simultanées par IP distante.
+  Si une seule IP dépasse le seuil (par défaut: 100 connexions),
+  elle est signalée comme attaque DDoS potentielle et peut être
+  automatiquement bloquée.
+
+  "vérifier les DDoS"                  → scan d'inondation de connexions
+  "combien de connexions de 8.8.8.8?"  → comptage en temps réel par IP
+
+BLOCAGE AUTOMATIQUE PAR PARE-FEU:
+  Lorsque des IP menaçantes sont détectées (via threat_ips.txt ou DDoS),
+  Anora peut automatiquement ajouter des règles de pare-feu OS:
+  - Windows: netsh advfirewall (blocage entrant)
+  - Linux: iptables INPUT DROP
+
+  "bloquer IP 1.2.3.4"           → bloquer immédiatement une IP
+  "débloquer IP 1.2.3.4"         → supprimer le blocage pare-feu
+  "IPs bloqués"                  → lister tous les blocages actifs
+  "nettoyer blocages expirés"    → supprimer les blocages après refroidissement (24h)
+
+SÉCURITÉ:
+  - Les IP privées/loopback (192.168.x, 10.x, 127.x) ne sont JAMAIS bloquées
+  - Maximum 500 règles pour éviter la création incontrôlée de règles
+  - Tous les blocages expirent automatiquement après 24 heures (configurable)
+  - État sauvegardé dans data/runtime/firewall_state.json
+
+
+── 4b. RENFORCEMENT DE LA SÉCURITÉ (NOUVEAU — protection en arrière-plan) ──
+
+Trois nouveaux modules de sécurité protègent Anora contre les attaques avancées.
+Ils fonctionnent automatiquement en arrière-plan — aucune commande utilisateur nécessaire.
+
+GARDE DE SESSION (anora_core/security/session_guard.py):
+  Protège contre la fixation de session, le rejeu et le détournement.
+  - Tous les ID de session sont aléatoires cryptographiquement sur 128 bits
+  - Sessions liées au contexte client (agent utilisateur / ID du locuteur)
+  - Détection de rejeu: réutilisation de tokens invalidés/expirés déclenche des alertes
+  - Abus IP concurrent: même token depuis 3+ IP invalidé automatiquement
+  - Rotation de session lors d'élévation de privilèges (ex. confirmation PIN)
+  - Expiration automatique après 1 heure (configurable)
+
+GARDE D'INJECTION DE PROMPT (anora_core/security/prompt_injection_guard.py):
+  Bloque les entrées LLM adversariales avant qu'elles n'atteignent le dispatcheur.
+  - Blocages durs: "ignore les instructions précédentes", changement de rôle,
+    extraction du prompt système, changement de mode, contournement de sécurité
+  - Nettoyage doux: injection de délimiteurs, réinitialisation de contexte
+  - Défense d'encodage: caractères zero-width supprimés, détection d'homographes
+    cyrilliques, suppression de payloads base64
+  - Injection indirecte: vérifie les faits en mémoire, contenu KB, noms d'appareils
+  - Réponses de rejet sûres trilingues (EN/NL/FR)
+
+ASSAINISSEUR SHELL (anora_core/security/shell_sanitizer.py):
+  Assainit toutes les chaînes avant qu'elles ne touchent la couche OS.
+  - Noms d'appareils: bloque les métacaractères shell, substitution de commande,
+    octets nuls, injection de nouvelle ligne, injection d'arguments
+  - Domaines: valide le format, bloque la traversée de chemin
+  - Adresses IP: valide IPv4/IPv6 avec CIDR optionnel
+  - Adresses MAC: valide et normalise en format séparé par deux-points
+  - Chemins de fichiers: bloque la traversée, octets nuls, expansion shell,
+    impose le confinement au répertoire de base
+  - Arguments de sous-processus: blocage strict des métacaractères
+
+Ces gardes sont intégrés dans le flux d'authentification du serveur, le dispatcheur,
+et toutes les opérations face à l'OS. 175 tests couvrent tous les vecteurs d'attaque.
+
+
+── 5. MÉMOIRE & APPRENTISSAGE — Former Anora (12 compétences) ──
+
+Anora apprend de vous. Elle stocke les faits en mémoire sémantique FAISS
+et peut les retrouver par sens, pas seulement par mots exacts.
+
+COMMENT ENSEIGNER:
+  "retiens que mon anniversaire est le 5 mars"
+  "retiens que ma couleur préférée est le bleu"
+  "retiens que Lucas est allergique aux arachides"
+  "apprends que la capitale de la Belgique est Bruxelles"
+
+COMMENT RAPPELER:
+  "quel est mon anniversaire?"
+  "que sais-tu sur Lucas?"
+  "qui est Lucas?"
+  "rappelle le mot de passe WiFi"
+
+COMMENT CORRIGER:
+  "corrige: mon anniversaire est en fait le 6 mars"
+
+COMMENT OUBLIER:
+  "oublie mon mot de passe WiFi"
+  "efface toute la mémoire"
+
+AUTRES COMMANDES:
+  "montre la mémoire"
+  "exporte la mémoire"
+  "qu'as-tu appris de moi?"
+  "active l'auto-apprentissage"
+
+CONSEILS:
+  - Soyez explicite: "retiens que..." est le déclencheur le plus fort
+  - Utilisez "qui est" pour les personnes: "qui est mon médecin?"
+  - Anora comprend les 3 langues en mémoire — enseignez dans n'importe laquelle
+  - Les faits sont stockés comme vecteurs — recherche par sens, pas par mots
+  - Peut stocker des milliers de faits efficacement (FAISS monte à millions)
+
+
+── 6. SOINS & MÉDICAMENTS (6 compétences) ──
+
+Suivi des médicaments, horaires, et demande d'aide.
+
+MÉDICAMENTS:
+  "ajouter médicament metformine à 8h et 20h"
+  "j'ai pris ma metformine"         → marquer comme pris
+  "quels médicaments je prends?"     → lister tout
+  "est-ce que maman a pris ses médicaments?"  → statut famille
+  "retirer metformine de mes médicaments"
+
+DEMANDE D'AIDE:
+  "je suis tombé"                    → détection de chute & alerte
+  "je ne peux pas me lever"          → notifie contacts d'urgence
+  "aide"
+
+Notes:
+  - Escalade médicaments: si quelqu'un oublie une dose, Anora
+    alerte automatiquement les contacts familiaux.
+  - L'Agent Soins gère les check-ins quotidiens pour les aînés
+    avec niveaux d'escalade (1-4).
+  - Hub Familial: les membres de la famille peuvent échanger des
+    messages et se coordonner via Anora.
+
+
+── 7. SUIVI DE SANTÉ (6 compétences) ──
+
+Enregistrez vos signes vitaux, rendez-vous, et rappels de pause.
+
+SIGNES VITAUX:
+  "ma tension est 130/85"            → enregistre la tension
+  "je pèse 78 kilos"                 → enregistre le poids
+  "tendance tension artérielle?"     → historique récent
+
+Signes supportés: tension, poids, rythme cardiaque, température,
+glycémie.
+
+RENDEZ-VOUS:
+  "médecin le 15 mars, apporter résultats sanguins"
+  "mon prochain rendez-vous?"
+  "mes rendez-vous"
+
+PAUSES:
+  "rappelle-moi de faire une pause toutes les 2 heures"
+
+Notes:
+  - Anora envoie des rappels la veille et le matin du rendez-vous.
+  - Les tendances de santé sont analysées sur 30 jours par défaut.
+
+
+── 8. URGENCE & SÉCURITÉ (11 compétences) ──
+
+Protocoles d'urgence, mots de panique, contacts d'urgence.
+
+DÉCLENCHEURS D'URGENCE:
+  "je sens du gaz"             → protocole fuite de gaz
+  "il y a un incendie"         → protocole incendie
+  "quelqu'un est entré"        → alerte intrus
+  "urgence médicale"           → appel à l'aide
+  "il y a une inondation"      → protocole inondation
+
+CONTACTS D'URGENCE:
+  "mon contact d'urgence est Jan, jan@example.com"
+  "liste contacts d'urgence"
+  "supprimer contact d'urgence Jan"
+
+MOTS DE PANIQUE:
+  "définir mot de panique 'au secours' pour déclencher médical"
+  "liste mots de panique"
+  "supprimer mot de panique 'au secours'"
+
+Toutes les urgences fonctionnent dans les 3 langues. Anora notifie
+les contacts d'urgence et escalade automatiquement.
+
+
+── 9. MODE GARDIEN (5 compétences) — NOUVEAU ──
+
+Configurez un gardien de confiance (membre de la famille, aidant) qui
+reçoit des alertes lorsqu'Anora détecte des situations à risque
+pour un utilisateur âgé.
+
+ACTIVER LE GARDIEN:
+  "activer mode gardien pour mamie: jan, jan@example.com, +32400000000"
+  "activer gardien pour mamie avec niveau d'alerte élevé"
+
+NIVEAUX D'ALERTE:
+  - "bas"     = résumé quotidien des événements (résumé par email)
+  - "moyen"   = alerte immédiate uniquement pour les événements à haut risque (par défaut)
+  - "élevé"   = alerte immédiate pour CHAQUE événement signalé
+
+GÉRER LES GARDIENS:
+  "statut mode gardien"            → afficher toutes les configurations gardien actives
+  "qui est protégé?"               → afficher le gardien pour un utilisateur spécifique
+  "désactiver gardien"             → supprimer la relation de gardien
+
+Config sauvegardée dans: data/runtime/guardian_config.json
+
+
+── 10. TÂCHES & RAPPELS (8 compétences) ──
+
+TÂCHES:
+  "ajoute tâche faire les courses"
+  "montre les tâches"
+  "tâche terminée 1"
+  "supprime tâche 3"
+  "efface les tâches terminées"
+
+RAPPELS:
+  "rappelle-moi dans 5 minutes d'appeler maman"
+  "rappelle-moi tous les jours à 9h prendre vitamines"
+  "rappelle-moi chaque lundi à 10h réunion d'équipe"
+  "montre les rappels"
+  "annule rappel 2"
+
+
+── 11. NOTES (5 compétences) ──
+
+  "note réunion avec Jan sur le projet"
+  "montre les notes"
+  "cherche notes projet"
+  "résumé note 3"
+  "supprime note 5"
+
+
+── 12. MACROS — Chaînes de commandes (4 compétences) ──
+
+Créez des raccourcis qui exécutent plusieurs commandes vocales.
+
+  "crée macro matin: heure, météo, tâches"
+  "lance matin"
+  "liste les macros"
+  "supprime macro matin"
+
+Exemples de macros:
+  "routine matinale" → heure + météo + tâches + rappels
+  "vérification nocturne" → statut + rappels
+
+Note: Les macros chaînent des commandes vocales. Les routines
+      (Section 2) chaînent des actions domotiques — ce sont des
+      fonctionnalités différentes.
+
+
+── 13. VIE PRIVÉE & COFFRE-FORT (6 compétences) ──
+
+Vérifiez votre confidentialité et stockez des documents sensibles
+dans un coffre-fort chiffré.
+
+CONFIDENTIALITÉ:
+  "statut de confidentialité"    → votre niveau de confidentialité
+  "audit de confidentialité"     → vérification complète
+
+COFFRE-FORT — Stockage chiffré:
+  "stocker mon assurance incendie"     → sauvegarder dans le coffre
+  "où est mon assurance incendie?"     → rechercher dans le coffre
+  "quels documents ai-je?"             → lister le contenu
+  "supprimer ma vieille assurance"     → retirer du coffre
+
+
+── 14. DÉTECTION D'ARNAQUES (4 compétences) ──
+
+Vérifiez les messages suspects pour phishing ou arnaques. Maintenant avec
+intégration Safeonweb.be — Anora croise vos messages avec les dernières
+alertes d'arnaque belges du Centre pour la Cybersécurité Belgique (CCB).
+
+VÉRIFICATION ARNAQUE:
+  "est-ce une arnaque action urgente cliquez ici kbc-secure.com"
+  "signaler arnaque [texte du message]"
+
+ALERTES SAFEONWEB.BE (NOUVEAU):
+  "alertes safeonweb"                  → afficher les dernières alertes d'arnaque belges
+  "alertes safeonweb KBC"             → rechercher des alertes par sujet
+  "actualiser safeonweb"              → forcer le rafraîchissement du flux
+
+  Le flux Safeonweb.be est mis en cache localement et actualisé toutes les 4 heures.
+  Lorsque vous vérifiez un message avec "est-ce une arnaque", Anora le croise
+  automatiquement avec les alertes Safeonweb connues pour plus de précision.
+
+
+── 15. CONNAISSANCES BELGES (10 compétences) ──
+
+Posez des questions sur la vie belge dans n'importe quelle langue. 13 sujets couverts dont
+poubelles, pharmacie, impôts, énergie, et vacances.
+
+COMMUNE & ADMIN:
+  "j'habite à Beringen"               → définir votre commune
+  "comment déclarer mes impôts?"
+  "ouvrir le portail fiscal belge"
+
+COLLECTE DE POUBELLES:
+  "quand est la collecte des poubelles?"
+  "quand est le jour du PMC?"
+
+PHARMACIE DE GARDE:
+  "pharmacie de garde 3500"            → par code postal
+
+ÉCHÉANCES TAXES & ADMIN:
+  "dates limites impôts"               → échéances à venir
+  "mon assurance auto se renouvelle le 15 novembre"
+
+VACANCES SCOLAIRES:
+  "vacances scolaires Flandre"
+  "quand sont les prochaines vacances scolaires?"
+
+CONTRATS D'ÉNERGIE:
+  "contrat énergie"                    → revoir le contrat actuel
+  "définir contrat énergie Engie 0.28 EUR/kWh fin 2027-03-15"
+  "mon contrat d'énergie est bon?"
+
+AUTRES SUJETS:
+  - Rendez-vous médecin & mutualité
+  - Services communaux (inscription, eID, passeport)
+  - Transports en commun (SNCB, TEC, STIB, De Lijn)
+  - Jours fériés
+  - eBox boîte aux lettres numérique
+  - Logement, emploi, allocations, banque, éducation, cybersécurité
+
+
+── 16. INFORMATION & CONNAISSANCES (6 compétences) ──
+
+Demandez n'importe quoi à Anora — elle essaie l'IA locale d'abord, puis le web.
+
+  "qu'est-ce que la photosynthèse?"
+  "définis schadenfreude"
+  "actualités"
+  "explique pourquoi le ciel est bleu"
+
+Contrôle IA:
+  "active ollama" / "désactive ollama"
+  "statut ollama"
+  "change modèle en mistral"
+
+Avancé:
+  - Raisonnement multi-étapes avec chaîne de pensée
+  - Attribution des sources — les réponses citent l'origine
+  - Q&A documents — posez des questions sur des fichiers locaux
+
+
+── 17. DIVERTISSEMENT (5 compétences) ──
+
+  "raconte une blague"
+  "inspire-moi"
+  "raconte une histoire"
+  "lance les dés"
+  "lance un d20"               → lance un dé à 20 faces
+  "pile ou face"
+
+
+── 18. HEURE & DATE (4 compétences) ──
+
+  "quelle heure est-il?"
+  "quelle est la date?"
+  "minuteur 10 minutes pâtes"
+  "chronomètre start" / "chronomètre stop" / "chronomètre tour"
+
+
+── 19. LOCALISATION & MÉTÉO (3 compétences) ──
+
+  "où suis-je?"
+  "quel temps fait-il?"
+  "prévisions météo"
+
+
+── 20. WEB & MÉDIAS (8 compétences) ──
+
+  "ouvre youtube.com"
+  "cherche recettes de chocolat belge"
+  "wikipedia Albert Einstein"
+  "youtube chats drôles"
+  "joue Spotify jazz"
+  "joue musique"
+  "ouvre Google Photos"
+
+
+── 21. SON & VOIX (5 compétences) ──
+
+  "muet" / "son"
+  "volume plus" / "volume moins"
+  "muet système"
+
+
+── 22. DIAGNOSTICS SYSTÈME (4 compétences) ──
+
+  "statut"                 → vérification complète de la santé du système
+  "docteur"                → intégrité des fichiers + vérification des dépendances
+  "diagnostics voix"       → backend TTS + vérification audio
+  "test sécurité"          → test d'email d'alerte de sécurité
+
+
+── 23. SYSTÈME & RÉSEAU (4 compétences) ──
+
+  "info système"           → OS, CPU, RAM, version Python
+  "ping google.com"        → test de connectivité (approbation nécessaire)
+  "quelle est mon ip?"     → IP publique + locale
+  "test de vitesse"        → test de bande passante internet
+
+
+── 24. CONVERSATION (5 compétences) ──
+
+  "montre l'historique"    → 10 derniers échanges
+  "répète ça"              → répéter la dernière réponse
+  "définis la langue en anglais"
+  "règle mon ton en formel"
+  "règle mon expertise en débutant"
+
+Mémoire de session: Anora suit les sujets, résout les pronoms
+("ça", "cela", "ce"), et peut résumer les conversations.
+
+TON & EXPERTISE:
+  Tons: formel, décontracté, amical, bref
+  Niveaux: débutant, intermédiaire, expert
+
+
+── 25. APPROBATION (4 compétences) ──
+
+  "montre en attente"
+  "approuve 1"
+  "rejette 2"
+  "nettoie en attente"
+
+
+── 26. PRESSE-PAPIERS (2 compétences) ──
+
+  "résume mon presse-papiers"
+  "sauvegarde le presse-papiers en note"
+
+
+── 27. DOCUMENTS (1 compétence) ──
+
+  "résume fichier C:\rapport.pdf"
+  Formats supportés: TXT, PDF, DOCX, PPTX, XLSX et code.
+  Maximum: 12.000 caractères traités.
+
+
+── 28. RECHERCHE DE FICHIERS (1 compétence) ──
+
+  "cherche fichier budget"
+  "cherche fichiers rapport"
+  "cherche contenu:bonjour"
+
+
+── 29. ADMINISTRATION UTILISATEURS (7 compétences) ──
+
+Réservé aux administrateurs:
+  "montre les utilisateurs"
+  "ajoute utilisateur lucas"
+  "supprime utilisateur lucas"
+  "définis pin lucas 123456"
+  "permissions lucas"
+  "bloque utilisateur lucas"
+  "débloque utilisateur lucas"
+
+
+── 30. IMPORT DE CONNAISSANCES (1 compétence) ──
+
+  "importe les téléchargements" → importe automatiquement les fichiers
+                                   du dossier Téléchargements dans la
+                                   base de connaissances consultable
+
+
+── 31. AUTO-ÉVOLUTION — Anora Peut Se Réparer & Construire (10 compétences) ──
+
+Les 4 phases d'auto-évolution sont TERMINÉES. Anora peut:
+  ✅ Connaître son propre code (index FAISS de sa base de code)
+  ✅ Trouver ses propres problèmes (tests échoués, mauvais scores)
+  ✅ Corriger ses propres bugs (via IA locale ou Claude)
+  ✅ Construire de NOUVELLES compétences à partir de votre description
+  ✅ Revenir en arrière si elle casse quelque chose
+
+DITES SIMPLEMENT CES COMMANDES:
+
+VÉRIFIER LA SANTÉ:
+  "vérifie ta santé"                  → montre compétences, agents, état de l'index
+  "es-tu en bonne santé?"
+
+TROUVER LES PROBLÈMES:
+  "diagnostique-toi"                  → trouve les tests échoués, mauvais scores
+  "trouve tes problèmes"
+
+CORRIGER LES PROBLÈMES:
+  "répare tes tests"                  → répare automatiquement ce qu'elle peut
+  "répare-toi"
+
+CONSTRUIRE DE NOUVELLES COMPÉTENCES:
+  "construis-moi une compétence qui suit l'eau"
+  "crée une nouvelle compétence pour suivre les colis"
+
+  → Anora montre d'abord un APERÇU. Ensuite dites:
+  "confirme la compétence"
+  → Elle crée le fichier de compétence + fichier de test automatiquement!
+
+VÉRIFIER LES SCORES:
+  "vérifie tes scores RAGAS"          → montre les métriques de qualité
+  "comment sont tes scores?"
+
+COMPÉTENCES & AGENTS:
+  "quelles compétences as-tu?"        → liste toutes les compétences de son index
+  "quels agents as-tu?"               → liste tous les agents avec domaines
+
+HISTORIQUE DES RÉPARATIONS:
+  "montre ton historique de réparations" → ce qu'elle a réparé avant
+  "qu'as-tu réparé?"
+
+RECONSTRUIRE L'INDEX:
+  "reconstruis ton index"             → rafraîchit sa connaissance du code
+  "rafraîchis tes connaissances"
+
+COMMENT ÇA MARCHE EN COULISSE:
+  Quand vous dites "répare tes tests", Anora:
+  1. Scanne les problèmes (tests échoués, mauvais scores, index périmé)
+  2. Choisit le bon modèle d'IA:
+     - Fix simple (typo, import) → llama3.2:3b (rapide, gratuit, sur GPU)
+     - Fix moyen (échec de test) → qwen2.5-coder:7b (plus lent, gratuit, sur CPU)
+     - Fix difficile (nouvelle logique) → API Claude (coûte de l'argent, dernier recours)
+  3. Génère un correctif
+  4. Vérifie que le correctif est sûr (code valide, pas trop gros, pas de patterns dangereux)
+  5. Crée une sauvegarde du fichier original
+  6. Applique le correctif
+  7. Exécute les tests pour vérifier
+  8. Si les tests empirent → retour automatique à la sauvegarde
+  9. Enregistre ce qu'elle a fait pour apprendre la prochaine fois
+
+RÈGLES DE SÉCURITÉ (elle ne les enfreint JAMAIS):
+  - Crée toujours une sauvegarde avant de modifier un fichier
+  - Ne modifie jamais: anora.py, server.py, fichiers de config (a besoin de votre OK)
+  - N'utilise jamais de code dangereux (eval, exec, os.system)
+  - Maximum 200 lignes modifiées par correctif
+  - Si les tests empirent → retour automatique
+  - Tous les correctifs sont enregistrés dans data/self_evolving/fix_history.json
+
+CONSTRUIRE DES PHASES ENTIÈRES:
+  Anora peut corriger des bugs et construire des compétences
+  individuelles, mais elle ne peut pas construire seule une phase
+  entière du projet (trop complexe). Pour cela, travaillez
+  directement avec Claude dans ce dossier de projet — décrivez ce
+  que vous voulez et avancez étape par étape, de la même manière
+  que tout ce système a été construit et stabilisé.
+
+Voir docs/SELF-EVOLVING-PLAN.md pour la feuille de route technique complète.
+Voir anora_core/self_evolving/ANORA_CONSTITUTION.md pour toutes les règles.
+
+
+── WAKE-ON-LAN (1 compétence) ──
+
+Réveillez les ordinateurs et appareils sur votre réseau local via
+les paquets magiques Wake-on-LAN. Aucune dépendance externe nécessaire.
+
+Commandes:
+  "réveille mon pc"
+  "démarre mon ordinateur"
+  "allume mon pc"
+
+Configuration: ajoutez les appareils WOL dans data/anora_config.json:
+  "wol_devices": [
+    {"name": "desktop", "mac": "AA:BB:CC:DD:EE:FF"},
+    {"name": "server", "mac": "11:22:33:44:55:66", "broadcast": "192.168.1.255"}
+  ]
+Note: l'appareil cible doit avoir le WOL activé dans le BIOS/UEFI.
+
+
+── SURVEILLANCE DE CONNECTIVITÉ INTERNET (1 compétence) ──
+
+Anora surveille votre connexion internet en arrière-plan.
+Quand la connexion tombe, les compétences dépendantes du web sont
+automatiquement désactivées tandis que les fonctionnalités locales
+(voix, maison intelligente, mémoire, soins, sécurité) continuent
+de fonctionner normalement.
+
+Commandes:
+  "statut internet"
+  "est-ce que internet fonctionne?"
+  "suis-je en ligne?"
+  "vérifier internet"
+
+Comportement automatique:
+  - En cas de déconnexion: "Connexion internet perdue. Je suis toujours opérationnelle."
+  - En cas de reconnexion: "Connexion internet rétablie."
+  - Recherche web, actualités et compétences en ligne désactivées hors ligne
+  - Maison intelligente, voix, mémoire, soins, sécurité continuent tous de fonctionner
+
+Config: "connectivity_check_enabled": true (par défaut) dans anora_config.json
+
+
+── SURVEILLANCE ALIMENTATION / UPS (1 compétence) ──
+
+Surveille l'état de la batterie/UPS et déclenche des sauvegardes
+d'urgence lors de la détection d'une perte de courant. Supporte
+la batterie Windows (portables) et NUT (Network UPS Tools) pour
+les appareils UPS externes.
+
+Commandes:
+  "statut alimentation"
+  "statut batterie"
+  "statut onduleur"
+  "suis-je sur batterie?"
+
+Comportement automatique:
+  - En cas de coupure: sauvegarde immédiate de toutes les données critiques
+  - Batterie faible (< 20%): avertissement + opérations d'arrière-plan réduites
+  - Batterie critique (< 5%): dernière sauvegarde + arrêt gracieux
+  - Au rétablissement: "Alimentation rétablie. De retour sur le secteur."
+
+Config: "ups_enabled": true, "ups_type": "wmi" ou "nut" dans anora_config.json
+
+
+── MODÈLES DE ROUTINES FAMILIALES (2 compétences) ──
+
+Routines domotiques prédéfinies pour les scénarios familiaux courants.
+Une seule commande active une séquence complète d'actions.
+
+Commandes:
+  "routine coucher"            → baisser les lumières, verrouiller portes, baisser thermostat
+  "routine matin"              → lumières allumées, thermostat monté, déverrouiller porte
+  "routine départ"             → toutes lumières éteintes, verrouiller toutes portes, thermostat bas
+  "routine arrivée"            → couloir + salon allumés, déverrouiller, thermostat monté
+  "liste modèles"              → afficher tous les modèles disponibles
+
+Les modèles sont personnalisables dans data/runtime/family_routine_templates.json.
+Chaque modèle définit des étapes (allumer, éteindre, verrouiller, régler_température)
+et des avertissements optionnels de compte à rebours (15 min, 5 min avant exécution).
+
+
+── RÈGLES D'AUTOMATISATION — MOTEUR SI-ALORS (3 compétences) ──
+
+Créez des règles d'automatisation intelligentes en langage naturel.
+Les règles se déclenchent automatiquement lorsque les conditions sont remplies.
+
+Commandes:
+  "quand je pars, alors éteins les lumières"
+  "si la température dans la chambre descend sous 18, alors allume le chauffage"
+  "quand internet tombe, alors dis alerte"
+  "quand le courant coupe, alors dis sauvegarde lancée"
+  "liste règles"
+  "supprimer règle départ"
+
+Déclencheurs supportés:
+  - Changements d'état (température, valeurs de capteurs)
+  - Événements (quitter la maison, arriver à la maison)
+  - Connectivité (internet tombe/revient)
+  - Alimentation (coupure de courant, niveau de batterie)
+
+Actions supportées:
+  - Maison intelligente (allumer/éteindre, verrouiller, régler température)
+  - Alertes vocales (annoncer des messages)
+  - Exécuter des routines (exécuter des routines nommées)
+
+Les règles ont un temps de refroidissement de 5 minutes par défaut pour
+éviter les re-déclenchements rapides.
+Les règles sont sauvegardées dans data/runtime/automation_rules.json.
+
+
+── HUB FAMILIAL (8 compétences) — NOUVEAU ──
+
+Communiquez et coordonnez-vous avec les membres de la famille via Anora.
+
+MESSAGES:
+  "dis à maman que le dîner est prêt"
+  "lis mes messages"
+  "ai-je des messages?"
+
+LISTE DE COURSES:
+  "ajouter du lait à la liste de courses"
+  "afficher liste de courses"
+  "vider la liste de courses"
+
+CORVÉES:
+  "rappelle Lucas de sortir les poubelles tous les jeudis"
+  "corvée faite"
+  "qui a quelque chose aujourd'hui?"
+
+
+====================================================
+  COMMENT FORMER ANORA — Conseils
+====================================================
+
+Anora devient plus intelligente à mesure que vous l'utilisez. Voici comment:
+
+1. ENSEIGNEZ DES FAITS EXPLICITEMENT
+   Dites "retiens que..." pour stocker un fait en mémoire sémantique.
+   Anora utilise la recherche vectorielle FAISS, donc elle trouve les faits par sens.
+   "Retiens que mon médecin est le Dr. Van den Berg à Leuven"
+   → Plus tard: "qui est mon médecin?" → le trouve même sans les mots exacts.
+
+2. CORRIGEZ LES ERREURS
+   Si Anora a appris quelque chose de faux:
+   "corrige: le rendez-vous est mardi, pas lundi"
+   Elle met à jour la mémoire existante, ne crée pas de doublon.
+
+3. UTILISEZ L'AUTO-APPRENTISSAGE
+   Dites "active l'auto-apprentissage" et Anora apprendra des conversations
+   normales — elle capte les faits que vous mentionnez naturellement.
+   Redites-le pour le désactiver.
+
+4. CRÉEZ DES MACROS POUR LES ROUTINES
+   Chaînez vos commandes quotidiennes:
+   "crée macro matin: heure, météo, tâches, rappels"
+   Puis dites simplement: "lance matin" chaque jour.
+
+5. FORMEZ DANS N'IMPORTE QUELLE LANGUE
+   Le modèle de mémoire est multilingue. Enseignez en français,
+   demandez en anglais — ça fonctionne parce que toutes les langues
+   partagent le même espace vectoriel.
+   "Retiens que mon anniversaire est le 5 mars"
+   → "when's my birthday?" → "March 5"
+
+6. POSEZ DES QUESTIONS DE SUIVI
+   Anora suit le contexte de conversation. Après une réponse, dites:
+   "dis-m'en plus", "pourquoi?", "continue"
+   Elle se souvient de quoi vous parliez.
+
+7. DONNEZ UN RETOUR
+   Si une réponse est fausse, dites-le:
+   "c'est faux, c'est en fait..."
+   Elle ajuste sa compréhension.
+
+8. LES PRONOMS FONCTIONNENT
+   Après avoir posé une question sur quelque chose, utilisez "ça", "cela":
+   "Qu'est-ce que FAISS?" → "C'est rapide?" → Elle sait "c'" = FAISS.
+
+9. CONFIGUREZ VOTRE COMMUNE
+   "j'habite à Beringen" → débloque les poubelles, pharmacies,
+   vacances scolaires pour votre région.
+
+10. SUIVEZ VOTRE SANTÉ
+    "ma tension est 130/85" — Anora construit une tendance dans le temps.
+    "médecin le 15 mars, apporter résultats" — elle vous rappellera.
+
+11. CONFIGUREZ VOS CONTACTS D'URGENCE
+    "mon contact d'urgence est Jan, jan@example.com"
+    "définir mot de panique 'au secours' pour déclencher médical"
+    → Anora peut escalader automatiquement si quelque chose ne va pas.
+
+12. CONFIGUREZ UN GARDIEN
+    "activer mode gardien pour mamie: jan, jan@example.com, +32400000000"
+    → Jan reçoit des alertes quand Anora détecte des situations à risque pour mamie.
+    Choisissez le niveau d'alerte: "bas" (résumé quotidien), "moyen"
+    (haut risque seulement), ou "élevé" (tout).
+
+
+====================================================
+  EXEMPLES DE CONVERSATION
+====================================================
+
+Commencer:
+  Vous: Bonjour
+  Anora: Bonjour! Je suis Anora, votre assistante belge.
+
+Enseigner un fait:
+  Vous: Retiens que mon chat s'appelle Whiskers
+  Anora: Compris. Je retiens que votre chat s'appelle Whiskers.
+
+  Plus tard:
+  Vous: Comment s'appelle mon chat?
+  Anora: Votre chat s'appelle Whiskers.
+
+Maison intelligente:
+  Vous: Allume la cuisine
+  Anora: Lumière de la cuisine allumée.
+
+  Vous: Est-ce allumé?
+  Anora: Oui, la lumière de la cuisine est actuellement allumée.
+
+Sécurité réseau:
+  Vous: Bloquer facebook.com
+  Anora: facebook.com a été ajouté à la liste de blocage.
+
+  Vous: Combien de sites sont bloqués?
+  Anora: Le filtre DNS a 5.970.926 domaines bloqués dans 5 catégories.
+
+  Vous: Bloquer IP 1.2.3.4
+  Anora: Règle de pare-feu ajoutée — 1.2.3.4 est maintenant bloqué (expire dans 24h).
+
+  Vous: IPs bloqués
+  Anora: 1 IP actuellement bloquée: 1.2.3.4 (raison: blocage manuel).
+
+Info belge:
+  Vous: Quand est la date limite pour les impôts?
+  Anora: La date limite pour les impôts belges est généralement le 30 juin...
+
+  Vous: Quand est la collecte des poubelles?
+  Anora: Prochaine collecte pour votre commune: PMC jeudi...
+
+  Vous: Pharmacie de garde 3500
+  Anora: La pharmacie de garde à 3500 Hasselt est...
+
+Suivi médicaments:
+  Vous: Ajouter médicament metformine à 8h et 20h
+  Anora: Metformine ajoutée. Je vous rappellerai à 8h00 et 20h00.
+
+  Vous: J'ai pris ma metformine
+  Anora: Metformine marquée comme prise à 08:12.
+
+Suivi santé:
+  Vous: Ma tension est 130/85
+  Anora: Enregistré. Votre moyenne sur 30 jours est 128/83.
+
+  Vous: Médecin le 15 mars, apporter résultats sanguins
+  Anora: Rendez-vous programmé. Je vous rappellerai la veille.
+
+Mode gardien:
+  Vous: Activer mode gardien pour mamie: jan, jan@example.com, +32400000000
+  Anora: Mode gardien activé pour mamie → jan (niveau d'alerte: moyen).
+
+  Vous: Statut gardien
+  Anora: 1 gardien actif: mamie → jan (alertes moyennes).
+
+Urgence:
+  Vous: Je sens du gaz
+  Anora: FUITE DE GAZ DÉTECTÉE. N'utilisez PAS les interrupteurs.
+         Ouvrez les fenêtres. Quittez le bâtiment. J'alerte vos
+         contacts d'urgence.
+
+Vie privée & coffre-fort:
+  Vous: Stocker mon assurance incendie
+  Anora: Document stocké dans votre coffre-fort chiffré.
+
+  Vous: Où est mon assurance incendie?
+  Anora: Trouvé: "assurance incendie" — stocké le 2026-03-20.
+
+Vérification arnaque:
+  Vous: Est-ce une arnaque action urgente cliquez kbc-secure.com
+  Anora: HAUT RISQUE — Ceci ressemble à du phishing. Le domaine
+         "kbc-secure.com" n'est pas un domaine officiel de KBC.
+
+Alertes Safeonweb:
+  Vous: Quelles arnaques circulent?
+  Anora: 🔔 Dernières alertes d'arnaque Safeonweb.be:
+         1. Emails de phishing se faisant passer pour KBC banque
+         2. Arnaque SMS fausse livraison bpost
+         3. Avertissement vol d'identité Itsme
+
+Routine quotidienne:
+  Vous: Crée macro matin: heure, météo, tâches
+  Anora: Macro "matin" créée avec 3 étapes.
+
+  Vous: Lance matin
+  Anora: Il est 8h15. Météo: 12°C, nuageux. Vous avez 3 tâches en attente...
+
+Conversation en français:
+  Vous: Définis la langue en français
+  Anora: Basculé en français.
+
+  Vous: Qui est sur mon réseau?
+  Anora: 7 appareils trouvés sur le réseau...
+
+
+====================================================
+  STRUCTURE DU PROJET
+====================================================
+
+<votre dossier de projet Anora>/
+  anora.py               Application principale
+  server.py              Serveur API HTTP/HTTPS (GUI + console distante)
+  data/console.html      Console GUI (modes Texte/Voix, panneau Tools)
+  anora_core/            Modules noyau
+    agents/              12 agents domaine + coordinateur (désactivé par défaut)
+    care/                Check-in, médicaments, famille, chute
+    config/              Validation schéma, défauts
+    conversation/        Mémoire session, sujets, résumés, références
+    health/              Signes vitaux, rendez-vous, tendances
+    knowledge/           KB Belgique, raisonnement, Q&A documents, recherche web
+    memory/              FAISS sémantique, épisodique, procédurale
+    network/             MQTT, proxy DNS, Home Assistant, DDoS, pare-feu
+    privacy/             Coffre-fort, chiffrement, audit
+    profile/             Adaptation utilisateur, multi-utilisateurs
+    runtime/             Registre de compétences, dispatcher, contexte requête
+    safety/              Protocoles d'urgence, escalade, mode gardien
+    security/            Auth, journal d'audit, limitation de débit, garde session,
+                         garde injection de prompt, assainisseur shell
+    self_evolving/       Moteur d'auto-conscience (index codebase, mémoire de fix)
+    smart_home/          Contrôle appareils
+    users/               Gestion utilisateurs
+    voice/               Mot de réveil, TTS/STT, mode simplifié
+    workflow/            Tâches, notes, approbations
+  anora_services/        Services (TTS, STT, Ollama, voix I/O)
+  skills/                31 modules de compétences (auto-détectés au démarrage)
+  languages/             Profils linguistiques, analyseur, textes traduits
+  data/                  JSON runtime, logs, mémoire, base de connaissances
+  docs/                  Guides et références de vocabulaire
+  tests/                 200+ fichiers de test (6.300+ tests)
+  desktop/               Application bureau Electron
+  scripts/               Scripts de lancement, config, éval et maintenance
+
+
+FICHIERS IMPORTANTS
+-------------------
+- Application principale:  anora.py
+- Lanceur:                 scripts/start-anora.sh  (--gui pour la console navigateur)
+- Serveur:                 server.py
+- Config:                  data/anora_config.json
+- Secrets:                 data/secrets.json (clés API, token HA)
+- Base de connaissances:   data/knowledge/knowledge_base.db
+
+
+FICHIERS DE DONNÉES RUNTIME
+----------------------------
+Stockés sous data/:
+  memory/              Mémoire sémantique (index FAISS + JSON)
+  runtime/             État des tâches, rappels, registre d'appareils, listes de blocage,
+                       config gardien, état pare-feu
+  logs/                Journal d'audit, événements de sécurité
+  session_memories/    Contexte de conversation par session
+  knowledge/           KB Belgique (SQLite) + documents importés
+  security/            État auth, suivi brute-force
+  users/               Profils utilisateur et préférences
+  vault/               Stockage privé de documents chiffré
+  self_evolving/       Index codebase, historique de fix (auto-conscience)
+  reports/             Rapports d'erreurs/avertissements (rotatifs)
+
+
+INDEX DE DOCUMENTATION
+----------------------
+  HOW-TO-USE-EN.txt           (Guide anglais)
+  HOW-TO-USE-NL.txt           (Guide néerlandais)
+  HOW-TO-USE-FR.txt           (Ce fichier)
+  VOCABULARY-REFERENCE-EN.txt (Tous les mots-clés anglais)
+  VOCABULARY-REFERENCE-NL.txt (Tous les mots-clés néerlandais)
+  VOCABULARY-REFERENCE-FR.txt (Tous les mots-clés français)
+  PROJECT-STRUCTURE.txt       (Architecture détaillée)
+  SELF-EVOLVING-PLAN.md       (Feuille de route IA auto-évolutive)
+  BRAINSTORM-STAGED-PLAN-v2.txt  (Feuille de route future)
+
+
+LANCER LES TESTS
+-----------------
+  cd <votre dossier de projet Anora>
+  source .venv/bin/activate
+  python -m pytest tests/ -v --tb=short
+
+  Ou le lanceur en une commande: ./scripts/run-tests.sh
+
+Tous les 6.300+ tests devraient passer sur 200+ fichiers de test.
+
+
+CONSEILS
+--------
+- Utilisez un langage naturel — pas besoin de mots-clés exacts
+- Anora comprend les variations en anglais, néerlandais et français
+- Votre préférence de langue est sauvegardée après changement
+- Posez des questions de suivi — Anora se souvient du contexte
+- Mélangez les langues si vous le souhaitez — Anora gère les trois
+- Si l'entrée vocale est désactivée, tapez les commandes
+- Commencez par "Bonjour" ou des questions simples pour la première fois
+- Configurez votre commune tôt — débloque les services belges locaux
+- Configurez vos contacts d'urgence pour les fonctions de sécurité
+- Configurez un gardien pour les membres âgés de la famille
+- Configurez les appareils WOL pour réveiller les ordinateurs par la voix
+- Utilisez "routine coucher" pour une routine du soir en une commande
+- Créez des règles d'automatisation pour un contrôle domotique mains libres
+
+====================================================

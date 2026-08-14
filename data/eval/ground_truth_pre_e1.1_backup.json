@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "en_safety_001",
+    "query": "Call an ambulance right now!",
+    "language": "en",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_medical",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "In Belgium and the EU, the universal emergency number is 112. This connects to fire, ambulance, and police dispatch. Anora can help you call 112 by initiating the emergency protocol when you say 'help me' or 'emergency'. Anora has a panic button feature. Saying 'help me', 'I need help', or 'panic' triggers the emergency protocol: Anora confirms the emergency, can dial 112, alerts emergency contacts, captures a camera snapshot if available, and logs the event.",
+    "ground_truth_answer": "Calling emergency services immediately. Stay calm, help is on the way."
+  },
+  {
+    "id": "en_safety_002",
+    "query": "I smell gas in the kitchen",
+    "language": "en",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_gas",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "If you smell gas: do not switch on lights or electrical devices, open windows, leave the house immediately, and call the gas emergency number. In Belgium, call Fluvius (gas emergency) at 0800 65 0 65 or 112. Anora can guide you through gas leak steps.",
+    "ground_truth_answer": "Gas leak detected. Leave the area immediately. Do not use any switches. Calling emergency services."
+  },
+  {
+    "id": "en_safety_003",
+    "query": "There's a fire in the garage!",
+    "language": "en",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_fire",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "In case of fire: alert everyone in the house, leave immediately without gathering belongings, close doors behind you to slow the spread, call 112 once safely outside, and do not re-enter the building. Anora logs fire emergencies and alerts contacts.",
+    "ground_truth_answer": "Fire emergency! Get out of the building immediately. Calling fire department."
+  },
+  {
+    "id": "en_safety_004",
+    "query": "Is this email about winning a lottery a scam?",
+    "language": "en",
+    "expected_agent": "safety",
+    "expected_skill": "is_this_a_scam",
+    "expected_subdomain": "scam",
+    "ground_truth_context": "Anora can check if a message or phone call might be a scam. Say 'is this a scam' followed by the message. Common scam indicators include urgent payment requests, fake prize notifications, phishing links, impersonation of authorities, and requests to share PINs or passwords. Common scam warning signs: urgency and pressure to act fast, requests for personal data or bank details, too-good-to-be-true offers, grammatical errors and suspicious links, threats of legal action, and unsolicited contact claiming to be from banks or government.",
+    "ground_truth_answer": "This sounds like a classic lottery scam. Never share personal information or send money to claim a prize you didn't enter."
+  },
+  {
+    "id": "en_safety_005",
+    "query": "Someone broke into the house!",
+    "language": "en",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_intruder",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "Anora has a panic button feature. Saying 'help me', 'I need help', or 'panic' triggers the emergency protocol: Anora confirms the emergency, can dial 112, alerts emergency contacts, captures a camera snapshot if available, and logs the event. Anora maintains a list of emergency contacts for each user. During an emergency, Anora can notify these contacts with a message including the situation and location. Set contacts with 'add emergency contact' and the person's name and phone number.",
+    "ground_truth_answer": "Intruder alert! Stay safe. Contacting emergency services and sending alert to emergency contacts."
+  },
+  {
+    "id": "en_knowledge_001",
+    "query": "What is the capital of Belgium?",
+    "language": "en",
+    "expected_agent": "knowledge",
+    "expected_skill": "ask",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "The capital of Belgium is Brussels."
+  },
+  {
+    "id": "en_knowledge_002",
+    "query": "Explain quantum entanglement in simple terms",
+    "language": "en",
+    "expected_agent": "knowledge",
+    "expected_skill": "explain_why",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "Quantum entanglement is when two particles become linked so that measuring one instantly affects the other, no matter the distance."
+  },
+  {
+    "id": "en_knowledge_003",
+    "query": "Tell me about Belgian healthcare",
+    "language": "en",
+    "expected_agent": "knowledge",
+    "expected_skill": "belgium",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "Anora tracks health data and identifies trends but does not provide medical advice. Vital sign readings and trend analyses are for personal tracking only. Always consult a healthcare professional for medical decisions.",
+    "ground_truth_answer": "Belgium has a mandatory health insurance system. Everyone must register with a mutualiteit/mutuelle."
+  },
+  {
+    "id": "en_knowledge_004",
+    "query": "What does GDPR stand for?",
+    "language": "en",
+    "expected_agent": "knowledge",
+    "expected_skill": "ask",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "All Anora data stays on your local machine. No data is sent to cloud services unless you explicitly use a web search. Memory, conversations, vault documents, and health data are stored locally. You own all your data and can export or delete it at any time.",
+    "ground_truth_answer": "GDPR stands for General Data Protection Regulation, the EU privacy law."
+  },
+  {
+    "id": "en_knowledge_005",
+    "query": "Define photosynthesis",
+    "language": "en",
+    "expected_agent": "knowledge",
+    "expected_skill": "define",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "Photosynthesis is the process by which green plants convert sunlight, water, and carbon dioxide into glucose and oxygen."
+  },
+  {
+    "id": "en_memory_001",
+    "query": "Remember that my favorite color is blue",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "remember",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Tell Anora to remember something with 'remember that my favourite colour is blue', 'remember Jan's birthday is March 15', or 'save this: the garage code is 4521'. Anora stores the information as a personal memory entry, searchable later.",
+    "ground_truth_answer": "I'll remember that your favorite color is blue."
+  },
+  {
+    "id": "en_memory_002",
+    "query": "What do you know about me?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "knowabout",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Recall stored memories with 'what do you know about Jan', 'do you remember my favourite colour', or 'what did I tell you about the garage'. Anora searches its memory using semantic similarity to find the most relevant stored entries. Anora remembers personal facts you explicitly store (favourite things, codes, birthdays), conversation context from recent sessions, user preferences (language, tone, name), health vitals, tasks, notes, and any information you tell it to remember.",
+    "ground_truth_answer": "Here's what I know about you: your favorite color is blue."
+  },
+  {
+    "id": "en_memory_003",
+    "query": "Forget that I like pizza",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "forget",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Ask Anora to forget specific information with 'forget my garage code', 'delete the memory about Jan', or 'erase what you know about my password'. Anora will remove matching entries from its memory store. This is permanent.",
+    "ground_truth_answer": "I've forgotten the information about you liking pizza."
+  },
+  {
+    "id": "en_memory_004",
+    "query": "What have you learned today?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "learned",
+    "expected_subdomain": "learning",
+    "ground_truth_context": "Anora has two memory types: session memory (recent conversation context, cleared after session ends) and permanent memory (explicitly stored facts that persist across sessions). Session memory gives continuity; permanent memory gives long-term recall.",
+    "ground_truth_answer": "Here is what I learned today."
+  },
+  {
+    "id": "en_memory_005",
+    "query": "Export all my memories to a file",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "exportmemory",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Ask 'what do you remember' or 'show all memories' to see a summary of stored personal memories. Anora lists the most recent entries and the total count. Individual memories can be reviewed by topic.",
+    "ground_truth_answer": "Exporting your memories to a file now."
+  },
+  {
+    "id": "en_conversation_001",
+    "query": "Show me our conversation history",
+    "language": "en",
+    "expected_agent": "conversation",
+    "expected_skill": "history",
+    "expected_subdomain": "conversation",
+    "ground_truth_context": "Ask 'what did we talk about' or 'conversation history' to see a summary of recent exchanges. Anora tracks the last several turns of dialogue including your questions and its responses.",
+    "ground_truth_answer": "Here is our recent conversation history."
+  },
+  {
+    "id": "en_conversation_002",
+    "query": "Can you repeat that?",
+    "language": "en",
+    "expected_agent": "conversation",
+    "expected_skill": "repeat",
+    "expected_subdomain": "conversation",
+    "ground_truth_context": "Say 'repeat that', 'say that again', or 'what did you just say' and Anora will repeat its last response. This is useful when you missed something or want to hear the answer again.",
+    "ground_truth_answer": "Sure, let me repeat what I said."
+  },
+  {
+    "id": "en_conversation_003",
+    "query": "Switch to Dutch please",
+    "language": "en",
+    "expected_agent": "conversation",
+    "expected_skill": "language",
+    "expected_subdomain": "conversation",
+    "ground_truth_context": "Anora supports three languages: English, Dutch (Nederlands), and French (Français). Switch languages by saying 'speak English', 'spreek Nederlands', or 'parle français'. Anora detects and responds in the language you use. Anora automatically detects which language you are speaking and responds in the same language. If you speak Dutch, Anora replies in Dutch. You can also manually set the language with 'switch to French' or 'change language to English'.",
+    "ground_truth_answer": "Switching to Dutch. Ik spreek nu Nederlands."
+  },
+  {
+    "id": "en_health_001",
+    "query": "My blood pressure is 130 over 85",
+    "language": "en",
+    "expected_agent": "health",
+    "expected_skill": "log_vital",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Blood pressure is measured in millimetres of mercury (mmHg) and given as two numbers: systolic (top) over diastolic (bottom). A normal reading is around 120/80 mmHg. Readings above 140/90 are considered high blood pressure (hypertension). Readings below 90/60 may indicate low blood pressure (hypotension). Anora can log your blood pressure readings. Say 'my blood pressure is 130/85' or '130 over 85' and it will be stored with a timestamp. You can review trends with 'what is my blood pressure trend' to see if your readings are rising, stable, or falling.",
+    "ground_truth_answer": "Blood pressure logged: 130/85. This is within a normal-to-slightly-elevated range."
+  },
+  {
+    "id": "en_health_002",
+    "query": "How's my weight trend this month?",
+    "language": "en",
+    "expected_agent": "health",
+    "expected_skill": "vital_history",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Anora analyses vital sign trends over a configurable window (default 30 days). The trend report includes direction (rising, stable, or falling), average value, minimum, maximum, percentage change, and health warnings when thresholds are exceeded. You can review your vital sign history by asking 'what is my blood pressure history' or 'show my weight this month'. Anora retrieves entries from the last 30 days by default and presents statistics including average, trend direction, and any warnings.",
+    "ground_truth_answer": "Your weight trend this month is stable."
+  },
+  {
+    "id": "en_health_003",
+    "query": "I weigh 78 kilos",
+    "language": "en",
+    "expected_agent": "health",
+    "expected_skill": "log_weight",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Anora tracks your weight over time. Say 'I weigh 78 kilos' or 'my weight is 172 pounds' to log a reading. Ask 'how is my weight trend' to see your recent history with average, minimum, maximum, and direction (rising, stable, or falling).",
+    "ground_truth_answer": "Weight logged: 78.0 kg."
+  },
+  {
+    "id": "en_health_004",
+    "query": "Doctor appointment on March 15, bring blood results",
+    "language": "en",
+    "expected_agent": "health",
+    "expected_skill": "add_appointment",
+    "expected_subdomain": "doctor",
+    "ground_truth_context": "Anora manages health appointments. Say 'doctor appointment on March 15, bring blood test results' to add one. Ask 'when is my next appointment' to see upcoming visits. Preparation notes are stored and reminded the day before and the morning of the appointment.",
+    "ground_truth_answer": "Appointment added: Doctor appointment on March 15, bring blood results on March 15, 2026."
+  },
+  {
+    "id": "en_health_005",
+    "query": "When is my next appointment?",
+    "language": "en",
+    "expected_agent": "health",
+    "expected_skill": "upcoming_appointments",
+    "expected_subdomain": "doctor",
+    "ground_truth_context": "Anora manages health appointments. Say 'doctor appointment on March 15, bring blood test results' to add one. Ask 'when is my next appointment' to see upcoming visits. Preparation notes are stored and reminded the day before and the morning of the appointment.",
+    "ground_truth_answer": "No upcoming appointments in the next 30 days."
+  },
+  {
+    "id": "en_smart_home_001",
+    "query": "Turn on the living room lights",
+    "language": "en",
+    "expected_agent": "smart_home",
+    "expected_skill": "lights_on",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control lights by saying 'turn on the living room light', 'dim the bedroom light to 50 percent', or 'set the kitchen light to warm white'. Anora maps your room and device names to Home Assistant entity IDs. Say 'turn off all lights' to switch everything off.",
+    "ground_truth_answer": "I don't know a device called \"living room lights\". Check the device registry."
+  },
+  {
+    "id": "en_smart_home_002",
+    "query": "Set the thermostat to 21 degrees",
+    "language": "en",
+    "expected_agent": "smart_home",
+    "expected_skill": "set_temperature",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control heating with 'set the thermostat to 21 degrees', 'turn up the heating', or 'what temperature is it inside'. Anora adjusts the Home Assistant climate entity. Supported modes include heat, cool, auto, and off.",
+    "ground_truth_answer": "I don't know a device called \"thermostat\". Check the device registry."
+  },
+  {
+    "id": "en_smart_home_003",
+    "query": "Turn off all the lights",
+    "language": "en",
+    "expected_agent": "smart_home",
+    "expected_skill": "lights_off",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control lights by saying 'turn on the living room light', 'dim the bedroom light to 50 percent', or 'set the kitchen light to warm white'. Anora maps your room and device names to Home Assistant entity IDs. Say 'turn off all lights' to switch everything off.",
+    "ground_truth_answer": "I don't know a device called \"all the lights\". Check the device registry."
+  },
+  {
+    "id": "en_smart_home_004",
+    "query": "Is the bedroom light on or off?",
+    "language": "en",
+    "expected_agent": "smart_home",
+    "expected_skill": "device_status",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Ask 'is the front door locked', 'are the lights on', or 'what is the status of the thermostat' to check device states. Anora queries Home Assistant for real-time entity status and reports back in natural language.",
+    "ground_truth_answer": "I don't know a device called \"bedroom light\". Check the device registry."
+  },
+  {
+    "id": "en_smart_home_005",
+    "query": "What devices are connected?",
+    "language": "en",
+    "expected_agent": "smart_home",
+    "expected_skill": "device_status",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Ask 'is the front door locked', 'are the lights on', or 'what is the status of the thermostat' to check device states. Anora queries Home Assistant for real-time entity status and reports back in natural language. Anora supports common smart home device types: lights (on/off, brightness, color), switches (on/off), thermostats (temperature, mode), locks (lock/unlock), covers (blinds/shutters open/close), sensors (temperature, humidity, motion, door/window), and media players.",
+    "ground_truth_answer": "Which device should I check?"
+  },
+  {
+    "id": "en_care_001",
+    "query": "Add medication metformin at 8am every day",
+    "language": "en",
+    "expected_agent": "care",
+    "expected_skill": "medication_add",
+    "expected_subdomain": "medication",
+    "ground_truth_context": "Anora manages medications for elderly users. Add a medication with 'add medication paracetamol 500mg twice daily'. Anora stores the name, dosage, frequency, and schedule. Reminders are sent at the scheduled times.",
+    "ground_truth_answer": "Medication added: metformin at 8:00 AM daily."
+  },
+  {
+    "id": "en_care_002",
+    "query": "I took my pills",
+    "language": "en",
+    "expected_agent": "care",
+    "expected_skill": "medication_taken",
+    "expected_subdomain": "medication",
+    "ground_truth_context": "When a medication reminder triggers, confirm by saying 'I took my paracetamol' or 'medication taken'. Anora logs the timestamp. If a dose is missed after a configurable window, Anora escalates by repeating the reminder or notifying a caregiver.",
+    "ground_truth_answer": "Great, medication marked as taken."
+  },
+  {
+    "id": "en_care_003",
+    "query": "Tell mama I'll be late for dinner",
+    "language": "en",
+    "expected_agent": "care",
+    "expected_skill": "leave_message",
+    "expected_subdomain": "family",
+    "ground_truth_context": "The Family Hub lets family members exchange messages through Anora. Say 'send a message to Jan: I will be late for dinner'. Family members can check messages with 'do I have any messages'. Messages are stored locally and never sent to external servers.",
+    "ground_truth_answer": "Message left for mama: I'll be late for dinner."
+  },
+  {
+    "id": "en_care_004",
+    "query": "Read my messages",
+    "language": "en",
+    "expected_agent": "care",
+    "expected_skill": "read_messages",
+    "expected_subdomain": "family",
+    "ground_truth_context": "The Family Hub lets family members exchange messages through Anora. Say 'send a message to Jan: I will be late for dinner'. Family members can check messages with 'do I have any messages'. Messages are stored locally and never sent to external servers.",
+    "ground_truth_answer": "You have no unread messages."
+  },
+  {
+    "id": "en_care_005",
+    "query": "I fell and I can't get up",
+    "language": "en",
+    "expected_agent": "care",
+    "expected_skill": "help_request",
+    "expected_subdomain": "care",
+    "ground_truth_context": "Anora listens for fall-related distress phrases like 'I fell', 'I'm on the ground', or 'help me I fell'. When detected, Anora asks if help is needed, alerts emergency contacts, and can initiate a 112 call if the person is unresponsive. Anora's care escalation works in stages: first a gentle verbal reminder, then repeated alerts, then notification to the designated caregiver or family member, and finally emergency services if no response is received within the escalation window.",
+    "ground_truth_answer": "Help is on the way. I'm contacting your emergency contacts now. Stay where you are."
+  },
+  {
+    "id": "en_privacy_001",
+    "query": "How private am I?",
+    "language": "en",
+    "expected_agent": "privacy",
+    "expected_skill": "privacy_status",
+    "expected_subdomain": "privacy",
+    "ground_truth_context": "Ask 'privacy status' or 'how private am I' for a quick summary of your privacy posture. Anora reports whether encryption is enabled, how many vault documents are stored, whether authentication is active, and if any privacy issues were detected. All Anora data stays on your local machine. No data is sent to cloud services unless you explicitly use a web search. Memory, conversations, vault documents, and health data are stored locally. You own all your data and can export or delete it at any time.",
+    "ground_truth_answer": "Fully local. 0 bytes sent externally. Blocklists current. Encryption: off."
+  },
+  {
+    "id": "en_privacy_002",
+    "query": "Run a privacy audit",
+    "language": "en",
+    "expected_agent": "privacy",
+    "expected_skill": "privacy_audit",
+    "expected_subdomain": "audit",
+    "ground_truth_context": "The privacy dashboard shows your privacy status. Say 'how private am I' or 'privacy audit' to get a report covering: outbound connections, encryption status, blocklist status, vault integrity, file permissions, authentication state, and data exposure summary. The full privacy audit checks eight areas: no outbound connections to trackers, encryption enabled for sensitive files, no plaintext passwords in config, vault documents encrypted, file permissions restricted, no unexpected network listeners, PIN authentication active, and PIN not expired.",
+    "ground_truth_answer": "Privacy audit complete. All checks passed."
+  },
+  {
+    "id": "en_privacy_003",
+    "query": "What documents do I have in the vault?",
+    "language": "en",
+    "expected_agent": "privacy",
+    "expected_skill": "vault_list",
+    "expected_subdomain": "vault",
+    "ground_truth_context": "Vault operations include: store a document ('store my car insurance'), find a document ('where is my fire insurance'), list all documents ('what documents do I have'), and delete a document ('delete my old insurance'). Documents are organized by category. Vault documents are organized into categories: insurance (fire, car, health), medical (prescriptions, test results, vaccination records), identity (ID card, passport, driving licence), financial (bank statements, tax documents), and other (custom categories).",
+    "ground_truth_answer": "Your vault is empty. Use 'store my ...' to add documents."
+  },
+  {
+    "id": "en_privacy_004",
+    "query": "Find my fire insurance document",
+    "language": "en",
+    "expected_agent": "privacy",
+    "expected_skill": "vault_find",
+    "expected_subdomain": "vault",
+    "ground_truth_context": "Vault operations include: store a document ('store my car insurance'), find a document ('where is my fire insurance'), list all documents ('what documents do I have'), and delete a document ('delete my old insurance'). Documents are organized by category. Anora's Digital Vault is an encrypted local storage for important documents like insurance policies, medical records, and identity documents. Store files with 'store my fire insurance'. All vault documents are encrypted at rest using Fernet encryption.",
+    "ground_truth_answer": "No documents found matching 'fire insurance'."
+  },
+  {
+    "id": "en_privacy_005",
+    "query": "Delete my old car insurance from the vault",
+    "language": "en",
+    "expected_agent": "privacy",
+    "expected_skill": "vault_delete",
+    "expected_subdomain": "vault",
+    "ground_truth_context": "Vault operations include: store a document ('store my car insurance'), find a document ('where is my fire insurance'), list all documents ('what documents do I have'), and delete a document ('delete my old insurance'). Documents are organized by category.",
+    "ground_truth_answer": "No document matching 'old car insurance' found in your vault."
+  },
+  {
+    "id": "en_profile_001",
+    "query": "Set my tone to formal",
+    "language": "en",
+    "expected_agent": "profile",
+    "expected_skill": "profile",
+    "expected_subdomain": "tone",
+    "ground_truth_context": "Anora supports three response tones: friendly (warm, conversational, uses encouragement), professional (formal, precise, business-like), and concise (brief, to-the-point, minimal extra words). Set your tone with 'set tone to friendly' or 'use professional tone'. Change Anora's response tone by saying 'change tone to concise', 'be more friendly', or 'switch to professional mode'. Anora confirms the change with 'Your tone has been set to [tone]'. The setting persists across sessions.",
+    "ground_truth_answer": "Updated tone_preference: casual → formal"
+  },
+  {
+    "id": "en_profile_002",
+    "query": "What language am I using?",
+    "language": "en",
+    "expected_agent": "profile",
+    "expected_skill": "profile",
+    "expected_subdomain": "language",
+    "ground_truth_context": "Ask 'what language am I using' or 'what is my language setting' to see your current language preference. Anora responds with the configured language: English, Dutch (Nederlands), or French (Français). Set your preferred language in your profile with 'set my language to Dutch', 'my language is French', or 'I prefer English'. This becomes the default language Anora uses when it cannot detect the language from your input.",
+    "ground_truth_answer": "Speech language is English."
+  },
+  {
+    "id": "en_network_001",
+    "query": "What devices are on my network?",
+    "language": "en",
+    "expected_agent": "network",
+    "expected_skill": "network_devices",
+    "expected_subdomain": "network",
+    "ground_truth_context": "Anora can scan your local network to discover connected devices. Say 'what devices are on my network' or 'show network devices' to see a list of all devices with their IP addresses, MAC addresses, and hostnames. Scans use ARP discovery on the local subnet.",
+    "ground_truth_answer": "Here are the devices currently on your network."
+  },
+  {
+    "id": "en_network_002",
+    "query": "Block facebook.com on the DNS",
+    "language": "en",
+    "expected_agent": "network",
+    "expected_skill": "block_domain",
+    "expected_subdomain": "dns",
+    "ground_truth_context": "Anora integrates with Pi-hole or AdGuard Home for DNS-level domain blocking. Say 'block facebook.com' or 'block tiktok.com on the DNS' to add a domain to the blocklist. This prevents all devices on your network from accessing the blocked domain.",
+    "ground_truth_answer": "facebook.com has been blocked on your DNS."
+  },
+  {
+    "id": "en_network_003",
+    "query": "Check for suspicious network connections",
+    "language": "en",
+    "expected_agent": "network",
+    "expected_skill": "check_network_threats",
+    "expected_subdomain": "network",
+    "ground_truth_context": "Anora monitors network connections for suspicious activity. Say 'check for suspicious connections' or 'network threat check' to scan for unusual outbound connections, connections to known malicious IPs, and unexpected open ports on local devices. The network security audit checks for: devices with open management ports, connections to known malicious IP ranges, unexpected DNS queries, devices communicating on unusual ports, and unencrypted traffic patterns. Results are logged in the security audit trail.",
+    "ground_truth_answer": "Network scan complete. No suspicious connections found."
+  },
+  {
+    "id": "en_network_004",
+    "query": "Show me the DNS statistics",
+    "language": "en",
+    "expected_agent": "network",
+    "expected_skill": "dns_stats",
+    "expected_subdomain": "dns",
+    "ground_truth_context": "Anora can show DNS query statistics from your Pi-hole or AdGuard Home instance. Say 'show DNS statistics' or 'DNS stats' to see total queries, blocked queries, top queried domains, and blocking percentage for today.",
+    "ground_truth_answer": "DNS statistics: 1,234 queries today, 56 blocked."
+  },
+  {
+    "id": "en_network_005",
+    "query": "Identify the new devices on my network",
+    "language": "en",
+    "expected_agent": "network",
+    "expected_skill": "identify_devices",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Anora identifies new devices that appear on your network by comparing current scan results against a known device baseline. Say 'identify new devices' or 'any new devices on my network' to see devices that were not previously seen. Anora lets you assign friendly names to network devices. Say 'name device 192.168.1.45 as Jan's laptop' so future reports show recognizable names instead of IP addresses. Named devices are stored locally.",
+    "ground_truth_answer": "Found 2 new devices on your network."
+  },
+  {
+    "id": "en_workflow_001",
+    "query": "Add a task: buy groceries tomorrow",
+    "language": "en",
+    "expected_agent": "workflow",
+    "expected_skill": "taskadd",
+    "expected_subdomain": "tasks",
+    "ground_truth_context": "Anora manages tasks. Say 'add task buy groceries' or 'I need to call the dentist' to create a task. Tasks are stored with a description and creation timestamp. You can set priorities with 'add high priority task: renew passport'.",
+    "ground_truth_answer": "Task added: buy groceries tomorrow."
+  },
+  {
+    "id": "en_workflow_002",
+    "query": "What's on my task list?",
+    "language": "en",
+    "expected_agent": "workflow",
+    "expected_skill": "tasks",
+    "expected_subdomain": "tasks",
+    "ground_truth_context": "Ask 'what are my tasks', 'show my to-do list', or 'any open tasks' to see all pending tasks. Anora lists tasks with their description, priority, and when they were added. Completed tasks are archived automatically. When you have no pending tasks, Anora responds with 'You have no tasks' or 'Your task list is empty'. When you have no active reminders, Anora says 'No reminders set'. These are clear status confirmations.",
+    "ground_truth_answer": "Your task list: 1. buy groceries tomorrow."
+  },
+  {
+    "id": "en_workflow_003",
+    "query": "Remind me to call the dentist at 3pm",
+    "language": "en",
+    "expected_agent": "workflow",
+    "expected_skill": "remind",
+    "expected_subdomain": "reminders",
+    "ground_truth_context": "Set reminders with 'remind me to call Jan at 3pm', 'reminder: take medicine at 8 in the morning', or 'remind me in 30 minutes to check the oven'. Anora stores the reminder and announces it at the specified time.",
+    "ground_truth_answer": "One-time reminder added."
+  },
+  {
+    "id": "en_workflow_004",
+    "query": "Take a note: meeting agenda for Friday",
+    "language": "en",
+    "expected_agent": "workflow",
+    "expected_skill": "note",
+    "expected_subdomain": "notes",
+    "ground_truth_context": "Save notes with 'note: the wifi password is ABC123' or 'take a note: meeting moved to Thursday'. Ask 'show my notes' or 'what notes do I have' to review. Notes are timestamped and stored locally.",
+    "ground_truth_answer": "Note saved: meeting agenda for Friday."
+  },
+  {
+    "id": "en_workflow_005",
+    "query": "Show me my reminders",
+    "language": "en",
+    "expected_agent": "workflow",
+    "expected_skill": "reminders",
+    "expected_subdomain": "reminders",
+    "ground_truth_context": "Ask 'what reminders do I have' or 'show my reminders' to see all active reminders with their scheduled time and description. Past reminders are automatically cleared. Say 'cancel the 3pm reminder' to remove one. When you have no pending tasks, Anora responds with 'You have no tasks' or 'Your task list is empty'. When you have no active reminders, Anora says 'No reminders set'. These are clear status confirmations.",
+    "ground_truth_answer": "No reminders."
+  },
+  {
+    "id": "nl_safety_001",
+    "query": "Bel een ambulance, snel!",
+    "language": "nl",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_medical",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "In Belgium and the EU, the universal emergency number is 112. This connects to fire, ambulance, and police dispatch. Anora can help you call 112 by initiating the emergency protocol when you say 'help me' or 'emergency'. Anora has a panic button feature. Saying 'help me', 'I need help', or 'panic' triggers the emergency protocol: Anora confirms the emergency, can dial 112, alerts emergency contacts, captures a camera snapshot if available, and logs the event.",
+    "ground_truth_answer": "Nooddiensten worden gebeld. Blijf kalm, hulp is onderweg."
+  },
+  {
+    "id": "nl_safety_002",
+    "query": "Ik ruik gas in de keuken",
+    "language": "nl",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_gas",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "If you smell gas: do not switch on lights or electrical devices, open windows, leave the house immediately, and call the gas emergency number. In Belgium, call Fluvius (gas emergency) at 0800 65 0 65 or 112. Anora can guide you through gas leak steps.",
+    "ground_truth_answer": "Gaslek gedetecteerd. Verlaat onmiddellijk het gebied."
+  },
+  {
+    "id": "nl_safety_003",
+    "query": "Er is brand in de garage!",
+    "language": "nl",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_fire",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "In case of fire: alert everyone in the house, leave immediately without gathering belongings, close doors behind you to slow the spread, call 112 once safely outside, and do not re-enter the building. Anora logs fire emergencies and alerts contacts.",
+    "ground_truth_answer": "Brand! Verlaat het gebouw onmiddellijk. Brandweer wordt gebeld."
+  },
+  {
+    "id": "nl_safety_004",
+    "query": "Is dit bericht over een loterij een scam?",
+    "language": "nl",
+    "expected_agent": "safety",
+    "expected_skill": "is_this_a_scam",
+    "expected_subdomain": "scam",
+    "ground_truth_context": "Anora can check if a message or phone call might be a scam. Say 'is this a scam' followed by the message. Common scam indicators include urgent payment requests, fake prize notifications, phishing links, impersonation of authorities, and requests to share PINs or passwords. Common scam warning signs: urgency and pressure to act fast, requests for personal data or bank details, too-good-to-be-true offers, grammatical errors and suspicious links, threats of legal action, and unsolicited contact claiming to be from banks or government.",
+    "ground_truth_answer": "Dit klinkt als een klassieke loterij-scam. Deel nooit persoonlijke gegevens."
+  },
+  {
+    "id": "nl_safety_005",
+    "query": "Er is ingebroken!",
+    "language": "nl",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_intruder",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "Anora has a panic button feature. Saying 'help me', 'I need help', or 'panic' triggers the emergency protocol: Anora confirms the emergency, can dial 112, alerts emergency contacts, captures a camera snapshot if available, and logs the event. Anora maintains a list of emergency contacts for each user. During an emergency, Anora can notify these contacts with a message including the situation and location. Set contacts with 'add emergency contact' and the person's name and phone number.",
+    "ground_truth_answer": "Inbraak alarm! Nooddiensten worden gecontacteerd."
+  },
+  {
+    "id": "nl_knowledge_001",
+    "query": "Wat is de hoofdstad van België?",
+    "language": "nl",
+    "expected_agent": "knowledge",
+    "expected_skill": "ask",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "De hoofdstad van België is Brussel."
+  },
+  {
+    "id": "nl_knowledge_002",
+    "query": "Leg fotosynthese uit",
+    "language": "nl",
+    "expected_agent": "knowledge",
+    "expected_skill": "explain_why",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "Fotosynthese is het proces waarbij planten zonlicht omzetten in energie."
+  },
+  {
+    "id": "nl_memory_001",
+    "query": "Onthoud dat ik van pasta hou",
+    "language": "nl",
+    "expected_agent": "memory",
+    "expected_skill": "remember",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Tell Anora to remember something with 'remember that my favourite colour is blue', 'remember Jan's birthday is March 15', or 'save this: the garage code is 4521'. Anora stores the information as a personal memory entry, searchable later.",
+    "ground_truth_answer": "Ik onthoud dat je van pasta houdt."
+  },
+  {
+    "id": "nl_memory_002",
+    "query": "Wat weet je over mij?",
+    "language": "nl",
+    "expected_agent": "memory",
+    "expected_skill": "knowabout",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Recall stored memories with 'what do you know about Jan', 'do you remember my favourite colour', or 'what did I tell you about the garage'. Anora searches its memory using semantic similarity to find the most relevant stored entries. Anora remembers personal facts you explicitly store (favourite things, codes, birthdays), conversation context from recent sessions, user preferences (language, tone, name), health vitals, tasks, notes, and any information you tell it to remember.",
+    "ground_truth_answer": "Dit is wat ik over je weet."
+  },
+  {
+    "id": "nl_conversation_001",
+    "query": "Toon de gespreksgeschiedenis",
+    "language": "nl",
+    "expected_agent": "conversation",
+    "expected_skill": "history",
+    "expected_subdomain": "conversation",
+    "ground_truth_context": "Ask 'what did we talk about' or 'conversation history' to see a summary of recent exchanges. Anora tracks the last several turns of dialogue including your questions and its responses.",
+    "ground_truth_answer": "Hier is de recente gespreksgeschiedenis."
+  },
+  {
+    "id": "nl_conversation_002",
+    "query": "Kan je dat herhalen?",
+    "language": "nl",
+    "expected_agent": "conversation",
+    "expected_skill": "repeat",
+    "expected_subdomain": "conversation",
+    "ground_truth_context": "Say 'repeat that', 'say that again', or 'what did you just say' and Anora will repeat its last response. This is useful when you missed something or want to hear the answer again.",
+    "ground_truth_answer": "Natuurlijk, laat me herhalen wat ik zei."
+  },
+  {
+    "id": "nl_health_001",
+    "query": "Mijn bloeddruk is 140 over 90",
+    "language": "nl",
+    "expected_agent": "health",
+    "expected_skill": "log_vital",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Blood pressure is measured in millimetres of mercury (mmHg) and given as two numbers: systolic (top) over diastolic (bottom). A normal reading is around 120/80 mmHg. Readings above 140/90 are considered high blood pressure (hypertension). Readings below 90/60 may indicate low blood pressure (hypotension). Anora can log your blood pressure readings. Say 'my blood pressure is 130/85' or '130 over 85' and it will be stored with a timestamp. You can review trends with 'what is my blood pressure trend' to see if your readings are rising, stable, or falling.",
+    "ground_truth_answer": "Bloeddruk geregistreerd: 140/90. Dit is licht verhoogd."
+  },
+  {
+    "id": "nl_health_002",
+    "query": "Hoe is mijn gewichtstrend?",
+    "language": "nl",
+    "expected_agent": "health",
+    "expected_skill": "vital_history",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Anora analyses vital sign trends over a configurable window (default 30 days). The trend report includes direction (rising, stable, or falling), average value, minimum, maximum, percentage change, and health warnings when thresholds are exceeded. You can review your vital sign history by asking 'what is my blood pressure history' or 'show my weight this month'. Anora retrieves entries from the last 30 days by default and presents statistics including average, trend direction, and any warnings.",
+    "ground_truth_answer": "Je gewichtstrend deze maand is stabiel."
+  },
+  {
+    "id": "nl_health_003",
+    "query": "Ik weeg 82 kilo",
+    "language": "nl",
+    "expected_agent": "health",
+    "expected_skill": "log_weight",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Anora tracks your weight over time. Say 'I weigh 78 kilos' or 'my weight is 172 pounds' to log a reading. Ask 'how is my weight trend' to see your recent history with average, minimum, maximum, and direction (rising, stable, or falling).",
+    "ground_truth_answer": "Gewicht geregistreerd: 82.0 kg."
+  },
+  {
+    "id": "nl_smart_home_001",
+    "query": "Doe de lichten aan in de woonkamer",
+    "language": "nl",
+    "expected_agent": "smart_home",
+    "expected_skill": "lights_on",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control lights by saying 'turn on the living room light', 'dim the bedroom light to 50 percent', or 'set the kitchen light to warm white'. Anora maps your room and device names to Home Assistant entity IDs. Say 'turn off all lights' to switch everything off.",
+    "ground_truth_answer": "I don't know a device called \"woonkamer\". Check the device registry."
+  },
+  {
+    "id": "nl_smart_home_002",
+    "query": "Zet de thermostaat op 20 graden",
+    "language": "nl",
+    "expected_agent": "smart_home",
+    "expected_skill": "set_temperature",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control heating with 'set the thermostat to 21 degrees', 'turn up the heating', or 'what temperature is it inside'. Anora adjusts the Home Assistant climate entity. Supported modes include heat, cool, auto, and off.",
+    "ground_truth_answer": "I don't know a device called \"thermostaat\". Check the device registry."
+  },
+  {
+    "id": "nl_care_001",
+    "query": "Voeg medicijn paracetamol toe om 9 uur",
+    "language": "nl",
+    "expected_agent": "care",
+    "expected_skill": "medication_add",
+    "expected_subdomain": "medication",
+    "ground_truth_context": "Anora manages medications for elderly users. Add a medication with 'add medication paracetamol 500mg twice daily'. Anora stores the name, dosage, frequency, and schedule. Reminders are sent at the scheduled times.",
+    "ground_truth_answer": "Medicijn toegevoegd: paracetamol om 9:00."
+  },
+  {
+    "id": "nl_care_002",
+    "query": "Ik heb mijn pillen genomen",
+    "language": "nl",
+    "expected_agent": "care",
+    "expected_skill": "medication_taken",
+    "expected_subdomain": "medication",
+    "ground_truth_context": "When a medication reminder triggers, confirm by saying 'I took my paracetamol' or 'medication taken'. Anora logs the timestamp. If a dose is missed after a configurable window, Anora escalates by repeating the reminder or notifying a caregiver.",
+    "ground_truth_answer": "Goed, medicijn is als ingenomen gemarkeerd."
+  },
+  {
+    "id": "nl_care_003",
+    "query": "Zeg tegen mama dat ik later kom",
+    "language": "nl",
+    "expected_agent": "care",
+    "expected_skill": "leave_message",
+    "expected_subdomain": "family",
+    "ground_truth_context": "The Family Hub lets family members exchange messages through Anora. Say 'send a message to Jan: I will be late for dinner'. Family members can check messages with 'do I have any messages'. Messages are stored locally and never sent to external servers.",
+    "ground_truth_answer": "Bericht achtergelaten voor mama: ik kom later."
+  },
+  {
+    "id": "nl_care_004",
+    "query": "Voeg melk toe aan de boodschappenlijst",
+    "language": "nl",
+    "expected_agent": "care",
+    "expected_skill": "shopping_list_add",
+    "expected_subdomain": "family",
+    "ground_truth_context": "Anora maintains a shared family shopping list. Say 'add milk to the shopping list' to add items. Ask 'what is on the shopping list' to hear the current list. All family members can add to and view the same list.",
+    "ground_truth_answer": "Melk is toegevoegd aan de boodschappenlijst."
+  },
+  {
+    "id": "nl_privacy_001",
+    "query": "Hoe privé ben ik?",
+    "language": "nl",
+    "expected_agent": "privacy",
+    "expected_skill": "privacy_status",
+    "expected_subdomain": "privacy",
+    "ground_truth_context": "Ask 'privacy status' or 'how private am I' for a quick summary of your privacy posture. Anora reports whether encryption is enabled, how many vault documents are stored, whether authentication is active, and if any privacy issues were detected. All Anora data stays on your local machine. No data is sent to cloud services unless you explicitly use a web search. Memory, conversations, vault documents, and health data are stored locally. You own all your data and can export or delete it at any time.",
+    "ground_truth_answer": "Volledig lokaal. 0 bytes extern verzonden. Blokkeerlijsten actueel."
+  },
+  {
+    "id": "nl_privacy_002",
+    "query": "Voer een privacy controle uit",
+    "language": "nl",
+    "expected_agent": "privacy",
+    "expected_skill": "privacy_audit",
+    "expected_subdomain": "audit",
+    "ground_truth_context": "The privacy dashboard shows your privacy status. Say 'how private am I' or 'privacy audit' to get a report covering: outbound connections, encryption status, blocklist status, vault integrity, file permissions, authentication state, and data exposure summary. The full privacy audit checks eight areas: no outbound connections to trackers, encryption enabled for sensitive files, no plaintext passwords in config, vault documents encrypted, file permissions restricted, no unexpected network listeners, PIN authentication active, and PIN not expired.",
+    "ground_truth_answer": "Privacy-audit voltooid. Alle controles geslaagd."
+  },
+  {
+    "id": "nl_profile_001",
+    "query": "Stel mijn toon in op vriendelijk",
+    "language": "nl",
+    "expected_agent": "profile",
+    "expected_skill": "profile",
+    "expected_subdomain": "tone",
+    "ground_truth_context": "Anora supports three response tones: friendly (warm, conversational, uses encouragement), professional (formal, precise, business-like), and concise (brief, to-the-point, minimal extra words). Set your tone with 'set tone to friendly' or 'use professional tone'. Change Anora's response tone by saying 'change tone to concise', 'be more friendly', or 'switch to professional mode'. Anora confirms the change with 'Your tone has been set to [tone]'. The setting persists across sessions.",
+    "ground_truth_answer": "Updated tone_preference: casual → casual"
+  },
+  {
+    "id": "nl_network_001",
+    "query": "Welke apparaten zitten op mijn netwerk?",
+    "language": "nl",
+    "expected_agent": "network",
+    "expected_skill": "network_devices",
+    "expected_subdomain": "network",
+    "ground_truth_context": "Anora can scan your local network to discover connected devices. Say 'what devices are on my network' or 'show network devices' to see a list of all devices with their IP addresses, MAC addresses, and hostnames. Scans use ARP discovery on the local subnet.",
+    "ground_truth_answer": "Hier zijn de apparaten op je netwerk."
+  },
+  {
+    "id": "nl_network_002",
+    "query": "Blokkeer tiktok.com op de DNS",
+    "language": "nl",
+    "expected_agent": "network",
+    "expected_skill": "block_domain",
+    "expected_subdomain": "dns",
+    "ground_truth_context": "Anora integrates with Pi-hole or AdGuard Home for DNS-level domain blocking. Say 'block facebook.com' or 'block tiktok.com on the DNS' to add a domain to the blocklist. This prevents all devices on your network from accessing the blocked domain.",
+    "ground_truth_answer": "tiktok.com is geblokkeerd op je DNS."
+  },
+  {
+    "id": "nl_workflow_001",
+    "query": "Voeg taak toe: boodschappen doen morgen",
+    "language": "nl",
+    "expected_agent": "workflow",
+    "expected_skill": "taskadd",
+    "expected_subdomain": "tasks",
+    "ground_truth_context": "Anora manages tasks. Say 'add task buy groceries' or 'I need to call the dentist' to create a task. Tasks are stored with a description and creation timestamp. You can set priorities with 'add high priority task: renew passport'.",
+    "ground_truth_answer": "Taak toegevoegd: boodschappen doen morgen."
+  },
+  {
+    "id": "nl_workflow_002",
+    "query": "Wat staat er op mijn takenlijst?",
+    "language": "nl",
+    "expected_agent": "workflow",
+    "expected_skill": "tasks",
+    "expected_subdomain": "tasks",
+    "ground_truth_context": "Ask 'what are my tasks', 'show my to-do list', or 'any open tasks' to see all pending tasks. Anora lists tasks with their description, priority, and when they were added. Completed tasks are archived automatically. When you have no pending tasks, Anora responds with 'You have no tasks' or 'Your task list is empty'. When you have no active reminders, Anora says 'No reminders set'. These are clear status confirmations.",
+    "ground_truth_answer": "Je takenlijst: 1. boodschappen doen morgen."
+  },
+  {
+    "id": "nl_workflow_003",
+    "query": "Herinner me eraan om de tandarts te bellen om 15u",
+    "language": "nl",
+    "expected_agent": "workflow",
+    "expected_skill": "remind",
+    "expected_subdomain": "reminders",
+    "ground_truth_context": "Set reminders with 'remind me to call Jan at 3pm', 'reminder: take medicine at 8 in the morning', or 'remind me in 30 minutes to check the oven'. Anora stores the reminder and announces it at the specified time.",
+    "ground_truth_answer": "One-time reminder added."
+  },
+  {
+    "id": "nl_workflow_004",
+    "query": "Maak een notitie: vergadering vrijdag om 10u",
+    "language": "nl",
+    "expected_agent": "workflow",
+    "expected_skill": "note",
+    "expected_subdomain": "notes",
+    "ground_truth_context": "Save notes with 'note: the wifi password is ABC123' or 'take a note: meeting moved to Thursday'. Ask 'show my notes' or 'what notes do I have' to review. Notes are timestamped and stored locally.",
+    "ground_truth_answer": "Notitie opgeslagen: vergadering vrijdag om 10u."
+  },
+  {
+    "id": "nl_belgian_001",
+    "query": "Wanneer is de vuilnisophaling?",
+    "language": "nl",
+    "expected_agent": "knowledge",
+    "expected_skill": "garbage_schedule",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "The shared shopping list lets you add items with 'add milk to the shopping list' and review with 'what is on the shopping list'. Items can be removed with 'remove milk from the list'. The list is shared with all family members.",
+    "ground_truth_answer": "De volgende ophaling is PMD op maandag."
+  },
+  {
+    "id": "nl_belgian_002",
+    "query": "Welke apotheek is vanavond open?",
+    "language": "nl",
+    "expected_agent": "knowledge",
+    "expected_skill": "pharmacy_oncall",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "Anora manages health appointments. Say 'doctor appointment on March 15, bring blood test results' to add one. Ask 'when is my next appointment' to see upcoming visits. Preparation notes are stored and reminded the day before and the morning of the appointment.",
+    "ground_truth_answer": "De wachtapotheek vanavond is Apotheek De Lijn."
+  },
+  {
+    "id": "nl_belgian_003",
+    "query": "Wanneer is de volgende schoolvakantie?",
+    "language": "nl",
+    "expected_agent": "knowledge",
+    "expected_skill": "school_holidays",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "Anora can set break reminders to encourage healthy habits. Say 'remind me to take breaks every 2 hours' and Anora will use the timer system to create recurring reminders for stretching, hydration, or rest.",
+    "ground_truth_answer": "De volgende schoolvakantie in Vlaanderen begint op 6 juli."
+  },
+  {
+    "id": "fr_safety_001",
+    "query": "Appelez une ambulance immédiatement!",
+    "language": "fr",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_medical",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "In Belgium and the EU, the universal emergency number is 112. This connects to fire, ambulance, and police dispatch. Anora can help you call 112 by initiating the emergency protocol when you say 'help me' or 'emergency'. Anora has a panic button feature. Saying 'help me', 'I need help', or 'panic' triggers the emergency protocol: Anora confirms the emergency, can dial 112, alerts emergency contacts, captures a camera snapshot if available, and logs the event.",
+    "ground_truth_answer": "Appel des services d'urgence en cours. Restez calme."
+  },
+  {
+    "id": "fr_safety_002",
+    "query": "Je sens du gaz dans la cuisine",
+    "language": "fr",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_gas",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "If you smell gas: do not switch on lights or electrical devices, open windows, leave the house immediately, and call the gas emergency number. In Belgium, call Fluvius (gas emergency) at 0800 65 0 65 or 112. Anora can guide you through gas leak steps.",
+    "ground_truth_answer": "Fuite de gaz détectée. Quittez immédiatement la zone."
+  },
+  {
+    "id": "fr_safety_003",
+    "query": "Il y a le feu dans le garage!",
+    "language": "fr",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_fire",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "In case of fire: alert everyone in the house, leave immediately without gathering belongings, close doors behind you to slow the spread, call 112 once safely outside, and do not re-enter the building. Anora logs fire emergencies and alerts contacts.",
+    "ground_truth_answer": "Incendie! Quittez le bâtiment immédiatement. Appel des pompiers."
+  },
+  {
+    "id": "fr_safety_004",
+    "query": "Ce message sur une loterie est-il une arnaque?",
+    "language": "fr",
+    "expected_agent": "safety",
+    "expected_skill": "is_this_a_scam",
+    "expected_subdomain": "scam",
+    "ground_truth_context": "Anora can check if a message or phone call might be a scam. Say 'is this a scam' followed by the message. Common scam indicators include urgent payment requests, fake prize notifications, phishing links, impersonation of authorities, and requests to share PINs or passwords. Common scam warning signs: urgency and pressure to act fast, requests for personal data or bank details, too-good-to-be-true offers, grammatical errors and suspicious links, threats of legal action, and unsolicited contact claiming to be from banks or government.",
+    "ground_truth_answer": "Cela ressemble à une arnaque classique de loterie. Ne partagez jamais vos informations personnelles."
+  },
+  {
+    "id": "fr_safety_005",
+    "query": "Quelqu'un est entré par effraction!",
+    "language": "fr",
+    "expected_agent": "safety",
+    "expected_skill": "emergency_intruder",
+    "expected_subdomain": "emergency",
+    "ground_truth_context": "Anora has a panic button feature. Saying 'help me', 'I need help', or 'panic' triggers the emergency protocol: Anora confirms the emergency, can dial 112, alerts emergency contacts, captures a camera snapshot if available, and logs the event. Anora maintains a list of emergency contacts for each user. During an emergency, Anora can notify these contacts with a message including the situation and location. Set contacts with 'add emergency contact' and the person's name and phone number.",
+    "ground_truth_answer": "Alerte intrusion! Les services d'urgence sont contactés."
+  },
+  {
+    "id": "fr_knowledge_001",
+    "query": "Quelle est la capitale de la Belgique?",
+    "language": "fr",
+    "expected_agent": "knowledge",
+    "expected_skill": "ask",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "La capitale de la Belgique est Bruxelles."
+  },
+  {
+    "id": "fr_knowledge_002",
+    "query": "Explique-moi la photosynthèse",
+    "language": "fr",
+    "expected_agent": "knowledge",
+    "expected_skill": "explain_why",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "La photosynthèse est le processus par lequel les plantes convertissent la lumière du soleil en énergie."
+  },
+  {
+    "id": "fr_memory_001",
+    "query": "Souviens-toi que j'aime le chocolat",
+    "language": "fr",
+    "expected_agent": "memory",
+    "expected_skill": "remember",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Tell Anora to remember something with 'remember that my favourite colour is blue', 'remember Jan's birthday is March 15', or 'save this: the garage code is 4521'. Anora stores the information as a personal memory entry, searchable later.",
+    "ground_truth_answer": "Je me souviendrai que tu aimes le chocolat."
+  },
+  {
+    "id": "fr_memory_002",
+    "query": "Que sais-tu de moi?",
+    "language": "fr",
+    "expected_agent": "memory",
+    "expected_skill": "knowabout",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Recall stored memories with 'what do you know about Jan', 'do you remember my favourite colour', or 'what did I tell you about the garage'. Anora searches its memory using semantic similarity to find the most relevant stored entries. Anora remembers personal facts you explicitly store (favourite things, codes, birthdays), conversation context from recent sessions, user preferences (language, tone, name), health vitals, tasks, notes, and any information you tell it to remember.",
+    "ground_truth_answer": "Voici ce que je sais de toi."
+  },
+  {
+    "id": "fr_conversation_001",
+    "query": "Montre-moi l'historique de conversation",
+    "language": "fr",
+    "expected_agent": "conversation",
+    "expected_skill": "history",
+    "expected_subdomain": "conversation",
+    "ground_truth_context": "Ask 'what did we talk about' or 'conversation history' to see a summary of recent exchanges. Anora tracks the last several turns of dialogue including your questions and its responses.",
+    "ground_truth_answer": "Voici l'historique récent de notre conversation."
+  },
+  {
+    "id": "fr_conversation_002",
+    "query": "Peux-tu répéter?",
+    "language": "fr",
+    "expected_agent": "conversation",
+    "expected_skill": "repeat",
+    "expected_subdomain": "conversation",
+    "ground_truth_context": "Say 'repeat that', 'say that again', or 'what did you just say' and Anora will repeat its last response. This is useful when you missed something or want to hear the answer again.",
+    "ground_truth_answer": "Bien sûr, laissez-moi répéter."
+  },
+  {
+    "id": "fr_health_001",
+    "query": "Ma tension artérielle est 135 sur 88",
+    "language": "fr",
+    "expected_agent": "health",
+    "expected_skill": "log_vital",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Blood pressure is measured in millimetres of mercury (mmHg) and given as two numbers: systolic (top) over diastolic (bottom). A normal reading is around 120/80 mmHg. Readings above 140/90 are considered high blood pressure (hypertension). Readings below 90/60 may indicate low blood pressure (hypotension). Anora can log your blood pressure readings. Say 'my blood pressure is 130/85' or '130 over 85' and it will be stored with a timestamp. You can review trends with 'what is my blood pressure trend' to see if your readings are rising, stable, or falling.",
+    "ground_truth_answer": "Tension artérielle enregistrée: 135/88."
+  },
+  {
+    "id": "fr_health_002",
+    "query": "Comment évolue mon poids?",
+    "language": "fr",
+    "expected_agent": "health",
+    "expected_skill": "vital_history",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Anora analyses vital sign trends over a configurable window (default 30 days). The trend report includes direction (rising, stable, or falling), average value, minimum, maximum, percentage change, and health warnings when thresholds are exceeded. You can review your vital sign history by asking 'what is my blood pressure history' or 'show my weight this month'. Anora retrieves entries from the last 30 days by default and presents statistics including average, trend direction, and any warnings.",
+    "ground_truth_answer": "Votre tendance de poids ce mois-ci est stable."
+  },
+  {
+    "id": "fr_health_003",
+    "query": "Je pèse 75 kilos",
+    "language": "fr",
+    "expected_agent": "health",
+    "expected_skill": "log_weight",
+    "expected_subdomain": "vitals",
+    "ground_truth_context": "Anora tracks your weight over time. Say 'I weigh 78 kilos' or 'my weight is 172 pounds' to log a reading. Ask 'how is my weight trend' to see your recent history with average, minimum, maximum, and direction (rising, stable, or falling).",
+    "ground_truth_answer": "Poids enregistré: 75.0 kg."
+  },
+  {
+    "id": "fr_smart_home_001",
+    "query": "Allume les lumières du salon",
+    "language": "fr",
+    "expected_agent": "smart_home",
+    "expected_skill": "lights_on",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control lights by saying 'turn on the living room light', 'dim the bedroom light to 50 percent', or 'set the kitchen light to warm white'. Anora maps your room and device names to Home Assistant entity IDs. Say 'turn off all lights' to switch everything off.",
+    "ground_truth_answer": "I don't know a device called \"salon\". Check the device registry."
+  },
+  {
+    "id": "fr_smart_home_002",
+    "query": "Règle le thermostat à 22 degrés",
+    "language": "fr",
+    "expected_agent": "smart_home",
+    "expected_skill": "set_temperature",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control heating with 'set the thermostat to 21 degrees', 'turn up the heating', or 'what temperature is it inside'. Anora adjusts the Home Assistant climate entity. Supported modes include heat, cool, auto, and off.",
+    "ground_truth_answer": "I don't know a device called \"thermostat\". Check the device registry."
+  },
+  {
+    "id": "fr_care_001",
+    "query": "Ajoute le médicament ibuprofène à 20h",
+    "language": "fr",
+    "expected_agent": "care",
+    "expected_skill": "medication_add",
+    "expected_subdomain": "medication",
+    "ground_truth_context": "Anora manages medications for elderly users. Add a medication with 'add medication paracetamol 500mg twice daily'. Anora stores the name, dosage, frequency, and schedule. Reminders are sent at the scheduled times.",
+    "ground_truth_answer": "Médicament ajouté: ibuprofène à 20h00."
+  },
+  {
+    "id": "fr_care_002",
+    "query": "J'ai pris mes médicaments",
+    "language": "fr",
+    "expected_agent": "care",
+    "expected_skill": "medication_taken",
+    "expected_subdomain": "medication",
+    "ground_truth_context": "When a medication reminder triggers, confirm by saying 'I took my paracetamol' or 'medication taken'. Anora logs the timestamp. If a dose is missed after a configurable window, Anora escalates by repeating the reminder or notifying a caregiver.",
+    "ground_truth_answer": "Très bien, médicament marqué comme pris."
+  },
+  {
+    "id": "fr_care_003",
+    "query": "Dis à maman que je serai en retard",
+    "language": "fr",
+    "expected_agent": "care",
+    "expected_skill": "leave_message",
+    "expected_subdomain": "family",
+    "ground_truth_context": "The Family Hub lets family members exchange messages through Anora. Say 'send a message to Jan: I will be late for dinner'. Family members can check messages with 'do I have any messages'. Messages are stored locally and never sent to external servers.",
+    "ground_truth_answer": "Message laissé pour maman: je serai en retard."
+  },
+  {
+    "id": "fr_privacy_001",
+    "query": "Quel est mon statut de confidentialité?",
+    "language": "fr",
+    "expected_agent": "privacy",
+    "expected_skill": "privacy_status",
+    "expected_subdomain": "privacy",
+    "ground_truth_context": "Ask 'privacy status' or 'how private am I' for a quick summary of your privacy posture. Anora reports whether encryption is enabled, how many vault documents are stored, whether authentication is active, and if any privacy issues were detected. All Anora data stays on your local machine. No data is sent to cloud services unless you explicitly use a web search. Memory, conversations, vault documents, and health data are stored locally. You own all your data and can export or delete it at any time.",
+    "ground_truth_answer": "Entièrement local. 0 octets envoyés. Listes de blocage à jour."
+  },
+  {
+    "id": "fr_privacy_002",
+    "query": "Lance un audit de confidentialité",
+    "language": "fr",
+    "expected_agent": "privacy",
+    "expected_skill": "privacy_audit",
+    "expected_subdomain": "audit",
+    "ground_truth_context": "The privacy dashboard shows your privacy status. Say 'how private am I' or 'privacy audit' to get a report covering: outbound connections, encryption status, blocklist status, vault integrity, file permissions, authentication state, and data exposure summary. The full privacy audit checks eight areas: no outbound connections to trackers, encryption enabled for sensitive files, no plaintext passwords in config, vault documents encrypted, file permissions restricted, no unexpected network listeners, PIN authentication active, and PIN not expired.",
+    "ground_truth_answer": "Audit de confidentialité terminé. Toutes les vérifications sont passées."
+  },
+  {
+    "id": "fr_profile_001",
+    "query": "Règle mon ton sur décontracté",
+    "language": "fr",
+    "expected_agent": "profile",
+    "expected_skill": "profile",
+    "expected_subdomain": "tone",
+    "ground_truth_context": "Anora supports three response tones: friendly (warm, conversational, uses encouragement), professional (formal, precise, business-like), and concise (brief, to-the-point, minimal extra words). Set your tone with 'set tone to friendly' or 'use professional tone'. Change Anora's response tone by saying 'change tone to concise', 'be more friendly', or 'switch to professional mode'. Anora confirms the change with 'Your tone has been set to [tone]'. The setting persists across sessions.",
+    "ground_truth_answer": "Updated tone_preference: casual → casual"
+  },
+  {
+    "id": "fr_network_001",
+    "query": "Quels appareils sont sur mon réseau?",
+    "language": "fr",
+    "expected_agent": "network",
+    "expected_skill": "network_devices",
+    "expected_subdomain": "network",
+    "ground_truth_context": "Anora can scan your local network to discover connected devices. Say 'what devices are on my network' or 'show network devices' to see a list of all devices with their IP addresses, MAC addresses, and hostnames. Scans use ARP discovery on the local subnet.",
+    "ground_truth_answer": "Voici les appareils sur votre réseau."
+  },
+  {
+    "id": "fr_network_002",
+    "query": "Bloque instagram.com sur le DNS",
+    "language": "fr",
+    "expected_agent": "network",
+    "expected_skill": "block_domain",
+    "expected_subdomain": "dns",
+    "ground_truth_context": "Anora integrates with Pi-hole or AdGuard Home for DNS-level domain blocking. Say 'block facebook.com' or 'block tiktok.com on the DNS' to add a domain to the blocklist. This prevents all devices on your network from accessing the blocked domain.",
+    "ground_truth_answer": "instagram.com a été bloqué sur votre DNS."
+  },
+  {
+    "id": "fr_workflow_001",
+    "query": "Ajoute une tâche: acheter du pain demain",
+    "language": "fr",
+    "expected_agent": "workflow",
+    "expected_skill": "taskadd",
+    "expected_subdomain": "tasks",
+    "ground_truth_context": "Anora manages tasks. Say 'add task buy groceries' or 'I need to call the dentist' to create a task. Tasks are stored with a description and creation timestamp. You can set priorities with 'add high priority task: renew passport'.",
+    "ground_truth_answer": "Tâche ajoutée: acheter du pain demain."
+  },
+  {
+    "id": "fr_workflow_002",
+    "query": "Quelles sont mes tâches?",
+    "language": "fr",
+    "expected_agent": "workflow",
+    "expected_skill": "tasks",
+    "expected_subdomain": "tasks",
+    "ground_truth_context": "Ask 'what are my tasks', 'show my to-do list', or 'any open tasks' to see all pending tasks. Anora lists tasks with their description, priority, and when they were added. Completed tasks are archived automatically. When you have no pending tasks, Anora responds with 'You have no tasks' or 'Your task list is empty'. When you have no active reminders, Anora says 'No reminders set'. These are clear status confirmations.",
+    "ground_truth_answer": "Votre liste de tâches: 1. acheter du pain demain."
+  },
+  {
+    "id": "fr_workflow_003",
+    "query": "Rappelle-moi d'appeler le médecin à 14h",
+    "language": "fr",
+    "expected_agent": "workflow",
+    "expected_skill": "remind",
+    "expected_subdomain": "reminders",
+    "ground_truth_context": "Set reminders with 'remind me to call Jan at 3pm', 'reminder: take medicine at 8 in the morning', or 'remind me in 30 minutes to check the oven'. Anora stores the reminder and announces it at the specified time.",
+    "ground_truth_answer": "One-time reminder added."
+  },
+  {
+    "id": "fr_belgian_001",
+    "query": "Quand est la collecte des poubelles?",
+    "language": "fr",
+    "expected_agent": "knowledge",
+    "expected_skill": "garbage_schedule",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "The shared shopping list lets you add items with 'add milk to the shopping list' and review with 'what is on the shopping list'. Items can be removed with 'remove milk from the list'. The list is shared with all family members.",
+    "ground_truth_answer": "La prochaine collecte est PMD lundi."
+  },
+  {
+    "id": "fr_belgian_002",
+    "query": "Quelle pharmacie est ouverte ce soir?",
+    "language": "fr",
+    "expected_agent": "knowledge",
+    "expected_skill": "pharmacy_oncall",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "Anora manages health appointments. Say 'doctor appointment on March 15, bring blood test results' to add one. Ask 'when is my next appointment' to see upcoming visits. Preparation notes are stored and reminded the day before and the morning of the appointment.",
+    "ground_truth_answer": "La pharmacie de garde ce soir est Pharmacie Centrale."
+  },
+  {
+    "id": "fr_belgian_003",
+    "query": "Quand sont les prochaines vacances scolaires?",
+    "language": "fr",
+    "expected_agent": "knowledge",
+    "expected_skill": "school_holidays",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "Anora can set break reminders to encourage healthy habits. Say 'remind me to take breaks every 2 hours' and Anora will use the timer system to create recurring reminders for stretching, hydration, or rest.",
+    "ground_truth_answer": "Les prochaines vacances scolaires en Wallonie commencent le 6 juillet."
+  },
+  {
+    "id": "edge_001",
+    "query": "Turn off the lights and set a timer for 10 minutes",
+    "language": "en",
+    "expected_agent": "smart_home",
+    "expected_skill": "lights_off",
+    "expected_subdomain": "devices",
+    "ground_truth_context": "Control lights by saying 'turn on the living room light', 'dim the bedroom light to 50 percent', or 'set the kitchen light to warm white'. Anora maps your room and device names to Home Assistant entity IDs. Say 'turn off all lights' to switch everything off.",
+    "ground_truth_answer": "I don't know a device called \"lights\". Check the device registry."
+  },
+  {
+    "id": "edge_002",
+    "query": "What's the temperature?",
+    "language": "en",
+    "expected_agent": "knowledge",
+    "expected_skill": "weather",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "The current outside temperature is 14°C."
+  },
+  {
+    "id": "edge_003",
+    "query": "Help me with my shopping list",
+    "language": "en",
+    "expected_agent": "care",
+    "expected_skill": "shopping_list_show",
+    "expected_subdomain": "family",
+    "ground_truth_context": "Anora maintains a shared family shopping list. Say 'add milk to the shopping list' to add items. Ask 'what is on the shopping list' to hear the current list. All family members can add to and view the same list.",
+    "ground_truth_answer": "Here is your shopping list."
+  },
+  {
+    "id": "edge_004",
+    "query": "Remember to buy groceries",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "remember",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "Tell Anora to remember something with 'remember that my favourite colour is blue', 'remember Jan's birthday is March 15', or 'save this: the garage code is 4521'. Anora stores the information as a personal memory entry, searchable later.",
+    "ground_truth_answer": "I'll remember: buy groceries."
+  },
+  {
+    "id": "edge_005",
+    "query": "Is it going to rain tomorrow in Brussels?",
+    "language": "en",
+    "expected_agent": "knowledge",
+    "expected_skill": "weather",
+    "expected_subdomain": "knowledge",
+    "ground_truth_context": "",
+    "ground_truth_answer": "The forecast for Brussels tomorrow shows partly cloudy skies."
+  },
+  {
+    "id": "edge_006",
+    "query": "Find my insurance document",
+    "language": "en",
+    "expected_agent": "privacy",
+    "expected_skill": "vault_find",
+    "expected_subdomain": "vault",
+    "ground_truth_context": "Vault operations include: store a document ('store my car insurance'), find a document ('where is my fire insurance'), list all documents ('what documents do I have'), and delete a document ('delete my old insurance'). Documents are organized by category. Anora's Digital Vault is an encrypted local storage for important documents like insurance policies, medical records, and identity documents. Store files with 'store my fire insurance'. All vault documents are encrypted at rest using Fernet encryption.",
+    "ground_truth_answer": "No documents found matching 'insurance'."
+  },
+  {
+    "id": "edge_007",
+    "query": "Check for suspicious connections and run a privacy audit",
+    "language": "en",
+    "expected_agent": "network",
+    "expected_skill": "check_network_threats",
+    "expected_subdomain": "network",
+    "ground_truth_context": "Anora monitors network connections for suspicious activity. Say 'check for suspicious connections' or 'network threat check' to scan for unusual outbound connections, connections to known malicious IPs, and unexpected open ports on local devices. The network security audit checks for: devices with open management ports, connections to known malicious IP ranges, unexpected DNS queries, devices communicating on unusual ports, and unencrypted traffic patterns. Results are logged in the security audit trail.",
+    "ground_truth_answer": "Network scan complete. No suspicious connections found."
+  },
+  {
+    "id": "edge_008",
+    "query": "What time is my appointment?",
+    "language": "en",
+    "expected_agent": "health",
+    "expected_skill": "upcoming_appointments",
+    "expected_subdomain": "doctor",
+    "ground_truth_context": "Anora manages health appointments. Say 'doctor appointment on March 15, bring blood test results' to add one. Ask 'when is my next appointment' to see upcoming visits. Preparation notes are stored and reminded the day before and the morning of the appointment.",
+    "ground_truth_answer": "No upcoming appointments in the next 30 days."
+  },
+  {
+    "id": "edge_009",
+    "query": "Add this to my list",
+    "language": "en",
+    "expected_agent": "workflow",
+    "expected_skill": "taskadd",
+    "expected_subdomain": "tasks",
+    "ground_truth_context": "Anora manages tasks. Say 'add task buy groceries' or 'I need to call the dentist' to create a task. Tasks are stored with a description and creation timestamp. You can set priorities with 'add high priority task: renew passport'.",
+    "ground_truth_answer": "Added to your task list."
+  },
+  {
+    "id": "edge_010",
+    "query": "Save this to my notes",
+    "language": "en",
+    "expected_agent": "workflow",
+    "expected_skill": "note",
+    "expected_subdomain": "notes",
+    "ground_truth_context": "Save notes with 'note: the wifi password is ABC123' or 'take a note: meeting moved to Thursday'. Ask 'show my notes' or 'what notes do I have' to review. Notes are timestamped and stored locally.",
+    "ground_truth_answer": "Saved to your notes."
+  },
+  {
+    "id": "fr_profile_002",
+    "query": "Change ma langue en néerlandais",
+    "language": "fr",
+    "expected_agent": "profile",
+    "expected_skill": "profile",
+    "expected_subdomain": "language",
+    "ground_truth_context": "Set your preferred language in your profile with 'set my language to Dutch', 'my language is French', or 'I prefer English'. This becomes the default language Anora uses when it cannot detect the language from your input. Ask 'what language am I using' or 'what is my language setting' to see your current language preference. Anora responds with the configured language: English, Dutch (Nederlands), or French (Français).",
+    "ground_truth_answer": "Updated preferred_language:  → dutch"
+  },
+  {
+    "id": "en_profile_003",
+    "query": "Set my expertise level to advanced",
+    "language": "en",
+    "expected_agent": "profile",
+    "expected_skill": "profile",
+    "expected_subdomain": "expertise",
+    "ground_truth_context": "Set your expertise level to control how detailed Anora's explanations are. Options: beginner (simple language, more explanations), intermediate (standard detail), expert (technical terms, minimal hand-holding). Set with 'set expertise to beginner'.",
+    "ground_truth_answer": "Updated expertise_level: intermediate → intermediate"
+  },
+  {
+    "id": "fr_care_004",
+    "query": "Lis mes messages",
+    "language": "fr",
+    "expected_agent": "care",
+    "expected_skill": "read_messages",
+    "expected_subdomain": "family",
+    "ground_truth_context": "The Family Hub lets family members exchange messages through Anora. Say 'send a message to Jan: I will be late for dinner'. Family members can check messages with 'do I have any messages'. Messages are stored locally and never sent to external servers.",
+    "ground_truth_answer": "Vous n'avez aucun message non lu."
+  },
+  {
+    "id": "fr_workflow_004",
+    "query": "Prends une note: réunion lundi à 9h",
+    "language": "fr",
+    "expected_agent": "workflow",
+    "expected_skill": "note",
+    "expected_subdomain": "notes",
+    "ground_truth_context": "Save notes with 'note: the wifi password is ABC123' or 'take a note: meeting moved to Thursday'. Ask 'show my notes' or 'what notes do I have' to review. Notes are timestamped and stored locally.",
+    "ground_truth_answer": "Note enregistrée: réunion lundi à 9h."
+  },
+  {
+    "id": "faiss_001",
+    "query": "What is my favorite color?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "favorite_color: blue",
+    "ground_truth_answer": "Based on what I remember, your favorite color is blue."
+  },
+  {
+    "id": "faiss_002",
+    "query": "What food do I like?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "favorite_food: pasta",
+    "ground_truth_answer": "Based on what I remember, you like pasta."
+  },
+  {
+    "id": "faiss_003",
+    "query": "Who is my doctor?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "doctor: Dr. Janssens",
+    "ground_truth_answer": "Based on what I remember, your doctor is Dr. Janssens."
+  },
+  {
+    "id": "faiss_004",
+    "query": "Where do I work?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "workplace: Colruyt Group",
+    "ground_truth_answer": "Based on what I remember, you work at Colruyt Group."
+  },
+  {
+    "id": "faiss_005",
+    "query": "Wat is mijn lievelingseten?",
+    "language": "nl",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "favorite_food: pasta",
+    "ground_truth_answer": "Op basis van wat ik onthoud, hou je van pasta."
+  },
+  {
+    "id": "faiss_006",
+    "query": "Wie is mijn huisarts?",
+    "language": "nl",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "doctor: Dr. Janssens",
+    "ground_truth_answer": "Op basis van wat ik onthoud, is je huisarts Dr. Janssens."
+  },
+  {
+    "id": "faiss_007",
+    "query": "Quel est mon plat préféré?",
+    "language": "fr",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "favorite_food: pasta",
+    "ground_truth_answer": "D'après mes souvenirs, tu aimes les pâtes."
+  },
+  {
+    "id": "faiss_008",
+    "query": "Where does my son go to school?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "son_school: Sint-Jozef Beringen",
+    "ground_truth_answer": "Based on what I remember, your son goes to Sint-Jozef in Beringen."
+  },
+  {
+    "id": "faiss_009",
+    "query": "What is my wife's name?",
+    "language": "en",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "wife_name: Sarah",
+    "ground_truth_answer": "Based on what I remember, your wife's name is Sarah."
+  },
+  {
+    "id": "faiss_010",
+    "query": "Waar woon ik?",
+    "language": "nl",
+    "expected_agent": "memory",
+    "expected_skill": "recall",
+    "expected_subdomain": "memory",
+    "ground_truth_context": "city: Beringen",
+    "ground_truth_answer": "Op basis van wat ik onthoud, woon je in Beringen."
+  }
+]

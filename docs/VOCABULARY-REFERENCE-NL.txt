@@ -1,0 +1,717 @@
+====================================================
+  ANORA — WOORDENLIJST REFERENTIE (NEDERLANDS)
+  Bijgewerkt: 2026-06-19 | Alle trefwoorden voor 195+ vaardigheden
+====================================================
+
+Deze gids toont alle trefwoorden en zinnen die Anora herkent in het
+Nederlands. Gebruik deze woorden om vaardigheden te activeren. Anora
+begrijpt ook variaties — je hoeft geen exacte trefwoorden te onthouden.
+
+
+====================================================
+  1. SMART HOME BEDIENING
+====================================================
+
+TREFWOORDEN:
+zet aan, doe aan, zet de lamp aan, licht aan, zet uit, doe uit,
+zet de lamp uit, licht uit, zet thermostaat, thermostaat op,
+temperatuur op, zet de thermostaat, zet de temperatuur, staat de,
+is de, is het, lamp, licht, keuken, slaapkamer, woonkamer,
+welke apparaten zijn verbonden, toon mijn apparaten
+
+VOORBEELDCOMMANDO'S:
+- "Zet de keuken lamp aan"
+- "Doe de slaapkamer lamp uit"
+- "Licht aan"
+- "Licht uit"
+- "Zet thermostaat op 21"
+- "Zet de temperatuur op 19 graden"
+- "Staat de woonkamer lamp aan?"
+- "Is het licht aan?"
+
+
+====================================================
+  2. SMART HOME ROUTINES
+====================================================
+
+TREFWOORDEN:
+maak routine, maak een routine, nieuwe routine, voer routine uit,
+start routine, draai routine, toon routines, mijn routines,
+welke routines, lijst routines, verwijder routine, wis routine
+
+VOORBEELDCOMMANDO'S:
+- "Maak routine welterusten: zet_uit lamp.woonkamer, vergrendel slot.voordeur"
+- "Voer routine welterusten uit"
+- "Toon routines"
+- "Verwijder routine welterusten"
+
+
+====================================================
+  3. NETWERKBEHEER
+====================================================
+
+TREFWOORDEN:
+wie zit op mijn netwerk, netwerk apparaten, scan netwerk,
+netwerk scannen, toon netwerk apparaten, identificeer apparaten,
+welke apparaten, herken apparaten, diep scannen, wat zijn deze apparaten,
+noem apparaat, hernoem apparaat, geef apparaat naam, apparaat naam,
+toon apparaat types, apparaat types, welke apparaten heb ik,
+bekende apparaten, nieuwe apparaten, onbekende apparaten,
+controleer nieuwe apparaten, blokkeer, blokkeer domein,
+blokkeer site, blokkeer website, deblokkeer, deblokkeer domein,
+deblokkeer site, deblokkeer website, dns statistieken, dns status,
+hoeveel sites geblokkeerd, controleer bedreigingen,
+verdachte verbindingen, netwerk bedreigingen, bedreigingen controleren
+
+VOORBEELDCOMMANDO'S:
+- "Wie zit op mijn netwerk?"
+- "Scan netwerk"
+- "Identificeer apparaten"
+- "Noem apparaat 192.168.1.23 Keuken Thermostaat"
+- "Nieuwe apparaten?"
+- "Controleer nieuwe apparaten"
+- "Blokkeer facebook.com"
+- "Deblokkeer facebook.com"
+- "DNS statistieken"
+- "Hoeveel sites geblokkeerd?"
+- "Controleer bedreigingen"
+
+
+====================================================
+  4. INTERNET & STROOM MONITORING
+====================================================
+
+TREFWOORDEN:
+internet status, werkt het internet, ben ik online,
+connectiviteit status, controleer internet, is het internet down,
+stroom status, batterij status, ups status, zit ik op batterij,
+controleer stroom
+
+VOORBEELDCOMMANDO'S:
+- "Internet status"
+- "Werkt het internet?"
+- "Ben ik online?"
+- "Stroom status"
+- "Batterij status"
+- "Zit ik op batterij?"
+
+
+====================================================
+  5. GEHEUGEN & LEREN
+====================================================
+
+TREFWOORDEN:
+onthoud, onthoud dat, leer, leer dat, herinner, wat weet je over,
+wie is, vergeet, corrigeer, geheugen, toon geheugen, exporteer geheugen,
+wis geheugen, wat heb je geleerd, auto-leren, schakel auto-leren,
+wat weet je over mij, wie ben ik
+
+VOORBEELDCOMMANDO'S:
+- "Onthoud dat mijn verjaardag 5 maart is"
+- "Onthoud dat Lucas allergisch is voor pinda's"
+- "Leer dat de hoofdstad van België Brussel is"
+- "Wat weet je over Lucas?"
+- "Wie is mijn dokter?"
+- "Corrigeer: mijn verjaardag is eigenlijk 6 maart"
+- "Vergeet mijn WiFi wachtwoord"
+- "Toon geheugen"
+- "Exporteer geheugen"
+- "Wat heb je van mij geleerd?"
+- "Schakel auto-leren in"
+
+
+====================================================
+  6. ZORG & MEDICATIE
+====================================================
+
+TREFWOORDEN:
+medicijn toevoegen, medicatie toevoegen, nieuw medicijn,
+medicijn herinnering, voeg medicijn toe, medicijnen genomen,
+medicijn genomen, pillen genomen, ik heb mijn medicijnen genomen,
+ik heb mijn pillen genomen, medicijnen lijst, toon medicijnen,
+welke medicijnen neem ik, mijn medicijnen, medicijn status,
+medicatie status, heeft mama haar pillen genomen, medicijn rapport,
+medicijn verwijderen, medicatie verwijderen, stop medicijn,
+verwijder medicijn, ik ben gevallen, ik kan niet opstaan,
+ik kan niet overeind komen
+
+VOORBEELDCOMMANDO'S:
+- "Voeg medicatie toe metformine om 8u en 20u"
+- "Ik heb mijn metformine genomen"
+- "Welke medicijnen neem ik?"
+- "Heeft mama haar pillen genomen?"
+- "Verwijder metformine uit mijn medicatie"
+- "Ik ben gevallen"
+- "Ik kan niet opstaan"
+
+
+====================================================
+  7. GEZONDHEID BIJHOUDEN
+====================================================
+
+TREFWOORDEN:
+mijn bloeddruk is, bloeddruk, vitaal loggen, meting vastleggen,
+mijn hartslag is, hartslag, mijn temperatuur is, lichaamstemperatuur,
+mijn bloedsuiker is, bloedsuiker, glycemie, bloeddruk trend,
+bloeddruk geschiedenis, gewicht trend, gewicht geschiedenis,
+hartslag trend, hoe is mijn bloeddruk, hoe is mijn gewicht,
+hoe is mijn hartslag, ik weeg, mijn gewicht is, gewicht loggen,
+afspraak toevoegen, nieuwe afspraak, afspraak maken,
+dokter afspraak, tandarts afspraak, volgende afspraak,
+komende afspraken, wanneer is mijn volgende afspraak,
+mijn afspraken, toon afspraken, neem een pauze,
+pauze herinnering, herinner me om pauze te nemen, pauze nemen
+
+VOORBEELDCOMMANDO'S:
+- "Mijn bloeddruk is 130/85"
+- "Ik weeg 78 kilo"
+- "Wat is mijn bloeddruktrend?"
+- "Mijn hartslag is 72"
+- "Dokter op 15 maart, bloedresultaten meenemen"
+- "Wanneer is mijn volgende afspraak?"
+- "Herinner me om elke 2 uur pauze te nemen"
+
+
+====================================================
+  8. NOODSITUATIES & VEILIGHEID
+====================================================
+
+TREFWOORDEN:
+ik ruik gas, gaslek, er is een gaslek, er is brand, brand,
+het huis staat in brand, er is ingebroken, inbreker,
+er is iemand in huis, help me, medisch noodgeval,
+bel een ambulance, ik heb hulp nodig, waterlek, overstroming,
+de kelder staat onder water, er is een waterlek, water op de vloer,
+noodcontact instellen, noodcontact toevoegen, toon noodcontacten,
+wie zijn mijn noodcontacten, noodcontact verwijderen,
+stel paniekwoord in, paniekwoord toevoegen, toon paniekwoorden,
+welke paniekwoorden, paniekwoord verwijderen
+
+VOORBEELDCOMMANDO'S:
+- "Ik ruik gas"
+- "Er is brand"
+- "Er is ingebroken"
+- "Medisch noodgeval"
+- "Er is een overstroming"
+- "Mijn noodcontact is Jan, jan@example.com"
+- "Toon noodcontacten"
+- "Stel paniekwoord in 'help help help' voor medisch"
+
+
+====================================================
+  9. BESCHERMMODUS
+====================================================
+
+TREFWOORDEN:
+beschermmodus instellen, beschermmodus activeren, beschermmodus aan,
+bescherming instellen, voogdmodus instellen, beschermmodus uitschakelen,
+beschermmodus uit, bescherming uitschakelen, voogdmodus uitschakelen,
+beschermmodus status, is beschermmodus actief, bescherming status,
+wie is beschermd, geef me een veiligheidstip, veiligheidstip,
+oplichting tip, beschermingstip
+
+VOORBEELDCOMMANDO'S:
+- "Beschermmodus instellen voor oma: jan, jan@example.com"
+- "Beschermmodus uitschakelen voor oma"
+- "Beschermmodus status"
+- "Wie is beschermd?"
+- "Geef me een veiligheidstip"
+
+
+====================================================
+  10. TAKEN & HERINNERINGEN
+====================================================
+
+TREFWOORDEN:
+voeg taak toe, taak, todo, toon taken, lijst taken, taak klaar,
+taak voltooid, taak gedaan, verwijder taak, wis voltooide taken,
+herinner, herinner me, herinnering, zet herinnering, toon herinneringen,
+annuleer herinnering, verwijder herinnering
+
+VOORBEELDCOMMANDO'S:
+- "Voeg taak toe boodschappen doen"
+- "Toon taken"
+- "Taak klaar 1"
+- "Verwijder taak 3"
+- "Wis voltooide taken"
+- "Herinner me over 5 minuten om mama te bellen"
+- "Herinner me dagelijks om 9 uur vitamines"
+- "Toon herinneringen"
+- "Annuleer herinnering 2"
+
+
+====================================================
+  11. NOTITIES
+====================================================
+
+TREFWOORDEN:
+notitie, sla notitie op, toon notities, lijst notities, zoek notities,
+vind notities, samenvatting notitie, verwijder notitie
+
+VOORBEELDCOMMANDO'S:
+- "Notitie vergadering met Jan over project"
+- "Toon notities"
+- "Zoek notities project"
+- "Samenvatting notitie 3"
+- "Verwijder notitie 5"
+
+
+====================================================
+  12. MACRO'S
+====================================================
+
+TREFWOORDEN:
+maak macro, macro, voer macro uit, draai macro, toon macro's,
+lijst macro's, verwijder macro
+
+VOORBEELDCOMMANDO'S:
+- "Maak macro ochtend: tijd, weer, taken"
+- "Voer ochtend uit"
+- "Toon macro's"
+- "Verwijder macro ochtend"
+
+
+====================================================
+  13. PRIVACY & DIGITALE KLUIS
+====================================================
+
+TREFWOORDEN:
+hoe privé ben ik, privacy controle, privacy-audit, bewaar mijn,
+zoek mijn, welke documenten heb ik, verwijder mijn
+
+VOORBEELDCOMMANDO'S:
+- "Hoe privé ben ik?"
+- "Privacy controle"
+- "Bewaar mijn brandverzekering"
+- "Waar is mijn brandverzekering?"
+- "Welke documenten heb ik?"
+
+
+====================================================
+  14. OPLICHTING DETECTIE
+====================================================
+
+TREFWOORDEN:
+is dit oplichting, controleer dit bericht, is dit phishing,
+scam controle, meld oplichting, rapporteer oplichting,
+safeonweb waarschuwingen, safeonweb meldingen,
+laatste oplichting waarschuwingen, huidige scam waarschuwingen,
+vernieuw safeonweb, update safeonweb, vernieuw scam waarschuwingen
+
+VOORBEELDCOMMANDO'S:
+- "Is dit oplichting dringende actie vereist klik kbc-secure.com"
+- "Meld oplichting [berichttekst]"
+- "Safeonweb waarschuwingen"
+- "Safeonweb waarschuwingen KBC"
+- "Vernieuw safeonweb"
+
+
+====================================================
+  15. BELGISCHE KENNIS
+====================================================
+
+TREFWOORDEN:
+dokter, huisarts, afspraak, ziekenfonds, mutualiteit, verzekering,
+belasting, belastingaangifte, aangifte, myminfin, tax-on-web,
+gemeente, adres, inschrijving, registratie, identiteitskaart, eID,
+trein, bus, nmbs, sncb, de lijn, stib, mivb, tec, vervoer,
+apotheek, wachtapotheek, feestdag, vakantie, schoolvakantie,
+ebox, e-box, digitale brievenbus, huisvesting, huur,
+werk, werkgelegenheid, werkloosheid, sociale uitkering,
+bankzaken, onderwijs, school, cyberveiligheid, België, Belgisch,
+vuilnisophaling, PMD, energiecontract
+
+VOORBEELDCOMMANDO'S:
+- "Ik woon in Beringen"
+- "Hoe dien ik mijn belastingen in?"
+- "Wanneer is de vuilnisophaling?"
+- "Apotheek van wacht 3500"
+- "Belasting deadlines"
+- "Schoolvakanties Vlaanderen"
+- "Energiecontract"
+- "Is mijn energiecontract goed?"
+
+
+====================================================
+  16. INFORMATIE & KENNIS
+====================================================
+
+TREFWOORDEN:
+wat is, wat zijn, leg uit, vertel me over, vraag, definieer,
+definitie, betekenis, nieuws, koppen, rekenmachine, berekenen,
+ollama, schakel ollama in, schakel ollama uit, ollama status,
+wissel model, leg uit waarom, waarom, hoe werkt
+
+VOORBEELDCOMMANDO'S:
+- "Wat is fotosynthese?"
+- "Leg uit hoe een computer werkt"
+- "Definieer schadenfreude"
+- "Nieuws"
+- "Rekenmachine"
+- "Schakel ollama in"
+- "Leg uit waarom de lucht blauw is"
+
+
+====================================================
+  17. ENTERTAINMENT
+====================================================
+
+TREFWOORDEN:
+mop, vertel een mop, grappig, citaat, inspireer, inspirerend,
+verhaal, vertel een verhaal, dobbelsteen, gooi dobbelsteen,
+gooi d20, muntstuk, gooi muntstuk, kop of munt
+
+VOORBEELDCOMMANDO'S:
+- "Vertel een mop"
+- "Inspireer me"
+- "Vertel een verhaal"
+- "Gooi dobbelsteen"
+- "Gooi d20"
+- "Gooi muntstuk"
+
+
+====================================================
+  18. TIJD & DATUM
+====================================================
+
+TREFWOORDEN:
+tijd, hoe laat, klok, datum, vandaag, welke datum, welke dag,
+timer, zet timer, aftellen, stopwatch, start stopwatch,
+stop stopwatch, ronde
+
+VOORBEELDCOMMANDO'S:
+- "Hoe laat is het?"
+- "Welke datum is het?"
+- "Zet timer 10 minuten pasta"
+- "Stopwatch start"
+- "Stopwatch stop"
+
+
+====================================================
+  19. LOCATIE & WEER
+====================================================
+
+TREFWOORDEN:
+locatie, waar ben ik, gps, coördinaten, weer, weersverwachting,
+temperatuur, regen, zon, wind, vochtigheid
+
+VOORBEELDCOMMANDO'S:
+- "Waar ben ik?"
+- "Hoe is het weer?"
+- "Weersverwachting"
+
+
+====================================================
+  20. WEB & MEDIA
+====================================================
+
+TREFWOORDEN:
+open, blader, ga naar, url, website, zoek, google,
+wikipedia, wiki, youtube, video, foto's, google foto's,
+spotify, speel, muziek, stream, luister
+
+VOORBEELDCOMMANDO'S:
+- "Open youtube.com"
+- "Zoek Belgische chocolade recepten"
+- "Wikipedia Albert Einstein"
+- "YouTube grappige katten"
+- "Speel Spotify jazz"
+- "Speel muziek"
+
+
+====================================================
+  21. GELUID & STEM
+====================================================
+
+TREFWOORDEN:
+dempen, ontdempen, volume, volume omhoog, volume omlaag,
+harder, zachter, geluid, luidspreker, stil, systeem dempen
+
+VOORBEELDCOMMANDO'S:
+- "Dempen"
+- "Ontdempen"
+- "Volume omhoog"
+- "Volume omlaag"
+- "Systeem dempen"
+
+
+====================================================
+  22. SYSTEEMDIAGNOSTIEK
+====================================================
+
+TREFWOORDEN:
+status, systeemstatus, gezondheid, dokter, controle, diagnostiek,
+stem diagnostiek, stemcontrole, beveiligingstest, beveiligingscontrole
+
+VOORBEELDCOMMANDO'S:
+- "Status"
+- "Dokter"
+- "Stem diagnostiek"
+- "Beveiligingstest"
+
+
+====================================================
+  23. SYSTEEM & NETWERK
+====================================================
+
+TREFWOORDEN:
+systeeminfo, systeeminformatie, besturingssysteem, cpu, ram,
+geheugengebruik, ping, verbinding, ip, ip-adres, wat is mijn ip,
+snelheidstest, bandbreedte, internetsnelheid
+
+VOORBEELDCOMMANDO'S:
+- "Systeeminfo"
+- "Ping google.com"
+- "Wat is mijn IP?"
+- "Snelheidstest"
+
+
+====================================================
+  24. GESPREK
+====================================================
+
+TREFWOORDEN:
+gespreksgeschiedenis, toon de gespreksgeschiedenis, toon gespreksgeschiedenis,
+wat hebben we besproken, gesprek, recente chat,
+zeg dat nog eens, herhaal dat, herhaal, kan je dat herhalen,
+wat zei je, zeg het nog eens, nog eens,
+taal, spraaktaal, verander taal, huidige taal, wissel van taal,
+stel taal in, stel mijn toon in, verander mijn toon, wees formeel,
+wees informeel, wees vriendelijk, stel mijn expertise in,
+verander mijn expertise, leg eenvoudig uit, voor een beginner,
+technisch uitleggen, geef details
+
+VOORBEELDCOMMANDO'S:
+- "Toon geschiedenis"
+- "Herhaal dat"
+- "Stel taal in op engels"
+- "Stel taal in op frans"
+- "Stel mijn toon in op formeel"
+- "Stel mijn expertise in op beginner"
+
+
+====================================================
+  25. GOEDKEURING
+====================================================
+
+TREFWOORDEN:
+wachtend, toon wachtend, keur goed, accepteer, weiger, afwijzen,
+wis wachtend, goedkeuring
+
+VOORBEELDCOMMANDO'S:
+- "Toon wachtend"
+- "Keur goed 1"
+- "Weiger 2"
+- "Wis wachtend"
+
+
+====================================================
+  26. KLEMBORD
+====================================================
+
+TREFWOORDEN:
+klembord, vat klembord samen, samenvatting klembord,
+wat staat op mijn klembord, lees klembord, sla klembord op,
+klembord naar notities, bewaar klembord
+
+VOORBEELDCOMMANDO'S:
+- "Vat mijn klembord samen"
+- "Sla klembord op als notitie"
+
+
+====================================================
+  27. DOCUMENTEN
+====================================================
+
+TREFWOORDEN:
+vat bestand samen, samenvatting bestand, document samenvatting,
+bestand samenvatting, tldr, pdf, docx, pptx
+
+VOORBEELDCOMMANDO'S:
+- "Vat bestand samen C:\rapport.pdf"
+- "Samenvatting bestand C:\notities.txt"
+
+
+====================================================
+  28. BESTANDEN ZOEKEN
+====================================================
+
+TREFWOORDEN:
+bestand zoeken, zoek bestand, zoek bestanden, vind bestand,
+vind bestanden, zoek documenten, vind document
+
+VOORBEELDCOMMANDO'S:
+- "Zoek bestand budget"
+- "Zoek bestanden rapport"
+
+
+====================================================
+  29. GEBRUIKERSBEHEER
+====================================================
+
+TREFWOORDEN:
+gebruikers, toon gebruikers, wie zijn de gebruikers,
+voeg gebruiker toe, nieuwe gebruiker, verwijder gebruiker,
+stel pin in, wijzig pin, reset pin, rechten, gebruikersrechten,
+toon rechten, stel rechten in, blokkeer gebruiker, schors gebruiker,
+deblokkeer gebruiker, activeer gebruiker
+
+VOORBEELDCOMMANDO'S:
+- "Toon gebruikers"
+- "Voeg gebruiker lucas toe"
+- "Verwijder gebruiker lucas"
+- "Stel pin in lucas 123456"
+- "Rechten lucas"
+- "Blokkeer gebruiker lucas"
+- "Deblokkeer gebruiker lucas"
+
+
+====================================================
+  30. KENNIS IMPORTEREN
+====================================================
+
+TREFWOORDEN:
+importeer, importeer downloads, importeer bestanden, scan downloads
+
+VOORBEELDCOMMANDO'S:
+- "Importeer downloads"
+
+
+====================================================
+  31. ZELFLEREND
+====================================================
+
+TREFWOORDEN:
+controleer je gezondheid, hoe gaat het intern, interne gezondheid,
+zelfcontrole, ben je gezond, controleer jezelf,
+diagnose jezelf, vind je problemen, zelfdiagnose, voer diagnose uit,
+wat is er mis met je, zoek problemen,
+repareer je tests, herstel jezelf, zelfreparatie, repareer jezelf,
+automatisch herstellen, los je problemen op,
+bouw me een vaardigheid, maak een nieuwe vaardigheid,
+nieuwe vaardigheid, genereer een vaardigheid,
+ik wil een vaardigheid die,
+bevestig bouw vaardigheid, ja bouw het, activeer de vaardigheid,
+controleer je RAGAS scores, hoe zijn je scores, evaluatie scores,
+toon je scores, kwaliteitsscores,
+welke vaardigheden heb je, toon je vaardigheden,
+lijst van vaardigheden, je vaardigheden, alle vaardigheden,
+welke agents heb je, toon je agents, lijst van agents,
+je agents, alle agents,
+toon je reparatiegeschiedenis, wat heb je gerepareerd,
+reparatiegeschiedenis, je reparaties, toon reparaties,
+recente reparaties,
+herbouw je index, vernieuw je kennis, update je index,
+herindexeer jezelf,
+voer evolutiecyclus uit, verbeter jezelf nu, herstel jezelf nu,
+nachtcyclus nu, evolutiecyclus uitvoeren,
+wat heb je vannacht gedaan, evolutierapport,
+wat heb je vannacht gerepareerd, nachtrapport,
+wat heb je verbeterd, evolutie status,
+implementeer stap, begin met stap, bouw stap, doe stap,
+werk aan stap,
+herstel dit probleem, je hebt een bug, er zit een bug in,
+los de fout op in, los dit probleem op
+
+VOORBEELDCOMMANDO'S:
+- "Controleer je gezondheid"
+- "Diagnose jezelf"
+- "Repareer je tests"
+- "Bouw me een vaardigheid die waterinname bijhoudt"
+- "Welke vaardigheden heb je?"
+- "Welke agents heb je?"
+- "Toon je reparatiegeschiedenis"
+- "Herbouw je index"
+
+
+====================================================
+  32. WAKE-ON-LAN
+====================================================
+
+TREFWOORDEN:
+maak wakker, start mijn desktop, start mijn pc,
+zet mijn desktop aan, zet mijn pc aan, zet mijn computer aan
+
+VOORBEELDCOMMANDO'S:
+- "Start mijn desktop"
+- "Zet mijn pc aan"
+- "Maak mijn computer wakker"
+
+
+====================================================
+  33. FAMILIE ROUTINES & AUTOMATISERING
+====================================================
+
+TREFWOORDEN:
+slaaptijd routine, goedemorgen routine, vertrek routine,
+thuiskomst routine, familie routine, pas sjabloon toe,
+toon sjablonen, routine sjablonen, welke sjablonen,
+maak automatiseringsregel, nieuwe regel, maak regel,
+voeg regel toe, toon automatiseringsregels, mijn regels,
+toon regels, welke regels, verwijder automatiseringsregel,
+verwijder regel
+
+VOORBEELDCOMMANDO'S:
+- "Slaaptijd routine"
+- "Ochtend routine"
+- "Vertrek routine"
+- "Toon sjablonen"
+- "Als ik vertrek, dan zet uit alle lichten"
+- "Toon regels"
+- "Verwijder regel vertrek"
+
+
+====================================================
+  34. FAMILIE HUB
+====================================================
+
+TREFWOORDEN:
+zeg tegen mama, zeg tegen papa, laat een bericht achter,
+bericht voor, stuur bericht, lees mijn berichten, lees berichten,
+berichten lezen, heb ik berichten, zijn er berichten,
+voeg toe aan boodschappenlijst, zet op de boodschappenlijst,
+boodschappenlijst toevoegen, wat staat er op de boodschappenlijst,
+toon boodschappenlijst, boodschappenlijst, lees boodschappenlijst,
+leeg de boodschappenlijst, boodschappenlijst legen, wis boodschappenlijst,
+klusje toewijzen, herinner aan klusje, nieuw klusje, taak toewijzen,
+klusje gedaan, ik heb mijn klusje gedaan, taak gedaan, klaar met klusje,
+wie heeft er iets vandaag, familie overzicht,
+wat staat er vandaag op het programma, huishouden overzicht
+
+VOORBEELDCOMMANDO'S:
+- "Zeg tegen mama dat het eten klaar is"
+- "Lees mijn berichten"
+- "Voeg melk toe aan de boodschappenlijst"
+- "Toon boodschappenlijst"
+- "Leeg de boodschappenlijst"
+- "Klusje gedaan"
+- "Wie heeft er iets vandaag?"
+
+
+====================================================
+  TAALWISSELING
+====================================================
+
+- "Stel taal in op nederlands"
+- "Stel taal in op engels"
+- "Stel taal in op frans"
+- "Taal" (toon huidige taal)
+
+Alle vaardigheden met meertalige aliassen werken ook met
+Engelse en Franse trefwoorden. Zie VOCABULARY-REFERENCE-EN.txt.
+
+
+====================================================
+  TIPS VOOR BESTE RESULTATEN
+====================================================
+
+1. Gebruik natuurlijke taal — exacte trefwoorden zijn niet nodig.
+2. Vervolgvragen: "vertel meer", "waarom?", "ga verder"
+3. Voornaamwoorden werken: "het", "dat", "dit"
+4. Meertalig: leer aan in het Nederlands, vraag op in het Engels.
+5. Combineer met macro's: "maak macro ochtend: tijd, weer, taken"
+6. Stel je gemeente in voor lokale Belgische diensten.
+7. Stel noodcontacten in voor veiligheidsfuncties.
+8. Gebruik beschermmodus voor oudere familieleden.
+
+====================================================

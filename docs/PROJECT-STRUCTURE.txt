@@ -1,0 +1,1563 @@
+﻿====================================================
+  Anora - PROJECT STRUCTURE
+====================================================
+
+Purpose: Map of the current repository condition, module ownership,
+and boundaries for safe changes.
+Audience: Anyone working in this project folder. Cross-platform:
+Linux/macOS via scripts/*.sh, Windows via scripts/*.ps1 (see
+README-WINDOWS.md and README-LINUX.md).
+Last validated: 2026-07-17.
+
+This file used to carry a long staged build history (Milestones A-H,
+Stabilization Phases 1-4, Self-Evolving Phase 1, etc.). That work is
+done and merged into the codebase; keeping a blow-by-blow history
+current here wasn't worth it. What matters is the CURRENT shape of
+the system, documented below.
+
+Recent changes (2026-07-17): GUI Tools panel reorganized into
+collapsible sections (Connection / Sound & Voice / Permissions &
+Access) in data/console.html, with new microphone/location/speaker/
+internet controls. Skill routing accuracy improved from 76% to 97%
+(anora_core/skill_registry.py, anora_core/runtime/dispatcher.py).
+The agent/coordinator layer (anora_core/agents/) was A/B tested and
+confirmed no-harm-no-gain versus the skill registry — it stays off
+by default (coordinator_routing_enabled=False).
+----------------------------------------------------
+CURRENT CONDITION SNAPSHOT (AS-IS)
+----------------------------------------------------
+
+Repository root currently includes:
+- Python app entry points: anora.py, server.py
+- Core and service packages: anora_core/, anora_services/
+- Skill plugins: skills/ (auto-discovered at startup)
+- Runtime state: data/
+- Scripts and tests: scripts/, tests/
+- Desktop shell layer: desktop/
+- Language and assets folders: languages/, assets/
+- Additional operational folders: JarvisSafe/, ollama/
+- Local environment: .venv/ (Python 3.10.12)
+
+Current documentation set includes:
+- How-to guides: HOW-TO-USE-{EN,FR,NL}.txt
+- FAISS docs: FAISS-PERSISTENCE.md
+- Recovery and planning docs: RECOVERY-RUNBOOK-PYTHON-FAISS.md,
+  REFACTORING_PLAN.md
+- Data ownership: DATA-OWNERSHIP.md
+- Project structure: PROJECT-STRUCTURE.txt
+- Vocabulary references: VOCABULARY-REFERENCE-{EN,FR,NL}.txt
+
+----------------------------------------------------
+FEATURE STATUS (2026-04-02)
+----------------------------------------------------
+
+Answer resolution pipeline (web + FAISS + Ollama):
+- Three sources are combined for every unknown query:
+    1. FAISS semantic memory search (keyword + embedding scoring)
+    2. Internet fallback: DDG Instant Answer + Wikipedia + web scrape
+    3. Ollama LLM synthesises a final reply
+- Priority order in the system prompt:
+    a. Live web search results (highest â€” injected first, labelled
+       "=== LIVE WEB SEARCH RESULTS (highest priority) ===")
+    b. Memory snippets (labelled "Supplementary â€” use only if web has no answer"
+       when web context is present, otherwise "Relevant memory snippets")
+    c. Conversation history
+- FAISS min-score threshold: configurable via semantic_memory_min_score
+  in anora_config.json (default 0.50; was hardcoded 0.35).
+  - 0.50 = recommended (filters noisy/weak hits)
+  - 0.60 = strict (only very close matches)
+  - 0.35 = old permissive behavior
+- Grounding rules in system prompt: explicit bans on inventing facts,
+  URLs, statistics; mandate to admit uncertainty; proportional length;
+  ambiguity clarification.
+
+Ollama model lifecycle management:
+- keep_alive parameter sent with every Ollama API request.
+- Default: "5m" â€” model unloads from RAM 5 minutes after last use.
+- Configurable via ollama_keep_alive in anora_config.json:
+    "0"   = unload immediately after each response (lowest RAM)
+    "5m"  = unload after 5 min idle (recommended)
+    "-1"  = never unload (old Ollama default)
+- Applied to: intent classifier, generate_local_reply,
+  generate_local_reply_stream.
+- Sampling options sent with every request:
+  temperature=0.4, top_p=0.9, repeat_penalty=1.1
+  (configurable via ollama_temperature, ollama_top_p,
+  ollama_repeat_penalty in anora_config.json).
+
+Ollama configuration keys (data/anora_config.json):
+  ollama_model                primary model (llama3.1:8b)
+  ollama_fallback_models      fast fallback list (llama3.2:3b)
+  ollama_url                  API endpoint
+  ollama_timeout_seconds      120s default
+  ollama_num_ctx              8192 token context window
+  ollama_memory_window        12 recent exchanges sent to model
+  ollama_memory_snippets_max  12 memory snippets injected in prompt
+  ollama_keep_alive           "5m" â€” RAM retention after last use
+  ollama_temperature          0.4
+  ollama_top_p                0.9
+  ollama_repeat_penalty       1.1
+  ollama_strict_json_mode     require structured JSON from model
+  intent_classifier_enabled   LLM-based intent routing on/off
+  intent_classifier_model     fast model for intent (uses fallback if empty)
+  intent_classifier_timeout_seconds  6s tight timeout
+  gui_fast_ollama_timeout_seconds    30s for GUI fast mode
+  gui_fast_ollama_model              optional fast model for GUI
+
+FAISS semantic memory:
+- Dependencies: faiss-cpu 1.13.2, sentence-transformers 5.3.0.
+- Tier 1 (real ML embeddings + FAISS) is active.
+- 4-tier fallback: sentence-transformers+FAISS â†’ ST+NumPy â†’
+  Hash-BoW â†’ pure token overlap.
+- 4-tier LRU caching: embed matrix(4) â†’ search results(256) â†’
+  persistent index â†’ ephemeral index.
+- Auto index selection: IndexFlatIP (<5K entries) / IndexHNSWFlat (â‰¥5K).
+- Persistent index: data/memory/memory_index.faiss + metadata + state JSON.
+- Stale detection via SHA256 memory fingerprint â†’ auto-rebuild on change.
+- Configurable: semantic_memory_enabled, semantic_memory_top_k,
+  semantic_memory_min_score, semantic_memory_index_path,
+  semantic_memory_auto_save, embedding_model.
+
+Security hardening:
+- PIN loaded from JARVIS_PIN environment variable only â€” no plaintext
+  secrets.json fallback. Set with: setx JARVIS_PIN YourSecurePin
+- PIN strength: 6+ alphanumeric characters enforced; numeric-only logged
+  as warning.
+- HTTPS/TLS: server.py wraps HTTPServer with SSL (TLS 1.2+ only).
+  Certificates: data/security/cert.pem, data/security/key.pem
+  (auto-generated on first run).
+  Fallback to HTTP with warning if certs not found.
+- Security headers on all responses: X-Content-Type-Options,
+  X-Frame-Options, X-XSS-Protection, Strict-Transport-Security, CSP.
+  CORS: Access-Control-Allow-Origin: none.
+- Audit log redaction: password, token, pin, secret, key, credential,
+  apikey, oauth, jwt values are redacted.
+- Remote /command requests pass typed_input=True, bypass_wake_word=True
+  for authenticated remote users (prevents wake-word enforcement).
+
+Belgium knowledge base:
+- BELGIUM_KB_LOCALIZED in belgium_kb.py: 42 trilingual topics (EN/NL/FR)
+  covering administration, health, finance, housing, employment,
+  immigration, transport, education, social, safety, environment.
+- _belgium_keyword_map: 51 keyword-topic entries.
+- BELGIUM_OFFICIAL_LINKS: 16 official portal links.
+- knowledge_base.db seeded with all 42 topics + follow-up Q&A (40 topics),
+  procedure steps (30 topics), 39 related-topic links, keyword mappings.
+- Belgium KB gating requires score â‰¥ 10 OR (Belgium context token AND score â‰¥ 4)
+  to prevent false-positive matches on short queries.
+- Cybersecurity topic: phishing/fraud/CERT-BE/2FA/password/backup advice.
+
+Multilingual system:
+- Native-language behavioural prompts (_NATIVE_BEHAVIOUR_PROMPTS) and
+  grammar quality rules (_QUALITY_GUIDELINES) for EN/NL/FR in ollama_service.py.
+- Belgian-flavour vocabulary encouraged: gsm, septante, nonante, schepen.
+- Code-switching detection (detect_code_switching): handles Dutch/French
+  mixed inputs â€” tied scores prefer Dutch (Flanders majority context).
+- languages/texts.py: correct French accents and Dutch diacritics throughout.
+- languages/response_translations.py: STATIC_RESPONSE_TRANSLATIONS and
+  STATIC_RESPONSE_PATTERNS for common short responses (bypass machine
+  translation). localize_response_message() helper extracted from anora.py.
+
+Skill plugin system (2026-03-27):
+- Skills are now split into auto-discovered plugin modules in skills/.
+- Each plugin file exports a SKILLS list of {name, fn, aliases} dicts.
+- anora_core/skill_registry.py houses SkillRegistry class and
+  auto_discover_skills() â€” scans skills/*.py at startup.
+- 76 skills across 16 plugin modules.
+- Plugin modules:
+    entertainment.py (5):    joke, quote, story, dice, flip
+    time_date.py (4):        time, date, timer, stopwatch
+    voice_sound.py (5):      mute, unmute, volumeup, volumedown, volumemute
+    system_network.py (4):   sysinfo, ping, ip, speedtest
+    location_weather.py (3): location, whereami, weather
+    belgium.py (2):          belgium, belgiumlink
+    approval.py (4):         pending, approve, reject, cleanpending
+    conversation.py (3):     history, repeat, language
+    info.py (5):             ask, calculator, ollama, define, news
+    memory_skills.py (11):   remember, learn, autolearn, correct, recall,
+                             forget, memory, exportmemory, learned, whois,
+                             clearmemory
+    notes.py (5):            note, notes, summarize, searchnotes, deletenote
+    system_diag.py (4):      status, doctor, voicediag, securitytest
+    tasks.py (8):            taskadd, tasks, taskdone, taskdelete,
+                             clearcompleted, remind, reminders, reminderdelete
+    web_navigation.py (8):   open, search, wiki, youtube, photos, spotify,
+                             playspotify, playmusic
+    ingest.py (1):           ingest (download knowledge ingestion)
+    macros.py (4):           macro_create, macro_list, macro_delete, macro_run
+- skills_module.py retains skill_help, try_answer_math_text, skill_calc,
+  and skill_convert (loaded via exec into anora.py globals).
+  calc and convert were consolidated from skills/math_convert.py.
+- Plugins use _rt() lazy import to access anora.py globals without
+  circular imports at load time.
+- To add a new skill: drop a .py file in skills/ with a SKILLS list.
+  Auto-discovery picks it up â€” no changes to anora.py needed.
+- Registry total: ~79 skills (76 plugin + 3 legacy).
+
+Intent routing:
+- LLM-based intent classification (classify_intent_llm) with 4 routing
+  intents (command, question, learning, chitchat) and 8 knowledge
+  sub-intents.
+- Intent cache (thread-safe, max 128 entries) prevents duplicate LLM calls.
+- Deterministic guards for: open YouTube, open photos/gallery, personal Q&A,
+  date/time queries, capability queries (internet access status).
+- Fast-path regex patterns and chitchat shortcuts extracted to
+  anora_core/routing_patterns.py (12 compiled patterns).
+- normalize_intent_text() collapses STT artifacts (e.g., "wwhen" â†’ "when").
+- Open-intent precedence: open YouTube / photos routes to app/link before
+  music flows.
+- Remote command routing: authenticated /command requests bypass wake word.
+
+Console UI:
+- Confirm Language & Region button in Tools panel (confirms selection
+  and posts localized confirmation to chat).
+- Audio settings: Piper speed slider, GUI audio rate slider.
+- Active voice engine indicator (Browser vs Piper backend).
+- Mute/unmute toggle with speaker icon feedback.
+- Streaming Piper TTS: sentence-by-sentence audio as LLM chunks arrive.
+- Chat area starts empty (no startup welcome/recommended message).
+
+Download ingestion:
+- anora_core/download_ingest.py: ingest downloaded files into memory.
+- data/download_ingested.json: tracks processed downloads.
+
+Conversation context (Milestone A — complete):
+- Pronoun/reference resolution: resolve_references() in
+  anora_core/conversation/references.py — regex-based pronoun swapping
+  (EN/NL/FR), conjunctive follow-ups, "what about X?" rewriting.
+- Topic tracking: detect_topic() in session_store.py — 11 canonical
+  topics with multilingual keyword matching, auto-inherited on carryover.
+- Session summaries: generate_session_summary() via Ollama with fallback;
+  maybe_summarize_session() threshold-gated (10+ turns) or forced on exit;
+  stored in episodic memory with topic tags.
+- Multi-action detection: detect_multi_action() in chaining.py splits
+  queries on conjunctions (EN/NL/FR); guard patterns prevent false splits.
+- Skill chain execution: execute_skill_chain() runs actions sequentially
+  with context passing between steps.
+
+Smarter answers (Milestone B — complete):
+- Memory merged into LLM context (keyword + FAISS search, grounding rules).
+- Belgium KB injected as verified reference information in LLM prompts.
+- Source attribution: [memory], [belgium-kb], [web], [llm] tags.
+- Confidence-based clarification: low → clarification question,
+  medium → hedge ("I'm not fully sure"), high → direct answer.
+- Reasoning chain learning: successful multi-step chains cached in
+  procedural memory; fuzzy keyword matching (Jaccard ≥ 0.5) for reuse.
+
+Proactive intelligence (Milestone C — complete):
+- Daily brief: first interaction shows tasks due, reminders pending,
+  upcoming Belgian dates, top topics.
+- Deadline awareness: tasks due within 24h mentioned proactively.
+- Belgian seasonal reminders: Easter-dependent holiday computation,
+  tax-on-web deadline, school holidays.
+- Usage pattern detection: top topics from episodic memory scanning.
+
+User model and adaptation (Milestone D — complete):
+- User profile: expertise_level, tone_preference, top_topics,
+  language_usage_counts in anora_core/profile/models.py.
+- Language tracking: auto-switches config default after 50+ queries
+  when ≥60% of usage is a single language.
+- Expertise adaptation: beginner/intermediate/expert depth instructions
+  injected into LLM prompts; per-query override detection.
+- Tone adaptation: formal/casual signal detection and mirroring;
+  rolling window auto-updates profile preference.
+
+Multi-agent runtime (Milestone H — complete):
+- Agent contract: AgentContract ABC, AgentContext envelope, AgentResult,
+  AgentTrace, AgentCapability in anora_core/agents/.
+- Coordinator: single-agent route, sequential chain, fan-out strategies
+  with fallback support and trace logging.
+- Domain agents implemented: KnowledgeAgent, MemoryAgent,
+  ConversationAgent, ProfileAgent, WorkflowAgent.
+- Agent collaboration helpers for inter-agent communication.
+- Agent trace logging: JSON log lines to anora_agents.log.
+
+Skill chaining (Milestone F — complete):
+- Multi-action detection (F1), sequential execution with context (F2),
+  macro skill system (F3: create/list/delete/run named sequences).
+
+Security hardening (Phase 1A — complete):
+- Auth bypass flag defaults off; startup warning when enabled.
+- Token generation uses secrets.token_hex() (cryptographic).
+- LLM prompt boundary markers and memory snippet sanitization.
+
+Data persistence hardening (Phase 1B — complete):
+- Atomic writes via save_json() (write .tmp → fsync → os.replace).
+- Critical file backup: memory/tasks/reminders/notes to data/backups/
+  (keeps last 3 per file); runs at startup + 6h timer + atexit.
+- Corrupt-file recovery for tasks, notes, and reminders (.corrupt rename).
+
+Config validation (Phase 1C — complete):
+- Schema validation enforced on both load and save.
+- Invalid values replaced with schema defaults on load; rejected on save.
+
+Voice diagnostics (Phase 1D — complete):
+- VoiceResult dataclass (text + status: ok/timeout/no_microphone/
+  recognition_failed/error) replaces bare string from STT.
+- Microphone health check at startup.
+
+Dispatcher decomposition (Milestone G5 — complete):
+- Fast-path routing extracted to runtime/fast_paths.py.
+- Confidence scoring + web retry to knowledge/answer_scoring.py.
+- Profile adaptation setup to profile/query_adaptation.py.
+- Result finalization to runtime/post_dispatch.py.
+- Parallel classification to runtime/parallel.py.
+
+Pressure relief (Phase 2H — complete):
+- ollama_service.py split: 1369 → ~500 lines; extracted
+  query_expansion, conversation_tracker, memory_scorer,
+  intent_classifier into anora_services/.
+- memory/store.py split: 545 → ~200 lines; extracted
+  episodic_store, procedural_store, validation.
+- memory/learning.py split: 670 → ~350 lines; extracted
+  fact_extraction.
+- knowledge/query.py split: 380 → ~150 lines; extracted
+  belgium_scoring, translation.
+- anora_extensions.py reduced: 633 → ~276 lines; extracted
+  error_recovery, response_templates, service_links.
+- 13 new focused modules, zero new features, zero regressions.
+
+Smarter question answering (Phase 3 — complete):
+- 3A Query understanding: question sub-classification (8 categories,
+  trilingual), query reformulation (3 candidates scored), disambiguation
+  detection with auto-resolve from memory context.
+  New file: anora_core/knowledge/question_classifier.py.
+- 3B Answer quality: answer verification against sources (strips
+  invented facts), multi-source fusion (web + memory + KB ranked and
+  merged), answer caching with TTL invalidation, "I don't know"
+  honesty scoring (confidence < 0.3 → honest refusal).
+- 3C Learning from interaction: correction learning (EN/NL/FR patterns),
+  answer feedback loop (boost after 5+ accepted answers), explicit
+  "teach me" mode for direct fact storage.
+
+Knowledge expansion (Phase 4 — complete):
+- 4A Local document intelligence: file system search skill (scoped
+  folders), document summarization (PDF/DOCX/TXT via Ollama),
+  document Q&A with temporary FAISS index.
+  New files: skills/file_search.py, skills/documents.py,
+  anora_core/knowledge/document_qa.py.
+- 4B Better web intelligence: multi-page web research (up to 3 pages),
+  news awareness (RSS feeds, 6h cycle, "news" episodic tag),
+  web source credibility scoring (domain reputation allow-list).
+  New file: anora_core/knowledge/news.py.
+
+Knowledge graph & reasoning (Phase 5 — complete):
+- 5A Knowledge graph foundation: entity nodes (person, place, org,
+  concept, event, date), relationship edges (lives_in, works_at, etc.
+  with evidence), graph traversal and path-finding queries.
+  New folder: anora_core/memory/graph/ (nodes.py, edges.py, queries.py).
+- 5B Reasoning improvements: chain-of-thought for complex questions,
+  one-hop inference from known facts ("John lives in Brussels" +
+  "Brussels is in Belgium" → "John lives in Belgium"), "why?"
+  explanation support (skill_explain_why in info.py).
+
+Desktop integration (Phase 6 — complete):
+- 6A System tray & activation: system tray presence (pystray), global
+  hotkey (Ctrl+Shift+A via keyboard library), clipboard integration
+  (summarize + save).
+  New files: desktop/tray.py, desktop/hotkey.py, skills/clipboard.py.
+- 6B Notifications: desktop toast notifications for reminders and task
+  deadlines (plyer), daily brief morning notification.
+  New file: anora_core/runtime/notifications.py.
+
+Multi-user support (Phase 7A — complete):
+- Per-user memory isolation (data/users/{user_id}/ structure).
+- User management (admin CRUD via skill or API).
+- Role-based access: admin/user/guest roles, RBAC enforcement in
+  dispatcher, POST /api/config blocked for non-admin, per-user
+  permission toggles (internet, microphone, location, etc.).
+  New folder: anora_core/users/ (user_manager.py, isolation.py,
+  access_guard.py, setup.py).
+  New file: skills/user_admin.py (7 admin skills).
+
+Stabilization & brainstorm prep (Phase 7.5 — complete):
+- Full regression: 1936 tests + 45 subtests passed, 0 failures.
+- Server & API audit: 10 endpoints catalogued, 6 gaps documented.
+- Dependency pre-install: paho-mqtt, dnspython, pystray, keyboard,
+  pyserial installed, pip check 0 conflicts.
+
+STABILIZATION PLAN (4 phases, 19 steps — COMPLETE 2026-05-18):
+- Phase 2 — Stability: intent classifier audit, anti-collision rules,
+  FAISS domain audit + cleanup, test suite expansion (200+ new tests).
+  6,242 tests at phase end.
+- Phase 1 — Intelligence: ConfidenceGuard verification, confidence
+  scoring in answers, agent collaboration matrix, self-audit layer,
+  memory relevance scoring. 6,303 tests at phase end.
+- Phase 3 — Precision: strict factual mode, knowledge guardrails,
+  memory write protection, memory rollback, self-correction loop.
+- Phase 4 — Experience: conversation engine v2 (context stitching,
+  tone adaptation, memory integration), proactive intelligence
+  hardening, guardian mode v2, final validation.
+  6,300+ tests at final gate.
+- New modules: 14 new source files, 13 new test files.
+- See docs/STABILIZATION-COMPLETE.txt for full details.
+
+----------------------------------------------------
+CANONICAL STRUCTURE (CURRENT)
+----------------------------------------------------
+
+ROOT
+----
+  anora.py                  Main application entry point
+  server.py                 HTTPS/HTTP server entry point
+  requirements.txt          Python dependencies
+  README.md                 Setup and usage overview
+  scripts/start-anora.sh    Linux/macOS launcher (--gui for browser console)
+  Start-Anora.ps1           Windows launcher (see README-WINDOWS.md)
+  .venv/                    Active Python 3.10.12 environment
+
+anora_core/                 Domain logic and orchestration helpers
+  __init__.py
+  utils.py                  Common utility helpers (I/O, config, paths)
+  resilience.py             Centralized error handling and resilience:
+                            CircuitBreaker, ErrorKind classification,
+                            ServiceError, check_ollama_health(),
+                            shared breakers (ollama_breaker, web_breaker)
+  reporting.py              Structured error/warning report logger
+                            (rotating log to data/reports/anora_errors.log)
+  skill_registry.py         SkillRegistry class and auto_discover_skills();
+                            scans skills/*.py and registers plugin skills
+  skills_module.py          Legacy skill functions (skill_help,
+                            try_answer_math_text, skill_calc,
+                            skill_convert) — no exec(), uses factories
+  prompts.py                Centralised LLM prompt templates — intent
+                            classifier, quality guidelines, web context,
+                            summarizer, confidence, reasoning prompts
+  anora_extensions.py       Thin compatibility re-export layer (276 lines)
+                            — owns IntentRouter, JarvisCoreEnhanced,
+                            BELGIUM_KB data.
+                            Re-exports moved classes for backward compat:
+                            ResponseTemplate, ServiceLink,
+                            IntegrationService, ErrorRecovery,
+                            ConversationTurn, SessionMemory,
+                            SessionMemoryStore, UserProfile,
+                            UserProfileStore, SimpleNLU, BelgiumKBService
+
+  runtime/                  Request lifecycle and dispatch subdomain
+    __init__.py
+    dispatcher.py           Main command dispatch loop (extracted from
+                            anora.py — Phase G4): wake-word validation,
+                            language switch detection, skill routing,
+                            LLM intent classification, question handling,
+                            multi-action chain execution
+    request_context.py      Per-request thread-local state containers:
+                            _ThreadLocalSlot, RequestContext dataclass;
+                            sanitize_client_location()
+    routing_patterns.py     Pre-compiled regex patterns for fast-path
+                            routing and chitchat shortcuts
+    app_facade.py           Orchestration facades — thin wrappers
+                            injecting CFG and runtime state into domain
+                            modules (extracted from anora.py)
+    session.py              Session recording – background-threaded
+                            session-turn persistence via SessionMemoryStore;
+                            record_session_turn() checks summary threshold
+    startup.py              Application entry point (main loop extracted
+                            from anora.py): startup sequence, voice thread
+                            management, periodic housekeeping, input loop,
+                            critical file backup timer, microphone check
+    sync.py                 Sync payload assembly — assemble_sync_data()
+                            collects notes/tasks/reminders/memory for
+                            remote clients (API boundary for server.py)
+    fast_paths.py           Deterministic regex fast-path routing —
+                            try_fast_path() for YouTube, Photos, date,
+                            time, name, birthday, internet, location,
+                            fast chitchat (extracted from dispatcher — G5.1)
+    parallel.py             Parallel classification —
+                            classify_and_prefetch() runs LLM intent
+                            classification and web prefetch concurrently
+                            (extracted from dispatcher — G5.5)
+    post_dispatch.py        Result finalization — finalize_response()
+                            handles response localization, conversation
+                            recording, bot-reply dedup, episodic logging,
+                            session turn recording (extracted — G5.4)
+    daily_brief.py          Daily brief system — build_brief_text()
+                            assembles tasks due, reminders pending,
+                            upcoming Belgian dates, top usage topics
+    error_recovery.py       ErrorRecovery class — error recovery
+                            strategies (extracted from
+                            anora_extensions.py — Phase 2H-E1)
+    coordinator_orchestration.py  Coordinator-level orchestration
+                            helpers bridging agent framework with
+                            the main dispatch loop
+    notifications.py        Desktop notifications — cross-platform toast
+                            via plyer for reminders, task deadlines,
+                            and daily brief (Phase 6B)
+
+  workflow/                 User-facing task and approval subdomain
+    __init__.py
+    approval.py             Approval workflow and conversation buffer
+    notes.py                Notes management
+    task_management.py      Tasks and reminders
+
+  config/                   Configuration management subdomain
+    __init__.py             Re-exports from schema + persistence
+    schema.py               Centralised config schema (keys, defaults,
+                            types, validation, protection flags)
+    persistence.py          Load/save config to anora_config.json
+    runtime.py              Apply environment-variable overlays to CFG
+                            at startup (server, security, SMTP settings)
+
+  knowledge/                Knowledge retrieval pipeline subdomain
+    __init__.py             Re-exports from all knowledge modules
+    belgium_kb.py           Belgium knowledge helpers (42 trilingual topics,
+                            51 keyword-topic maps, 16 official portal links,
+                            cybersecurity resources, scoring stopwords)
+    cache.py                Knowledge cache with tiered TTL, LRU eviction,
+                            semantic similarity fallback
+    query.py                Query normalization, looks_like_question,
+                            extract_subject_from_prompt,
+                            build_query_variants, COMMAND_LIKE_PREFIXES
+    translation.py          Machine translation helpers (translate_text,
+                            should_machine_translate_message,
+                            resolve_language_name, TRANSLATION_LANGUAGE_CODES)
+    resolver.py             Knowledge cache wrappers, Belgium KB quick
+                            answers, online fallback, web-context gathering
+    belgium_scoring.py      Belgium KB topic matching and scoring —
+                            _belgium_scoring_tokens(), _belgium_topic_score(),
+                            best_belgium_topic_match()
+                            (extracted from query.py — Phase 2H-D1)
+    response_templates.py   ResponseTemplate class and Belgium-specific
+                            response data (extracted from
+                            anora_extensions.py — Phase 2H-E2)
+    web.py                  Web lookup helpers (DDG, Wikipedia, scraping);
+                            uses web_breaker circuit breaker
+    reasoning.py            Multi-step chain-of-thought reasoning for
+                            complex query decomposition
+    confidence.py           Answer quality and confidence scoring;
+                            generate_clarification_question() for
+                            low-confidence paths
+    llm.py                  Local LLM (Ollama) integration helper —
+                            thin facade delegating to ollama_service.py
+    kb_service.py           BelgiumKBService query wrapper and
+                            SimpleNLU pattern-based multilingual intent
+                            detection (moved from anora_extensions.py)
+    service_links.py        ServiceLink dataclass and IntegrationService
+                            — Belgium external service directory (50+
+                            links across portals, taxes, healthcare,
+                            transport, employment, banking, education,
+                            cybersecurity) with query matching and
+                            formatted link responses
+                            (moved from anora_extensions.py)
+    answer_scoring.py       Confidence scoring + web retry —
+                            score_and_refine_answer() handles threshold
+                            checking, auto-web-retry, clarification
+                            question generation, uncertainty hedging
+                            (extracted from dispatcher — G5.2)
+    question_classifier.py  Question sub-classification —
+                            QuestionCategory dataclass,
+                            classify_question() with trilingual regex
+                            patterns + LLM sub-intent hint mapping;
+                            8 categories: factual, opinion, how-to,
+                            comparison, calculation, personal,
+                            location-based, time-based (Phase 3A.1)
+    document_qa.py          Document Q&A — temporary in-memory FAISS
+                            index per document for RAG-style answers
+                            (Phase 4A.3)
+    news.py                 RSS news awareness — periodic headline
+                            fetch, episodic memory storage with
+                            "news" tag (Phase 4B.2)
+    strict_factual.py       Strict factual mode enforcement —
+                            check_strict_factual() validates answers
+                            against KB/memory; trilingual "I don't know"
+                            responses; ambiguity detection; conflicting
+                            source presentation (Stabilization Step 3.1)
+    guardrails.py           Knowledge guardrails — explicit grounding
+                            rules for KnowledgeAgent prompts; source
+                            confidence scoring (match × recency ×
+                            reliability); fallback logic: no KB → web →
+                            "I don't know" (Stabilization Step 3.2)
+    source_scoring.py       Source confidence scoring — recency weight,
+                            source reliability (gov.be priority),
+                            staleness detection (> 1 year → outdated
+                            note) (Stabilization Step 3.2)
+    answer_quality.py       Answer quality checks — contradiction
+                            detection, hallucination risk scoring,
+                            confidence threshold enforcement
+                            (Stabilization Steps 1.2/1.4)
+
+  memory/                   Memory subsystem subdomain
+    __init__.py             Re-exports from store + learning + ingest +
+                            episodic + procedural + entity_tags + validation
+    store.py                Semantic memory CRUD (get/set/all/forget/
+                            set_many/clear), index refresh, language
+                            preference, location access, export; delegates
+                            to episodic_store, procedural_store, validation
+    validation.py           Memory file validation & corrupt-file recovery
+                            (_validate_memory_json_file,
+                            validate_critical_memory_files)
+    episodic_store.py       Episodic memory CRUD (add, search, recent, all)
+    procedural_store.py     Procedural memory CRUD (get, set, delete,
+                            search, all)
+    entity_tags.py          Entity tag extraction, linking, and lookup
+    fact_extraction.py      Fact extraction patterns (FACT_PATTERNS,
+                            SENSITIVE_HINTS), noise filtering, and
+                            propose_facts_from_text()
+    learning.py             Pending fact management, approval/rejection
+                            workflows, cleanup, _store_learned_fact()
+    ingest.py               Document ingestion (PDF, DOCX, PPTX, XLSX, TXT)
+                            with text extraction and chunking
+    write_protection.py     Memory overwrite protection — checks for
+                            similar existing facts (cosine > 0.85) before
+                            writing; confirmation request flow; memory
+                            diff log (memory_diff_log.jsonl)
+                            (Stabilization Step 3.3)
+    relevance.py            Memory relevance scoring — score_relevance()
+                            computes 0.0–1.0 relevance for retrieved facts;
+                            threshold filtering (>= 0.7 use, < 0.7 ignore);
+                            prevents hallucination of non-existent facts
+                            (Stabilization Step 1.5)
+    graph/                  Knowledge graph subdomain (Phase 5A)
+      __init__.py
+      nodes.py              Entity nodes — person, place, organization,
+                            concept, event, date; node CRUD and property
+                            storage (Phase 5A.1)
+      edges.py              Relationships — lives_in, works_at, knows,
+                            interested_in, born_on, related_to,
+                            mentioned_with; auto-extracted from semantic
+                            memory facts (Phase 5A.2)
+      queries.py            Graph traversal and path-finding queries;
+                            one-hop inference from known facts
+                            (Phase 5A.3, 5B.2)
+
+  security/                 Security subdomain
+    __init__.py             Re-exports from audit + auth
+    audit.py                Security event logging, audit redaction,
+                            security alerts
+    auth.py                 AuthGuard class — origin validation, IP
+                            allow/block, brute-force tracking, auth
+                            failure registration, rate limiting, token
+                            management, LAN origin discovery, PIN
+                            loading and normalization
+
+  conversation/             Conversation subdomain (session history,
+                            topic tracking, follow-up resolution,
+                            multi-action chaining)
+    __init__.py             Re-exports: ConversationTurn, SessionMemory,
+                            SessionMemoryStore, resolve_references,
+                            detect_topic, detect_multi_action,
+                            execute_skill_chain, ChainResult
+    history.py              ConversationTurn dataclass — single exchange
+                            unit (moved from anora_extensions.py)
+    session_store.py        SessionMemory, SessionMemoryStore, and
+                            detect_topic() — multi-turn context tracker
+                            with disk backing and keyword-based topic
+                            detection (11 canonical topics, EN/NL/FR)
+    references.py           Pronoun and follow-up resolution —
+                            resolve_references() with pronoun swapping,
+                            conjunctive follow-ups, "what about X?"
+                            rewriting (EN/NL/FR)
+    summaries.py            Session summary generation —
+                            generate_session_summary() via Ollama with
+                            fallback; maybe_summarize_session() threshold-
+                            gated (10+ turns); summarize_session_async()
+                            non-blocking wrapper
+    topics.py               Active topic tracking helpers (topic keywords
+                            and detection integrated into session_store.py)
+    chaining.py             Multi-action detection and skill chain
+                            execution — detect_multi_action() splits on
+                            conjunctions (EN/NL/FR); execute_skill_chain()
+                            runs actions sequentially with context passing
+    context_stitching.py    Context stitching v2 (Step 4.1) — resolves
+                            pronouns across last 5 turns, detects ambiguous
+                            references, asks for clarification when unclear;
+                            stitch_context() returns StitchResult
+    tone_adapter.py         Tone adaptation v2 (Step 4.1) — formal/friendly/
+                            brief tone support; adapt_tone() transforms
+                            responses; get_tone_instruction() for LLM prompts;
+                            trilingual templates (EN/NL/FR)
+    memory_integration.py   Long-term memory integration (Step 4.1) —
+                            integrate_memory() weaves relevant memory facts
+                            into responses naturally using Step 1.5 relevance
+                            scoring; topical relevance filtering
+    answer_enricher.py      Answer enrichment — enriches answers with
+                            memory context and session history; post-
+                            generation quality checks
+                            (Stabilization Steps 1.4/3.5)
+    disambiguation.py       Disambiguation detection — detects ambiguous
+                            queries and generates clarification questions;
+                            trilingual support (EN/NL/FR)
+                            (Stabilization Step 3.1)
+
+  profile/                  User profile subdomain (persistent user model
+                            and adaptation rules)
+    __init__.py             Re-exports: UserProfile, UserProfileStore,
+                            record_language_usage, get_dominant_language
+    models.py               UserProfile dataclass — expertise_level,
+                            tone_preference, top_topics,
+                            language_usage_counts (moved from
+                            anora_extensions.py)
+    store.py                UserProfileStore — JSON-backed profile
+                            persistence (moved from anora_extensions.py)
+    adaptation.py           Tone, expertise, and language adaptation —
+                            detect_tone(), detect_tone_override(),
+                            record_tone_signal(), detect_expertise_override(),
+                            record_language_usage(), get_dominant_language()
+    query_adaptation.py     Per-query adaptation setup —
+                            adapt_for_query() computes effective tone,
+                            expertise, response language for each request
+                            (extracted from dispatcher.py — G5.3)
+
+  agents/                   Multi-agent runtime (coordinator + domain agents)
+    __init__.py             Re-exports: AgentContract, AgentContext,
+                            AgentResult, AgentTrace, AgentCapability,
+                            AgentRegistry, Coordinator, build_agent_context,
+                            emit_trace, format_trace_summary,
+                            KnowledgeAgent, MemoryAgent, ConversationAgent,
+                            ProfileAgent, WorkflowAgent,
+                            SmartHomeAgent, NetworkAgent,
+                            SafetyAgent, CareAgent, PrivacyAgent
+    base.py                 AgentContract ABC — can_handle(), plan(),
+                            execute(), explain(), run() lifecycle
+    types.py                Data models — AgentContext (request envelope),
+                            AgentResult (structured response), AgentTrace
+                            (timing records), AgentCapability (metadata)
+    coordinator.py          Coordinator — route() single-agent dispatch,
+                            route_sequential() ordered chain,
+                            route_multi() fan-out; fallback support;
+                            auto-emits trace after every routing decision
+    registry.py             AgentRegistry — register, unregister,
+                            by_domain, candidates sorted by priority
+    context_builder.py      build_agent_context() factory — bridges
+                            runtime objects (SessionMemory, UserProfile,
+                            memory search) to the agent envelope
+    observability.py        emit_trace() JSON log lines to rotating
+                            anora_agents.log; format_trace_summary()
+                            human-readable debug output
+    adoption.py             Adoption policy — 5-point checklist for
+                            domain agent readiness; domain assessments
+    knowledge_agent.py      KnowledgeAgent — wraps knowledge/ domain;
+                            KB lookup → LLM answer → confidence →
+                            web retry → fallback; multi-step reasoning
+    memory_agent.py         MemoryAgent — wraps memory/ domain;
+                            semantic + episodic + procedural + pending
+                            store queries with confidence scoring
+    conversation_agent.py   ConversationAgent — wraps conversation/
+                            domain; follow-up resolution, topic tracking,
+                            session summary triggering, multi-action
+                            splitting
+    profile_agent.py        ProfileAgent — wraps profile/ domain;
+                            expertise, tone, and language adaptation
+    workflow_agent.py       WorkflowAgent — wraps workflow/ domain;
+                            tasks, notes, reminders, approval workflows
+    smart_home_agent.py     SmartHomeAgent — wraps smart_home/ domain;
+                            device control, routines, HA + MQTT dispatch
+    network_agent.py        NetworkAgent — wraps network/ domain;
+                            device inventory, DNS filtering, blocklists
+    safety_agent.py         SafetyAgent — wraps safety/ domain;
+                            emergency, scam, panic routing; priority=0
+                            (highest); collaborates with SmartHome +
+                            Network agents
+    care_agent.py           CareAgent — wraps care/ domain;
+                            check-in, medication, fall detection,
+                            family hub (messages, lists, chores);
+                            priority=5; collaborates with Safety +
+                            Memory agents
+    privacy_agent.py        PrivacyAgent — wraps privacy/ domain;
+                            privacy dashboard, encryption, vault,
+                            audit; collaborates with Memory agent
+    health_agent.py         HealthAgent — wraps health/ domain;
+                            vitals logging, trend analysis,
+                            appointments, wellbeing; collaborates
+                            with Memory + Care agents
+    collaboration.py        Agent collaboration helpers — inter-agent
+                            communication and result merging
+
+  users/                    Multi-user management subdomain (Phase 7A)
+    __init__.py
+    user_manager.py         User CRUD, authentication, session binding;
+                            per-user PIN, profile, session history
+    isolation.py            Per-user memory/task/note isolation —
+                            UserPaths helper for data/users/{user_id}/
+    access_guard.py         Central RBAC enforcement — check_skill_access(),
+                            check_admin(); roles: admin/user/guest;
+                            per-user permission toggles
+    setup.py                Initial setup wizard — console + API modes;
+                            apply_setup_payload() for first-run config
+
+  smart_home/               Smart-home integration subdomain (Stage A)
+    __init__.py             Package init
+    ha_client.py            HAClient — Home Assistant REST API client;
+                            get_states(), call_service(), toggle(),
+                            get_entity_state(); timeout + error handling
+    mqtt_client.py          MQTTClient — paho-mqtt broker connection;
+                            connect(), disconnect(), publish(),
+                            subscribe(); callback dispatch
+    device_registry.py      DeviceRegistry — JSON-backed device inventory;
+                            register(), get(), get_by_name(),
+                            get_by_room(), get_by_protocol(), list_all(),
+                            remove(); atomic writes
+    routines.py             RoutineManager — scene/routine definitions;
+                            create(), run(), list_all(), delete();
+                            sequential step execution via dispatch_fn
+
+  network/                  Network security and monitoring subdomain (Stage A)
+    __init__.py             Package init
+    device_inventory.py     ARP scan + MAC vendor lookup;
+                            arp_scan(), resolve_mac_vendor();
+                            OUI prefix table (data/runtime/oui_prefixes.json)
+    device_poller.py        Background new-device detection thread;
+                            scan every N minutes, audit event on new MAC
+    blocklists.py           Blocklist management — load_blocklist(),
+                            download_blocklist(), is_blocked();
+                            hosts file + domain list formats
+    dns_filter.py           DNSFilter engine — should_block(), allowlist,
+                            blocklist; DNSFilterProfile + TimeRule +
+                            DNSProfileManager for per-user parental controls
+    dns_proxy.py            DNSProxy UDP server — intercept DNS queries,
+                            check blocklist, forward or block;
+                            stats tracking (queries/blocked/forwarded)
+    traffic_monitor.py      Connection monitor — get_active_connections(),
+                            threat IP loading, detect_suspicious();
+                            threat intelligence feed integration
+
+  safety/                   Safety, scam protection & emergency subdomain
+                            (Stage B)
+    __init__.py             Package init
+    scam_analyzer.py        ScamAnalyzer — pattern + LLM-assisted scam
+                            text analysis; Belgian phishing focus
+    emergency.py            EmergencyManager — protocol engine with
+                            voice_alert, smart_home, send_alert,
+                            log_event steps; contact management
+    panic.py                Panic word engine — register/remove/check
+                            panic trigger words; runs on every utterance
+
+  privacy/                  Privacy hardening & digital vault subdomain
+                            (Stage D)
+    __init__.py             Package init
+    dashboard.py            Privacy self-audit — get_privacy_report();
+                            outbound connection check, blocklist staleness,
+                            TLS cert validity, encryption status
+    encryption.py           Fernet encryption at rest — derive_key()
+                            (PBKDF2/480k/SHA256), encrypt/decrypt file
+                            and data; encrypted load_json/save_json
+                            wrappers; migration on first enable;
+                            encrypted backup support
+    vault.py                DigitalVault — encrypted document storage;
+                            store/retrieve/list/delete/search; categories:
+                            insurance, medical, identity, financial,
+                            legal, other; emergency family access via
+                            vault-specific PUK (bcrypt hashed); full
+                            audit logging on access
+    audit_report.py         Deep privacy audit — run_full_audit();
+                            8 checks: PII scan, outbound connections,
+                            blocklist freshness, TLS cert, vault
+                            encryption integrity, debug settings,
+                            audit logging, PIN expiry
+
+  care/                     Elderly care & family hub subdomain (Stage C)
+    checkin.py              CheckInManager — daily check-in schedules,
+                            missed check-in escalation (4 levels),
+                            greeting window, response detection;
+                            check_in_poll() background loop
+    medication.py           MedicationManager — medication schedules,
+                            due-now detection, acknowledgement,
+                            missed-dose tracking, compliance reporting
+    medication_escalation.py  Medication escalation logic — voice
+                            reminders → family email; normal + critical
+                            chains; MedicationEscalationTracker;
+                            medication_poll() background loop
+    fall_detection.py       Fall detection & help request handler —
+                            5-step emergency response (speak, alert,
+                            smart home, follow-up, audit); trilingual
+                            trigger phrases with false-positive exclusion
+    family_hub.py           FamilyHub — inter-family messages (leave,
+                            read, mark-read), shared lists (shopping,
+                            todo, groceries), chore management (assign,
+                            complete, pending, status); trilingual
+                            schedule parsing
+
+  health/                   Health tracking subdomain (Stage E)
+    __init__.py             Package init
+    vitals.py               VitalsTracker — log vital signs (blood
+                            pressure, heart rate, temperature, glucose,
+                            weight), NL value parsing, data persistence
+    trends.py               analyze_trend() — rising/stable/falling
+                            trend computation over configurable window
+    appointments.py         AppointmentManager — add, list upcoming,
+                            delete appointments; reminder detection
+
+  self_evolving/            Self-evolving AI subdomain (Phases 1–4 + Stage K)
+    __init__.py             Package init; re-exports CodebaseIndexer,
+                            FixMemory, SelfAwareness, data classes,
+                            Stage K: ConfidenceGuard, EvolutionScheduler,
+                            QualityTracker, StageReader, ClaudeFixResponse,
+                            EscalationContext, StepResult
+    codebase_indexer.py     CodebaseIndexer — AST-parses all Python files,
+                            extracts code chunks (functions, classes, skills,
+                            tests, imports, docstrings), embeds into FAISS
+                            index for semantic search; get_skill_map(),
+                            get_agent_map(), get_test_coverage_map(),
+                            get_architecture_summary(); freshness detection
+                            via codebase fingerprinting
+    fix_memory.py           FixMemory — persistent JSON store of all fix
+                            attempts with outcomes; record_fix(),
+                            update_outcome(), search_similar_fixes(),
+                            get_success_rate(), get_stats(); tracks by
+                            category (test_fix, skill_fix, agent_fix,
+                            config_fix, new_skill) and model used
+    self_awareness.py       SelfAwareness — unified query interface combining
+                            codebase index + fix memory; what_skills_exist(),
+                            what_agents_exist(), what_tests_cover(),
+                            find_code(), find_similar_past_fixes(),
+                            get_architecture(), get_health_report(),
+                            query() natural language self-knowledge
+    confidence_guard.py     ConfidenceGuard (Stage K) — prevents hallucination
+                            by checking if LLM answers are grounded in
+                            retrieved context; keyword/ngram/sentence overlap
+                            scoring; trilingual honest "I don't know" responses;
+                            failure logging for DiagnosisEngine
+    scheduler.py            EvolutionScheduler (Stage K) — nightly self-evolution
+                            cycle at configurable time (default 03:00);
+                            diagnose → repair → report; EvolutionReport
+                            dataclass with trilingual summaries; report
+                            persistence to data/self_evolving/reports/
+    quality_tracker.py      QualityTracker (Stage K) — tracks response quality
+                            (faithfulness, relevancy, routing accuracy);
+                            identifies weak agents; generates actionable Issues
+                            for DiagnosisEngine; weekly trend computation
+    stage_reader.py         StageReader (Stage K) — reads implementation steps
+                            from BRAINSTORM-STAGED-PLAN-v2.txt; parses step IDs,
+                            files to create/modify, tests, config keys;
+                            mark_done() writes ✅ DONE markers
+    self_audit.py           Self-audit layer — post-answer verification:
+                            contradiction check (vs memory + session history),
+                            hallucination check (unverifiable claims),
+                            missing context check, completeness check;
+                            single regeneration attempt then safe fallback
+                            (Stabilization Step 1.4)
+
+  voice/                    Voice interaction subdomain
+    __init__.py             Re-exports from operations + wake_listener
+    operations.py           TTS/STT helpers, Speaker class, wake word
+                            handling, voice diagnostics
+    wake_listener.py        Always-on wake-word detection loop
+
+skills/                     Auto-discovered skill plugin modules (28 modules,
+                            ~153 skills)
+  __init__.py               Package init
+  entertainment.py          joke, quote, story, dice, flip (5 skills)
+  time_date.py              time, date, timer, stopwatch (4 skills)
+  voice_sound.py            mute, unmute, volumeup, volumedown,
+                            volumemute (5 skills)
+  system_network.py         sysinfo, ping, ip, speedtest (4 skills)
+  location_weather.py       location, whereami, weather (3 skills)
+  belgium.py                belgium, belgiumlink (2 skills)
+  approval.py               pending, approve, reject, cleanpending (4 skills)
+  conversation.py           history, repeat, language (3 skills)
+  info.py                   ask, calculator, ollama, define, news,
+                            explain_why (6 skills)
+  memory_skills.py          remember, learn, autolearn, correct, recall,
+                            forget, memory, exportmemory, learned, whois,
+                            clearmemory (11 skills)
+  notes.py                  note, notes, summarize, searchnotes,
+                            deletenote (5 skills)
+  system_diag.py            status, doctor, voicediag, securitytest (4 skills)
+  tasks.py                  taskadd, tasks, taskdone, taskdelete,
+                            clearcompleted, remind, reminders,
+                            reminderdelete (8 skills)
+  web_navigation.py         open, search, wiki, youtube, photos, spotify,
+                            playspotify, playmusic (8 skills)
+  ingest.py                 ingest (1 skill — download knowledge ingestion)
+  macros.py                 macro_create, macro_list, macro_delete,
+                            macro_run (4 skills — named action sequences
+                            stored in procedural memory)
+  file_search.py            filesearch (1 skill — scoped folder search,
+                            Phase 4A.1)
+  documents.py              summarize (1 skill — file summarization via
+                            Ollama, Phase 4A.2)
+  clipboard.py              clipboard, clipboard_save (2 skills — summarize
+                            and save clipboard content, Phase 6A.3)
+  user_admin.py             list users, create user, delete user, set pin,
+                            permissions, disable user, enable user
+                            (7 skills — admin CRUD, Phase 7A)
+  smart_home.py             lights_on, lights_off, set_temperature,
+                            device_status, lock, unlock, device_list,
+                            device_register (Stage A — HA + MQTT control)
+  network_admin.py          network_devices, new_device_alert,
+                            block_domain, unblock_domain, dns_stats,
+                            check_network_threats
+                            (Stage A+B — network + threat detection skills)
+  scam_check.py             is_this_a_scam, report_scam
+                            (Stage B — scam/phishing analysis skills)
+  emergency.py              emergency_gas, emergency_fire,
+                            emergency_intruder, emergency_medical,
+                            emergency_flood, set/list/remove emergency
+                            contacts, set/list/remove panic words
+                            (Stage B — emergency + panic skills)
+  routines.py               routine_create, routine_run, routine_list,
+                            routine_delete (Stage A — smart home routines)
+  privacy.py                privacy_status, privacy_audit, vault_store,
+                            vault_find, vault_list, vault_delete
+                            (Stage D — privacy + vault skills)
+  belgian_life.py           belgium, belgiumlink, garbage_collection,
+                            pharmacy_oncall, tax_deadlines,
+                            school_holidays, energy_contract
+                            (Stage E — Belgian daily life skills)
+  health.py                 log_vital, vital_history, log_weight,
+                            add_appointment, upcoming_appointments,
+                            take_a_break
+                            (Stage E — health tracking skills)
+  self_evolving.py          self_health, self_diagnose, self_repair,
+                            self_build, self_scores, self_skills,
+                            self_agents, self_fixes, self_index,
+                            run_evolution, evolution_status,
+                            implement_stage, fix_myself
+                            (Stage K — autonomous evolution voice skills,
+                            trilingual EN/NL/FR aliases)
+
+anora_services/             External provider adapters
+  __init__.py
+  ollama_service.py         LLM adapter (~620 lines)
+                            - generate_local_reply / generate_local_reply_stream
+                            - summarize_conversation_history
+                            - native EN/NL/FR system prompts
+                            - Belgian-flavour vocabulary guidelines
+                            - anti-hallucination grounding rules
+                            - FAISS semantic snippet injection (min-score 0.50)
+                            - web context injected BEFORE memory snippets
+                            - keep_alive on every request (default "5m")
+                            - configurable temperature/top_p/repeat_penalty
+  query_expansion.py        Synonym map and query-term expansion helpers
+                            (extracted from ollama_service.py, ~70 lines)
+  conversation_tracker.py   Follow-up/pronoun resolution and topic tracking
+                            (extracted from ollama_service.py, ~150 lines)
+  memory_scorer.py          Memory candidate scoring and snippet extraction
+                            (extracted from ollama_service.py, ~200 lines)
+  intent_classifier.py      LLM intent classifier with cache and fallback
+                            (extracted from ollama_service.py, ~250 lines)
+  stt_service.py            Speech-to-text adapter
+  tts_service.py            Text-to-speech adapter (Piper streaming support)
+  voice_io_manager.py       Unified voice I/O management
+  memory_semantic.py        Embeddings and FAISS persistence/search
+
+languages/                  Localization and language profile modules
+  __init__.py
+  texts.py                  UI string translations (EN/NL/FR, correct diacritics)
+  profiles.py               Language definitions and STT/TTS culture maps
+  parser.py                 Language detection, code-switching (Dutch/French)
+  session_flow.py           Session helpers (STT candidates, wake word,
+                            detect_response_language with session caching
+                            and marker-evidence gating)
+  voice_listener_helpers.py Voice listener utilities
+  response_translations.py  STATIC_RESPONSE_TRANSLATIONS,
+                            STATIC_RESPONSE_PATTERNS, and
+                            localize_response_message() (extracted
+                            from anora.py)
+
+data/                       Persisted runtime state and artifacts
+  anora_config.json         Runtime configuration (see Ollama config keys above)
+  console.html              GUI console (confirm language button,
+                            streaming TTS, audio settings, voice engine
+                            indicator, mute toggle)
+
+  memory/                   Memory stores and semantic index artifacts
+    memory.json             User memory store
+    memory_episodic.json    Episodic memory store
+    memory_procedural.json  Procedural memory store
+    memory_index.faiss      FAISS semantic index
+    memory_index_metadata.json  FAISS index metadata
+    memory_index_state.json FAISS build state / fingerprint
+    session_memories/       Per-session memory snapshots
+
+  runtime/                  Runtime state and workflow JSON files
+    tasks.json              Task list
+    reminders.json          Reminders
+    notes.json              Notes
+    pending.json            Pending facts awaiting approval
+    approvals.json          Approval records
+    download_ingested.json  Processed download tracking
+    profiles.json           User profiles
+
+  security/                 Certs, keys, and security state artifacts
+    cert.pem                TLS certificate (auto-generated)
+    key.pem                 TLS private key (auto-generated)
+    secrets.json            Legacy placeholder (PIN now from env var only)
+    security_test_state.json  Security test run state
+
+  knowledge/                Knowledge cache and DB files
+    knowledge_cache.json    LLM answer cache (keyed by query)
+    knowledge_base.db       SQLite KB (42 Belgium topics + follow-ups + steps)
+
+  logs/                     Audit and diagnostic logs
+    anora_audit.log         Audit event log
+    anora_agents.log        Agent trace log (JSON lines, rotating)
+
+  backups/                  Critical file backups (auto-managed)
+                            Keeps last 3 timestamped copies of
+                            memory.json, tasks.json, reminders.json,
+                            notes.json; created at startup, every 6h,
+                            and on exit
+
+  vault/                    Encrypted document vault (Stage D)
+    vault_index.json        Vault document metadata index
+    {uuid}.enc              Encrypted vault documents
+
+  eval/                     Evaluation pipeline artifacts (Stage E5c)
+    ground_truth.json       Ground-truth Q&A dataset for eval
+    results.json            Latest evaluation results (JSON)
+    results.csv             Latest evaluation results (CSV)
+    intent_stress_results.json  Intent stress test results
+    history/                Historical eval run exports
+
+  self_evolving/            Self-evolving AI data (Phases 1–4 + Stage K)
+    codebase_index.faiss    FAISS index of code chunks
+    codebase_index_metadata.json  Metadata for each indexed chunk
+    codebase_index_state.json  Fingerprint/freshness tracking
+    fix_history.json        Log of all fixes with outcomes
+    confidence_failures.json  Confidence guard failure log (Stage K)
+    quality_log.json        Response quality tracking log (Stage K)
+    reports/                Nightly evolution reports (Stage K)
+      evolution_report_YYYY-MM-DD.json  Per-night evolution cycle report
+
+  Auto-migration: on startup, utils.migrate_legacy_data_files() moves
+  flat data/*.json files into the matching subdirectory automatically.
+  Legacy flat paths continue to resolve via data_path() fallback.
+
+scripts/                    Launch, diagnostics, maintenance scripts
+  start-anora.sh            Linux/macOS launcher (cli / --gui modes)
+  setup-anora.sh            First-run setup (venv, dependencies)
+  run-tests.sh              One-command test runner
+  run-eval.sh               Thermal-safe RAGAS eval runner
+  Start-Anora.ps1           Windows launcher (see README-WINDOWS.md)
+  Start-Anora-Debug.ps1     Windows debug launcher
+  PreStart-Anora.ps1        Windows pre-launch environment check
+  Setup-Anora.ps1           Windows first-run setup
+  Backup-Anora.ps1          Windows backup helper
+  Add-AnoraFirewallRule.ps1 Windows Firewall rule helper
+  Clone-Anora-ToUsb.ps1     Windows USB backup helper
+  New-AnoraDebugShortcut.ps1  Windows desktop debug shortcut creator
+  Refresh-WorkspaceDocs.ps1  Windows documentation refresh helper
+  Test-SecurityAlert-OneShot.ps1  Security alert one-shot test
+  audit_skill_aliases.py    Skill alias deduplication audit (Stage E5.6)
+  test_skill_coverage.py    Skill coverage audit — detect orphaned
+                            skills (Stage E5.4)
+  intent_stress_test.py     Intent routing stress test (Stage E5.5)
+  pre_stage_check.py        Pre-stage gate check — alias audit +
+                            skill coverage + full test suite (Stage E5.9)
+  eval_ragas.py             RAGAS-style answer quality evaluation
+                            (Stage E5c.2)
+  eval_mrr.py               Mean Reciprocal Rank evaluation for FAISS
+                            (Stage E5c.3)
+  eval_multilingual_retrieval.py  Multilingual retrieval equivalence
+                            evaluation (Stage E5c.6)
+  run_eval_batch.py         Batch evaluation runner with CSV/JSON
+                            export (Stage E5c.5)
+  capture_hardware.py       Hardware snapshot for eval metadata
+                            (Stage E5c.6)
+  _gather_eval_stats.py     Eval statistics aggregator helper
+
+tests/                      Automated tests (200+ test files, 6300+ tests)
+  conftest.py               Shared fixtures and test configuration
+  frontend_voice_policy.test.cjs  Frontend voice policy tests
+  _test_chunking.py         Chunking experiments (prefixed — not in CI)
+  _test_followup.py         Follow-up experiments (prefixed — not in CI)
+
+  Architecture and compatibility:
+  test_import_smoke.py        Import smoke tests (0A.4)
+  test_architecture_regression.py  Circular-import guards, sync boundary
+  test_module_compatibility.py  Old/new import path identity checks
+
+  Agent framework:
+  test_agent_contract.py    AgentContract ABC tests
+  test_agent_envelope.py    AgentContext builder tests
+  test_coordinator.py       Coordinator routing strategy tests
+  test_observability.py     Agent trace logging tests
+  test_knowledge_agent.py   KnowledgeAgent tests
+  test_memory_agent.py      MemoryAgent tests
+  test_conversation_agent.py  ConversationAgent tests
+  test_profile_agent.py     ProfileAgent tests
+  test_workflow_agent.py    WorkflowAgent tests
+  test_collaboration.py     Agent collaboration tests
+  test_coordinator_orchestration.py  Coordinator orchestration tests
+
+  Conversation and context:
+  test_reference_resolution.py  Pronoun/follow-up resolution tests
+  test_session_summary.py   Session summary tests
+  test_multi_action_detection.py  Multi-action query splitting tests
+  test_skill_chain_execution.py  Sequential skill chain tests
+  test_macro_skill.py       Macro skill (create/list/delete/run) tests
+  test_integration.py       Topic tracking integration tests
+
+  Knowledge and reasoning:
+  test_source_attribution.py  Source attribution tag tests
+  test_confidence_clarification.py  Confidence-based clarification tests
+  test_reasoning_chain_learning.py  Reasoning chain caching tests
+  test_memory_in_llm_context.py  Memory-in-LLM-prompt tests
+  test_daily_brief_c3_c4.py  Belgian dates + usage pattern tests
+  test_know_about.py        Knowledge/"do you know" query tests
+  test_episodic_semantic_links.py  Episodic-semantic link tests
+  test_entity_tagging.py    Entity tagging tests
+  test_memory_related.py    Memory-related integration tests
+  test_question_classifier.py  Question sub-classification tests (3A.1)
+  test_query_reformulation.py  Query reformulation tests (3A.2)
+  test_disambiguation.py    Ambiguity detection tests (3A.3)
+  test_answer_verification.py  Answer-vs-source verification tests (3B.1)
+  test_source_fusion.py     Multi-source fusion tests (3B.2)
+  test_knowledge_cache.py   Answer cache + TTL invalidation tests (3B.3)
+  test_answer_feedback.py   Answer feedback loop tests (3C.2)
+  test_correction_learning.py  Correction learning tests (3C.1)
+  test_deep_web_search.py   Multi-page web research tests (4B.1)
+  test_news.py              RSS news awareness tests (4B.2)
+  test_web_credibility.py   Source credibility scoring tests (4B.3)
+  test_document_qa.py       Document Q&A tests (4A.3)
+  test_graph_nodes.py       Knowledge graph entity node tests (5A.1)
+  test_graph_edges.py       Knowledge graph edge/relation tests (5A.2)
+  test_graph_queries.py     Graph traversal/path-finding tests (5A.3)
+  test_graph_inference.py   One-hop inference tests (5B.2)
+
+  Profile and adaptation:
+  test_language_tracking.py  Language usage tracking tests
+  test_expertise_adaptation.py  Expertise depth adaptation tests
+  test_tone_adaptation.py   Tone detection and adaptation tests
+
+  Data layer:
+  test_utils.py             utils.py (load/save JSON, atomic writes)
+  test_memory_semantic.py   Semantic memory CRUD tests
+  test_memory_episodic.py   Episodic memory tests
+  test_memory_procedural.py Procedural memory + recovery tests
+  test_config_persistence.py  Config load/save + schema validation
+
+  Skills:
+  test_skill_time_date.py   time, date, timer, stopwatch tests
+  test_skill_belgium.py     Belgium KB skill tests
+  test_skill_tasks.py       Task/reminder skill tests
+  test_skill_notes.py       Notes skill tests
+  test_skill_memory.py      Memory skill tests
+  test_skill_web.py         Web navigation skill tests
+  test_skill_misc_a.py      Miscellaneous skill tests (batch A)
+  test_skill_misc_b.py      Miscellaneous skill tests (batch B)
+  test_skill_misc_c.py      Miscellaneous skill tests (batch C)
+  test_skill_filesearch.py  File search skill tests (4A.1)
+  test_skill_documents.py   Document summarization skill tests (4A.2)
+  test_skill_clipboard.py   Clipboard skill tests (6A.3)
+
+  Stage A (smart home, network):
+  test_smart_home_agent.py  SmartHomeAgent tests
+  test_skill_smart_home.py  Smart home skill tests
+  test_network_agent.py     NetworkAgent tests
+  test_skill_network_admin.py  Network admin skill tests
+
+  Stage B (safety, scam, emergency, panic):
+  test_safety_agent.py      SafetyAgent tests
+  test_scam_analyzer.py     Scam text analysis tests
+  test_skill_scam_check.py  Scam check skill tests
+  test_emergency.py         Emergency protocol engine tests
+  test_emergency_wiring.py  Emergency callback wiring tests
+  test_skill_emergency.py   Emergency + panic skill tests
+  test_panic.py             Panic word engine tests
+  test_panic_integration.py Panic detection pipeline tests
+  test_traffic_monitor.py   Network traffic monitor tests
+
+  Stage C (care, medication, family):
+  test_care_agent.py        CareAgent tests
+  test_checkin.py           Check-in schedule + escalation tests
+  test_checkin_poll.py      Check-in poll loop tests
+  test_simplified_mode.py   Simplified elderly voice mode tests
+  test_medication.py        Medication schedule + compliance tests
+  test_medication_escalation.py  Medication escalation chain tests
+  test_skill_care.py        Medication + fall detection skill tests
+  test_fall_detection.py    Fall detection handler tests
+  test_family_hub.py        Family messages + shared lists tests
+  test_chores.py            Chore management tests
+  test_skill_family.py      Family + chore skill tests
+
+  Stage D (privacy, encryption, vault):
+  test_privacy_dashboard.py Privacy self-audit report tests
+  test_encryption.py        Fernet encryption + file wrapper tests
+  test_vault.py             Digital vault + family access tests
+  test_skill_privacy.py     Privacy status + audit skill tests
+  test_skill_vault.py       Vault store/find/list/delete skill tests
+  test_privacy_audit.py     Deep privacy audit tests
+  test_privacy_agent.py     PrivacyAgent tests
+
+  Stage E (health, Belgian life, brain hardening, eval):
+  test_vitals.py            VitalsTracker + vital value parsing tests
+  test_trends.py            Health trend analysis tests
+  test_appointments.py      AppointmentManager tests
+  test_skill_health.py      Health skill tests (log_vital, vital_history, etc.)
+  test_health_agent.py      HealthAgent tests
+  test_skill_coverage.py    Skill coverage audit tests
+  test_audit_skill_aliases.py  Alias dedup audit tests
+  test_pre_stage_check.py   Pre-stage gate check tests
+  test_hardware_snapshot.py Hardware snapshot tests
+  test_intent_stress_regression.py  Intent stress regression tests
+  test_eval_ragas.py        RAGAS evaluation tests
+  test_eval_mrr.py          MRR evaluation tests
+  test_eval_multilingual.py Multilingual retrieval eval tests
+  test_eval_batch_runner.py Batch evaluation runner tests
+
+  Self-Evolving (Phase 1 — Self-Awareness):
+  test_codebase_indexer.py  CodebaseIndexer tests — AST parsing, scanning,
+                            indexing, search, skill/agent maps, freshness
+                            (46 tests)
+  test_fix_memory.py        FixMemory tests — record, outcome, search,
+                            statistics, persistence (31 tests)
+  test_self_awareness.py    SelfAwareness tests — unified query interface,
+                            skill/agent queries, code search, fix memory
+                            integration, architecture, health (32 tests)
+
+  Services:
+  test_ollama_service.py    Ollama LLM service tests
+  test_stt_service.py       STT service tests
+  test_tts_service.py       TTS service tests
+  test_ollama_intent_classifier.py  Intent classifier tests
+  test_ollama_memory_scoring.py  Memory scoring tests
+
+  Server and security:
+  test_server_auth.py       Server auth flow tests
+  test_server_endpoints.py  Server endpoint tests
+  test_security_alert_async.py  Security alert tests
+
+  Dispatcher and routing:
+  test_dispatcher_routing.py  Dispatcher routing tests
+  test_intent_classifier_routing.py  Intent routing tests
+  test_e2e_smoke.py         End-to-end smoke tests
+
+  Language:
+  test_language_parser.py   Language detection/parsing tests
+  test_language_translations.py  Translation tests
+
+  Legacy:
+  test_anora_fixes.py       Original fix regression tests
+  test_cache_token_approval.py  Cache/token/approval tests
+  test_learning_auto_approve.py  Learning auto-approve tests
+  test_pending_cleanup.py   Pending fact cleanup tests
+
+  Stabilization (4 phases, 19 steps):
+  test_strict_factual.py    Strict factual mode tests (Step 3.1)
+  test_knowledge_guardrails.py  Knowledge guardrail tests (Step 3.2)
+  test_memory_write_protection.py  Memory overwrite protection tests (Step 3.3)
+  test_memory_rollback.py   Memory rollback + history tests (Step 3.4)
+  test_self_correction_loop.py  Self-correction loop tests (Step 3.5)
+  test_confidenceguard_verification.py  ConfidenceGuard tests (Step 1.1)
+  test_knowledge_confidence_scoring.py  Confidence scoring tests (Step 1.2)
+  test_agent_collaboration_matrix.py  Agent collaboration flow tests (Step 1.3)
+  test_self_audit.py        Self-audit layer tests (Step 1.4)
+  test_memory_relevance_scoring.py  Memory relevance scoring tests (Step 1.5)
+  test_conversation_engine_v2.py  Conversation v2 tests (Step 4.1)
+  test_proactive_intelligence.py  Proactive output tests (Step 4.2)
+  test_guardian_mode_v2.py  Guardian mode v2 tests (Step 4.3)
+
+docs/                       User and operator documentation
+  PROJECT-STRUCTURE.txt     This file
+  STABILIZATION-COMPLETE.txt  Stabilization summary (4 phases, 19 steps)
+  ANORA-STABILIZATION-PLAN-ROO-v2.txt  Stabilization plan (reference)
+  DATA-OWNERSHIP.md         Write-owner and recovery source per data file
+  FAISS-PERSISTENCE.md      FAISS index persistence details
+  RECOVERY-RUNBOOK-PYTHON-FAISS.md  Recovery procedures
+  REFACTORING_PLAN.md       Progress tracker and future roadmap
+  HOW-TO-USE-EN.txt
+  HOW-TO-USE-FR.txt
+  HOW-TO-USE-NL.txt
+  VOCABULARY-REFERENCE-EN.txt
+  VOCABULARY-REFERENCE-FR.txt
+  VOCABULARY-REFERENCE-NL.txt
+
+assets/                     Voice and UI assets
+  anora_new.ico             Application icon
+  anora_new.png             Application icon (PNG variant)
+  tts/                      Piper TTS model files
+
+desktop/                    Desktop shell integration
+  main.js                   Electron main process
+  preload.js                Electron preload script
+  package.json              Electron package config
+  tray.py                   System tray presence — pystray-based tray
+                            icon with context menu (Ask Anora, Daily
+                            Brief, Tasks, Mute/Unmute, Quit) (Phase 6A.1)
+  hotkey.py                 Global hotkey activation — Ctrl+Shift+A
+                            quick-input popup via keyboard library
+                            (Phase 6A.2)
+
+downloads/                  User downloads folder
+
+JarvisSafe/                 Safe file operation area (isolated from core)
+
+----------------------------------------------------
+OWNERSHIP AND BOUNDARIES
+----------------------------------------------------
+
+Layer model:
+1) Entrypoints:
+   - anora.py
+   - server.py
+   - scripts/*.py and scripts/*.sh
+
+2) Core logic:
+   - anora_core/*
+
+3) Service adapters:
+   - anora_services/*
+
+4) Persistence and docs:
+   - data/*
+   - docs/*
+
+Boundary rules:
+- Keep business logic in anora_core/.
+- Keep new skills in skills/ as plugin modules (auto-discovered).
+- Keep provider-specific logic in anora_services/.
+- Keep scripts/ operational (launch, maintenance, diagnostics) only.
+- Keep desktop/ isolated from core domain logic.
+- Keep language content and parsing in languages/.
+- Data layout policy: grouped subdirectories are canonical. All new files
+  go in data/memory/, data/runtime/, data/security/, data/knowledge/,
+  or data/logs/. Legacy flat data/* paths auto-migrate on startup.
+- Do not store secrets in data/secrets.json â€” use JARVIS_PIN env var.
+- Do not change Python version or .venv without explicit user approval.
+
+----------------------------------------------------
+DATA OWNERSHIP SUMMARY (GROUPED LAYOUT)
+----------------------------------------------------
+
+Configuration (data/ root):
+- data/anora_config.json      (runtime overrides; safe to edit)
+- data/console.html           (GUI console)
+
+Memory and semantic index (data/memory/):
+- data/memory/memory.json
+- data/memory/memory_episodic.json
+- data/memory/memory_procedural.json
+- data/memory/memory_index.faiss
+- data/memory/memory_index_metadata.json
+- data/memory/memory_index_state.json
+- data/memory/session_memories/
+
+Runtime state (data/runtime/):
+- data/runtime/tasks.json
+- data/runtime/reminders.json
+- data/runtime/notes.json
+- data/runtime/pending.json
+- data/runtime/approvals.json
+- data/runtime/download_ingested.json
+- data/runtime/profiles.json
+- data/runtime/emergency_contacts.json   (Stage B — safety)
+- data/runtime/emergency_protocols.json  (Stage B — safety)
+- data/runtime/scam_patterns.json        (Stage B — safety)
+- data/runtime/encryption_salt.bin       (Stage D — Fernet key salt)
+
+Security and sensitive (data/security/):
+- data/security/cert.pem      (auto-generated; safe to delete and regenerate)
+- data/security/key.pem       (auto-generated; safe to delete and regenerate)
+- data/security/secrets.json  (legacy placeholder)
+- data/security/security_test_state.json
+
+Knowledge/cache (data/knowledge/):
+- data/knowledge/knowledge_cache.json
+- data/knowledge/knowledge_base.db
+
+Diagnostics and logs (data/logs/):
+- data/logs/anora_audit.log
+- data/logs/anora_agents.log
+
+Per-user data (data/users/):
+- data/users/{user_id}/memory/    (per-user memory.json)
+- data/users/{user_id}/runtime/   (per-user tasks, notes, reminders)
+
+Vault (data/vault/):
+- data/vault/vault_index.json           (Stage D — vault document metadata)
+- data/vault/{uuid}.enc                 (Stage D — encrypted vault documents)
+
+Auto-migration: legacy flat data/*.json files are moved into subdirectories
+on startup by utils.migrate_legacy_data_files(). data_path() resolves both
+old and new locations transparently.
+
+----------------------------------------------------
+PLANNED FUTURE STRUCTURE CHANGES
+----------------------------------------------------
+
+All planned structural changes through Stage A are now complete:
+  ✅ anora_core/memory/graph/   (Phase 5A — knowledge graph — DONE)
+  ✅ anora_core/users/          (Phase 7A — multi-user — DONE)
+  ✅ anora_core/smart_home/     (Stage A — HA client, MQTT client,
+                                 device registry, routines — DONE)
+  ✅ anora_core/network/        (Stage A — device inventory, device poller,
+                                 blocklists, DNS filter, DNS proxy — DONE)
+  ✅ anora_core/agents/smart_home_agent.py  (Stage A — DONE)
+  ✅ anora_core/agents/network_agent.py     (Stage A — DONE)
+  ✅ skills/smart_home.py       (Stage A — DONE)
+  ✅ skills/network_admin.py    (Stage A — DONE)
+  ✅ skills/routines.py         (Stage A — DONE)
+  ✅ data/runtime/blocklists/   (Stage A — seed blocklists — DONE)
+
+Stage B (Safety, Scam Protection & Emergency Protocols) is complete:
+  ✅ anora_core/safety/scam_analyzer.py     (Stage B1 — DONE)
+  ✅ anora_core/safety/emergency.py         (Stage B2 — DONE)
+  ✅ anora_core/safety/panic.py             (Stage B3 — DONE)
+  ✅ anora_core/network/traffic_monitor.py  (Stage B4 — DONE)
+  ✅ anora_core/agents/safety_agent.py      (Stage B5 — DONE)
+  ✅ skills/scam_check.py                   (Stage B1 — DONE)
+  ✅ skills/emergency.py                    (Stage B2–B3 — DONE)
+  ✅ data/runtime/emergency_contacts.json   (Stage B0 — DONE)
+  ✅ data/runtime/emergency_protocols.json  (Stage B2 — DONE)
+  ✅ data/runtime/scam_patterns.json        (Stage B1 — DONE)
+  ✅ data/runtime/panic_config.json         (Stage B3 — DONE)
+  ✅ data/runtime/blocklists/threat_ips.txt (Stage B4 — DONE)
+
+Stage C (Elderly Care & Family Hub) is complete:
+  ✅ anora_core/care/checkin.py                (Stage C1 — DONE)
+  ✅ anora_core/care/medication.py             (Stage C2 — DONE)
+  ✅ anora_core/care/medication_escalation.py  (Stage C2.2 — DONE)
+  ✅ anora_core/care/fall_detection.py         (Stage C3 — DONE)
+  ✅ anora_core/care/family_hub.py             (Stage C4 — DONE)
+  ✅ anora_core/agents/care_agent.py           (Stage C5 — DONE)
+  ✅ skills/care.py                            (Stage C2–C3 — DONE)
+  ✅ skills/family.py                          (Stage C4 — DONE)
+
+Stage D (Privacy Hardening & Digital Vault) is complete:
+  ✅ anora_core/privacy/__init__.py             (Stage D0.1 — DONE)
+  ✅ anora_core/privacy/dashboard.py            (Stage D1 — DONE)
+  ✅ anora_core/privacy/encryption.py           (Stage D2 — DONE)
+  ✅ anora_core/privacy/vault.py                (Stage D3 — DONE)
+  ✅ anora_core/privacy/audit_report.py         (Stage D4 — DONE)
+  ✅ anora_core/agents/privacy_agent.py         (Stage D4 — DONE)
+  ✅ skills/privacy.py                          (Stage D1–D3 — DONE)
+  ✅ data/vault/                                (Stage D0.1 — DONE)
+  ✅ data/runtime/encryption_salt.bin           (Stage D2 — DONE)
+
+Stage E (Belgian Daily Life & Health Tracking) is complete:
+  ✅ anora_core/health/__init__.py              (Stage E0.1 — DONE)
+  ✅ anora_core/health/vitals.py                (Stage E2.1 — DONE)
+  ✅ anora_core/health/trends.py                (Stage E2.2 — DONE)
+  ✅ anora_core/health/appointments.py          (Stage E2.3 — DONE)
+  ✅ anora_core/agents/health_agent.py          (Stage E3.1 — DONE)
+  ✅ skills/belgian_life.py                     (Stage E0.1b+E1 — DONE)
+  ✅ skills/health.py                           (Stage E2.4 — DONE)
+  ✅ data/runtime/health/vitals.json            (Stage E0.1 — DONE)
+  ✅ data/runtime/health/appointments.json      (Stage E0.1 — DONE)
+  ✅ data/runtime/garbage_schedule.json          (Stage E0.1 — DONE)
+  ✅ data/eval/                                 (Stage E5c — eval pipeline)
+  ✅ scripts/pre_stage_check.py                 (Stage E5.9 — DONE)
+  ✅ scripts/eval_ragas.py                      (Stage E5c.2 — DONE)
+  ✅ scripts/eval_mrr.py                        (Stage E5c.3 — DONE)
+  ✅ scripts/run_eval_batch.py                  (Stage E5c.5 — DONE)
+
+Next structural changes: Stage F (cameras, sensors, energy, resilience).
+
+See REFACTORING_PLAN.md (Phases 3–7.5 complete) and
+BRAINSTORM-STAGED-PLAN-v2.txt (Stage B onwards) for the full roadmap.
+
+----------------------------------------------------
+OPERATIONS POINTERS
+----------------------------------------------------
+
+Use these specialized docs instead of expanding this file:
+- FAISS persistence details:
+  docs/FAISS-PERSISTENCE.md
+- Recovery procedures:
+  docs/RECOVERY-RUNBOOK-PYTHON-FAISS.md
+- Planning and completed roadmap:
+  docs/REFACTORING_PLAN.md (Phases 3–7.5 complete)
+- Future domain expansion:
+  docs/BRAINSTORM-STAGED-PLAN-v2.txt (Stage A onwards: smart home, network,
+  privacy, subscription, mobile)
+
+----------------------------------------------------
+MAINTENANCE RULES FOR THIS FILE
+----------------------------------------------------
+
+- Keep this document focused on structure and current-condition snapshot.
+- Do not add long troubleshooting runbooks here.
+- Update "Last validated" date and FEATURE STATUS when significant changes land.
+- Cross-reference anora_config.json keys in the config section above when
+  new tunables are added to defaults in anora.py.

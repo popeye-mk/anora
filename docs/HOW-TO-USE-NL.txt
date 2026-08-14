@@ -1,0 +1,1111 @@
+====================================================
+  Anora — GEBRUIKSHANDLEIDING (NEDERLANDS)
+  Bijgewerkt: 2026-07-17 | Linux-build | 185 vaardigheden in 31 modules
+  Lokaal-eerst, drietalige (EN/NL/FR) thuisassistent
+  Versterkt: betrouwbaarheidsscoring, geheugenbescherming,
+             zelfcorrectie, beschermmodus v2
+====================================================
+
+
+SNEL STARTEN
+------------
+Twee manieren om te starten: een Bureaublad-snelkoppeling, of een terminalcommando.
+
+BUREAUBLAD-SNELKOPPELINGEN (makkelijkst):
+  Anora (GUI)  → opent de webconsole in je browser (Tekst- of Spraakmodus)
+  Anora (CLI)  → start Anora rechtstreeks in een terminal (spraak + tekst, geen browser)
+  Start niet allebei tegelijk — ze maken ruzie over de microfoon.
+
+VANUIT EEN TERMINAL:
+  cd <jouw Anora-projectmap>
+  ./scripts/start-anora.sh --gui     → GUI-modus, opent http://127.0.0.1:8787
+  ./scripts/start-anora.sh           → CLI-modus (alleen terminal)
+
+Alleen bij eerste keer: start-anora.sh voert automatisch eenmalige
+setup uit (maakt de Python virtuele omgeving aan, installeert
+afhankelijkheden). Vereist Python 3.10+.
+
+
+TAAL EN STEM
+------------
+Anora ondersteunt 3 talen:
+- Engels (standaard)
+- Nederlands (nl-NL, nl-BE)
+- Frans (fr-FR, fr-BE)
+
+Taal wijzigen:
+- "stel taal in op nederlands"
+- "stel taal in op engels"
+- "stel taal in op frans"
+- "taal" (toon huidige taal)
+
+Automatische detectie: als je consistent één taal spreekt (60% van
+je laatste 50 vragen), schakelt Anora automatisch over.
+
+
+HOE ANORA JE VERZOEKEN ROUTEERT
+--------------------------------
+Anora matcht wat je zegt met een vaardigheid via een snelle,
+deterministische skill registry — eerst exacte matches, dan
+tolerante trefwoordregels, dan fuzzy matching — nog vóór ze de LLM
+raadpleegt. Dat houdt haar snel en voorspelbaar, en het is het pad
+dat bijna alles afhandelt wat je zegt.
+
+Daaronder heeft Anora ook 12 domeinagents (automatisering, zorg,
+gesprek, gezondheid, kennis, geheugen, netwerk, privacy, profiel,
+veiligheid, smart home, workflow) gebouwd voor een meer
+samenwerkende, multi-agent routeringsmodus. Die laag is volledig
+gebouwd en getest, maar staat standaard UIT — praktijktests (A/B)
+toonden geen meetbaar verschil met de skill registry, dus blijft ze
+uitgeschakeld om alles simpel en snel te houden. Ze kan later worden
+ingeschakeld (coordinator_routing_enabled in data/anora_config.json)
+als een use case echt agent-tot-agent samenwerking nodig heeft.
+
+Je hoeft hier niet over na te denken — spreek gewoon natuurlijk.
+
+
+DE GUI-CONSOLE
+----------------
+Anora openen in GUI-modus geeft je een browserconsole met Tekst- en
+Spraakmodus, altijd wisselbaar met de knoppen bovenaan.
+
+Verbinding maken:
+  1. Klik op "Tools" (rechtsboven).
+  2. Vul je PIN in en klik op "Get Token" — dit authenticeert de
+     browsersessie (het token wordt onthouden voor de volgende keer).
+  3. Kies je Regio (Vlaanderen/Brussel/Wallonië) en Taal, en
+     bevestig met "Confirm Language & Region".
+
+Het Tools-paneel heeft drie secties — klik op een kop om te openen:
+  🔑 Connection            PIN, sessietoken, regio, taal
+  🔊 Sound & Voice         tekst-naar-spraak aan/uit, Piper neurale
+                           engine aan/uit, spraaksnelheid, GUI-audiosnelheid
+  🔐 Permissions & Access  Microfoon (nodig voor Spraakmodus), Locatie
+                           (nodig voor weer/locatie-vaardigheden), een
+                           Speaker-testtoon, en een echte Internet
+                           aan/uit-schakelaar — uitzetten houdt Anora
+                           volledig lokaal, zonder webopzoekingen
+
+Microfoon en locatie gebruiken de eigen toestemmingsprompt van je
+browser — Anora bepaalt dat niet, je browser wel. Internettoegang is
+de enige echte serverzijdige schakelaar in dat paneel.
+
+
+====================================================
+  ALLE VAARDIGHEDEN — Wat Anora Kan
+====================================================
+
+
+── 1. SMART HOME BEDIENING (4 vaardigheden) ──
+
+Bedien lampen, schakelaars en thermostaten via Home Assistant of MQTT.
+
+Commando's:
+  "zet de keuken lamp aan"
+  "doe de slaapkamer lamp uit"
+  "zet de lamp aan"
+  "licht aan" / "licht uit"
+  "zet thermostaat op 21"
+  "zet de temperatuur op 19 graden"
+  "staat de woonkamer lamp aan?"
+  "is de lamp aan?" / "is het licht aan?"
+
+Instelling: configureer home_assistant_url + ha_token in data/secrets.json.
+Registreer apparaten: gebruik het apparaatregister om je apparaten te benoemen.
+
+
+── 2. SMART HOME ROUTINES (4 vaardigheden) ──
+
+Maak geautomatiseerde routines die meerdere smart home-acties
+uitvoeren (lampen, klimaat, sloten, enz.).
+
+Commando's:
+  "maak routine welterusten: zet_uit lamp.woonkamer, vergrendel slot.voordeur"
+  "voer routine welterusten uit"
+  "toon routines"
+  "verwijder routine welterusten"
+
+
+── 3. NETWERKBEHEER (9 vaardigheden) ──
+
+Monitor je thuisnetwerk, identificeer apparaten, en filter
+gevaarlijke websites.
+
+Commando's:
+  "wie zit op mijn netwerk?"      → scant alle apparaten op LAN
+  "scan netwerk"                  → zelfde als hierboven
+  "identificeer apparaten"        → fingerprint & classificeer apparaten
+  "noem apparaat 192.168.1.23 Keuken Thermostaat"
+  "toon apparaat types"           → bekende apparaatcategorieën
+  "nieuwe apparaten?"             → waarschuwing voor onbekende apparaten
+  "controleer bedreigingen"       → scan verdachte verbindingen
+  "blokkeer facebook.com"         → voegt domein toe aan DNS-blokkeerlijst
+  "deblokkeer facebook.com"       → verwijdert domein van blokkeerlijst
+  "dns statistieken"              → hoeveel sites geblokkeerd
+
+Opmerking: DNS-proxy blokkeert 5,9M+ domeinen (advertenties, malware,
+           phishing, volwassen inhoud, cryptoscam).
+
+
+── 4. NETWERKBEVEILIGING — DDoS & Firewall (NIEUW) ──
+
+Geavanceerde netwerkbeveiliging: DDoS-detectie en automatische
+firewall-blokkering van dreigings-IP's.
+
+DDoS DETECTIE:
+  Anora monitort gelijktijdige verbindingen per extern IP.
+  Als één IP de drempel overschrijdt (standaard: 100 verbindingen),
+  wordt het gemarkeerd als mogelijke DDoS-aanval en kan het
+  automatisch worden geblokkeerd.
+
+  "controleer op DDoS"                  → scan voor verbindingsovervloeden
+  "hoeveel verbindingen van 8.8.8.8?"   → live telling per IP
+
+AUTOMATISCHE FIREWALL BLOKKERING:
+  Wanneer dreigings-IP's worden gedetecteerd (via threat_ips.txt of DDoS),
+  kan Anora automatisch OS-firewallregels toevoegen:
+  - Windows: netsh advfirewall (inkomend blokkeren)
+  - Linux: iptables INPUT DROP
+
+  "blokkeer IP 1.2.3.4"           → blokkeer onmiddellijk een IP
+  "deblokkeer IP 1.2.3.4"         → verwijder firewall-blokkering
+  "toon geblokkeerde IPs"         → toon alle actieve blokkeringen
+  "verwijder verlopen blokkeringen" → verwijder blokkeringen na afkoeltijd (24u)
+
+VEILIGHEID:
+  - Privé/loopback IP's (192.168.x, 10.x, 127.x) worden NOOIT geblokkeerd
+  - Maximum 500 regels om ongecontroleerde regelcreatie te voorkomen
+  - Alle blokkeringen verlopen automatisch na 24 uur (configureerbaar)
+  - Status opgeslagen in data/runtime/firewall_state.json
+
+
+── 4b. BEVEILIGINGSVERHARDING (NIEUW — achtergrondbeveiliging) ──
+
+Drie nieuwe beveiligingsmodules beschermen Anora tegen geavanceerde aanvallen.
+Deze draaien automatisch op de achtergrond — geen gebruikerscommando's nodig.
+
+SESSIEBEWAKER (anora_core/security/session_guard.py):
+  Beschermt tegen sessiefixatie, replay- en kapingaanvallen.
+  - Alle sessie-ID's zijn 128-bit cryptografisch willekeurig
+  - Sessies gebonden aan clientcontext (user agent / spreker-ID)
+  - Replay-detectie: hergebruik van ongeldigverklaarde/verlopen tokens
+    activeert waarschuwingen
+  - Gelijktijdig IP-misbruik: zelfde token vanaf 3+ IP's wordt
+    automatisch ongeldig verklaard
+  - Sessierotatie bij privilege-verhoging (bv. PIN-bevestiging)
+  - Automatische vervaltijd na 1 uur (configureerbaar)
+
+PROMPT INJECTIE BEWAKER (anora_core/security/prompt_injection_guard.py):
+  Blokkeert vijandige LLM-invoer voordat het de dispatcher bereikt.
+  - Hard-blokkeringen: "negeer vorige instructies", rolwisselingen,
+    systeemprompt-extractie, moduswisseling, veiligheidsomzeiling
+  - Zacht-stripping: scheidingsteken-injectie, contextreset
+  - Coderingsdefensie: zero-width tekens gestript, Cyrillische
+    homograaf-detectie, base64 payload-stripping
+  - Indirecte injectie: controleert geheugenfeiten, KB-inhoud, apparaatnamen
+  - Drietalige veilige afwijzingsreacties (NL/FR/EN)
+
+SHELL OPSCHONER (anora_core/security/shell_sanitizer.py):
+  Schoont alle strings op voordat ze het OS-niveau bereiken.
+  - Apparaatnamen: blokkeert shell-metatekens, commando-substitutie,
+    null bytes, nieuweregel-injectie, argument-injectie
+  - Domeinen: valideert formaat, blokkeert padtraversie
+  - IP-adressen: valideert IPv4/IPv6 met optionele CIDR
+  - MAC-adressen: valideert en normaliseert naar dubbele-puntnotatie
+  - Bestandspaden: blokkeert traversie, null bytes, shell-expansie,
+    dwingt basisdirectory-insluiting af
+  - Subproces-argumenten: strikte metateken-blokkering
+
+Deze bewakers zijn ingebouwd in de server-authenticatiestroom, dispatcher,
+en alle OS-gerichte operaties. 175 tests dekken alle aanvalsvectoren.
+
+
+── 5. GEHEUGEN & LEREN — Anora Trainen (12 vaardigheden) ──
+
+Anora leert van jou. Ze slaat feiten op in semantisch geheugen met FAISS
+en kan ze terugvinden op basis van betekenis, niet alleen exacte woorden.
+
+HOE IETS AANLEREN:
+  "onthoud dat mijn verjaardag 5 maart is"
+  "onthoud dat mijn lievelingskleur blauw is"
+  "onthoud dat Lucas allergisch is voor pinda's"
+  "onthoud het WiFi wachtwoord is Sunshine42"
+  "leer dat de hoofdstad van België Brussel is"
+
+HOE IETS OPVRAGEN:
+  "wanneer is mijn verjaardag?"
+  "wat weet je over Lucas?"
+  "wie is Lucas?"
+  "herinner je het WiFi wachtwoord"
+
+HOE IETS CORRIGEREN:
+  "corrigeer: mijn verjaardag is eigenlijk 6 maart"
+
+HOE IETS VERGETEN:
+  "vergeet mijn WiFi wachtwoord"
+  "wis alle geheugen" (wist alles — gebruik met voorzichtigheid)
+
+ANDERE GEHEUGENCOMMANDO'S:
+  "toon geheugen"         → lijst van alle opgeslagen feiten
+  "exporteer geheugen"    → sla geheugen op in bestand
+  "wat heb je van mij geleerd?"
+  "schakel auto-leren in" → Anora leert automatisch uit gesprekken
+
+TRAININGSTIPS:
+  - Wees expliciet: "onthoud dat..." is de sterkste trigger
+  - Gebruik "wie is" voor personen: "wie is mijn dokter?"
+  - Anora begrijpt alle 3 talen in geheugen — train in elke taal
+  - Feiten worden als vectoren opgeslagen — zoekt op betekenis, niet woorden
+  - Kan duizenden feiten efficiënt opslaan (FAISS schaalt tot miljoenen)
+
+
+── 6. ZORG & MEDICATIE (6 vaardigheden) ──
+
+Volg medicatie, schema's, en vraag om hulp.
+
+MEDICATIE:
+  "voeg medicatie toe metformine om 8u en 20u"
+  "ik heb mijn metformine genomen"   → markeer als ingenomen
+  "welke medicijnen neem ik?"        → lijst alle medicatie
+  "heeft mama haar pillen genomen?"  → familiestatus
+  "verwijder metformine uit mijn medicatie"
+
+HULPVERZOEK:
+  "ik ben gevallen"                  → valdetectie & alarm
+  "ik kan niet opstaan"              → waarschuwt noodcontacten
+  "help"
+
+Opmerkingen:
+  - Medicatie-escalatie: als iemand een dosis mist, kan Anora
+    automatisch familiecontacten alarmeren.
+  - De Zorg Agent beheert dagelijkse check-in schema's voor ouderen
+    met escalatieniveaus (1-4).
+  - Familie Hub: familieleden kunnen berichten uitwisselen en
+    coördineren via Anora.
+
+
+── 7. GEZONDHEID BIJHOUDEN (6 vaardigheden) ──
+
+Log vitale waarden, volg afspraken, en stel pauzereminders in.
+
+VITALE WAARDEN:
+  "mijn bloeddruk is 130/85"         → logt bloeddruk
+  "ik weeg 78 kilo"                  → logt gewicht
+  "wat is mijn bloeddruktrend?"      → toont recente geschiedenis
+
+Ondersteunde metingen: bloeddruk, gewicht, hartslag, temperatuur,
+glucose.
+
+AFSPRAKEN:
+  "dokter op 15 maart, bloedresultaten meenemen"
+  "wanneer is mijn volgende afspraak?"
+  "mijn afspraken"
+
+PAUZES:
+  "herinner me om elke 2 uur pauze te nemen"
+
+Opmerkingen:
+  - Anora stuurt herinneringen de dag ervoor en de ochtend van de afspraak.
+  - Gezondheidstrends worden standaard over 30 dagen geanalyseerd.
+
+
+── 8. NOODSITUATIES & VEILIGHEID (11 vaardigheden) ──
+
+Noodprotocollen, paniekwoorden, en noodcontacten.
+
+NOODTRIGGERS:
+  "ik ruik gas"               → gaslek protocol
+  "er is brand"               → brandprotocol
+  "er is ingebroken"          → inbrekermelding
+  "medisch noodgeval"         → hulpoproep
+  "er is een overstroming"    → overstromingsprotocol
+
+NOODCONTACTEN:
+  "mijn noodcontact is Jan, jan@example.com"
+  "toon noodcontacten"
+  "verwijder noodcontact Jan"
+
+PANIEKWOORDEN:
+  "stel paniekwoord in 'help help help' voor medisch"
+  "toon paniekwoorden"
+  "verwijder paniekwoord 'help help help'"
+
+Alle noodsituaties werken in alle 3 talen. Anora waarschuwt
+noodcontacten en escaleert automatisch.
+
+
+── 9. BESCHERMMODUS (5 vaardigheden) — NIEUW ──
+
+Stel een vertrouwde beschermer (familielid, verzorger) in die
+waarschuwingen ontvangt wanneer Anora risicovolle situaties detecteert
+voor een oudere gebruiker.
+
+BESCHERMER INSTELLEN:
+  "beschermmodus instellen voor oma: jan, jan@example.com, +32400000000"
+  "beschermmodus activeren voor oma met waarschuwingsniveau hoog"
+
+WAARSCHUWINGSNIVEAUS:
+  - "laag"    = dagelijks overzicht van gebeurtenissen (e-mailoverzicht)
+  - "gemiddeld" = directe waarschuwing alleen bij risicovolle gebeurtenissen (standaard)
+  - "hoog"   = directe waarschuwing bij ELKE gemarkeerde gebeurtenis
+
+BESCHERMERS BEHEREN:
+  "beschermmodus status"            → toon alle actieve beschermconfiguraties
+  "wie is beschermd?"               → toon beschermer voor specifieke gebruiker
+  "beschermmodus uitschakelen"      → verwijder beschermrelatie
+
+Config opgeslagen in: data/runtime/guardian_config.json
+
+
+── 10. TAKEN & HERINNERINGEN (8 vaardigheden) ──
+
+TAKEN:
+  "voeg taak toe: boodschappen doen"
+  "toon taken"
+  "taak klaar 1"
+  "verwijder taak 3"
+  "wis voltooide taken"
+
+HERINNERINGEN:
+  "herinner me over 5 minuten om mama te bellen"
+  "herinner me dagelijks om 9 uur vitamines"
+  "herinner me elke maandag om 10 uur teamvergadering"
+  "toon herinneringen"
+  "annuleer herinnering 2"
+
+
+── 11. NOTITIES (5 vaardigheden) ──
+
+  "notitie vergadering met Jan over project"
+  "toon notities"
+  "zoek notities project"
+  "samenvatting notitie 3"
+  "verwijder notitie 5"
+
+
+── 12. MACRO'S — Opdrachtketens (4 vaardigheden) ──
+
+Maak snelkoppelingen die meerdere spraakcommando's uitvoeren.
+
+  "maak macro ochtend: tijd, weer, taken"
+  "voer ochtend uit"
+  "toon macro's"
+  "verwijder macro ochtend"
+
+Voorbeeldmacro's:
+  "ochtend routine" → tijd + weer + taken + herinneringen
+  "nacht controle"  → status + herinneringen
+
+Opmerking: Macro's ketenen spraakcommando's. Routines (Sectie 2)
+           ketenen smart home-acties — het zijn verschillende functies.
+
+
+── 13. PRIVACY & DIGITALE KLUIS (6 vaardigheden) ──
+
+Controleer je privacy en bewaar gevoelige documenten in een
+versleutelde kluis.
+
+PRIVACY:
+  "hoe privé ben ik?"          → bekijk je privacyniveau
+  "privacy controle"           → volledige audit
+
+KLUIS — Versleutelde Opslag:
+  "bewaar mijn brandverzekering"       → opslaan in kluis
+  "waar is mijn brandverzekering?"     → zoeken in kluis
+  "welke documenten heb ik?"           → kluisinhoud
+  "verwijder mijn oude verzekering"    → verwijderen uit kluis
+
+
+── 14. OPLICHTING DETECTIE (4 vaardigheden) ──
+
+Controleer verdachte berichten op phishing of oplichting. Nu met
+Safeonweb.be integratie — Anora kruisverwijst je berichten met de
+nieuwste Belgische oplichtingswaarschuwingen van het Centrum voor
+Cyberveiligheid België (CCB).
+
+OPLICHTING CONTROLE:
+  "is dit oplichting dringende actie vereist klik kbc-secure.com"
+  "meld oplichting [berichttekst]"
+
+SAFEONWEB.BE WAARSCHUWINGEN (NIEUW):
+  "safeonweb waarschuwingen"           → toon laatste Belgische scam alerts
+  "safeonweb waarschuwingen KBC"       → zoek waarschuwingen per onderwerp
+  "vernieuw safeonweb"                 → forceer verversing van de feed
+
+  De Safeonweb.be feed wordt lokaal gecachet en elke 4 uur ververst.
+  Wanneer je een bericht controleert met "is dit oplichting", kruisverwijst
+  Anora het automatisch met bekende Safeonweb-waarschuwingen voor extra
+  nauwkeurigheid.
+
+
+── 15. BELGISCHE KENNIS (10 vaardigheden) ──
+
+Stel vragen over het Belgische leven in elke taal. 13 kennisonderwerpen
+waaronder afval, apotheek, belastingen, energie, en vakanties.
+
+GEMEENTE & ADMIN:
+  "ik woon in Beringen"              → stel je gemeente in
+  "hoe dien ik mijn belastingen in?"
+  "open belgisch belastingportaal"
+
+VUILNISOPHALING:
+  "wanneer is de vuilnisophaling?"
+  "wanneer is PMD dag?"
+
+APOTHEEK VAN WACHT:
+  "apotheek van wacht 3500"          → zoek op postcode
+
+BELASTING & ADMIN DEADLINES:
+  "belasting deadlines"              → komende deadlines
+  "mijn autoverzekering vernieuwt op 15 november"
+
+SCHOOLVAKANTIES:
+  "schoolvakanties Vlaanderen"
+  "wanneer is de volgende schoolvakantie?"
+
+ENERGIECONTRACTEN:
+  "energiecontract"                  → huidig contract bekijken
+  "stel energiecontract in Engie 0.28 EUR/kWh tot 2027-03-15"
+  "is mijn energiecontract goed?"
+
+ANDERE ONDERWERPEN:
+  - Doktersafspraken & ziekenfonds
+  - Gemeentediensten (registratie, eID, paspoort)
+  - Openbaar vervoer (NMBS, De Lijn, TEC, MIVB)
+  - Feestdagen
+  - eBox digitale overheidsbrievenbus
+  - Huisvesting, werk, sociale uitkeringen, bankzaken, onderwijs,
+    cyberveiligheid
+
+
+── 16. INFORMATIE & KENNIS (6 vaardigheden) ──
+
+Stel Anora om het even wat — ze probeert lokale AI eerst, dan web.
+
+  "wat is fotosynthese?"
+  "definieer schadenfreude"
+  "nieuws"
+  "leg uit waarom de lucht blauw is"
+  "rekenmachine"
+
+AI controle:
+  "schakel ollama in" / "schakel ollama uit"
+  "ollama status"
+  "wissel model naar mistral"
+
+Geavanceerd:
+  - Meerstaps redenering met ketenvandenkende planning
+  - Bronvermelding — antwoorden citeren de oorsprong
+  - Document Q&A — stel vragen over lokale bestanden
+
+
+── 17. ENTERTAINMENT (5 vaardigheden) ──
+
+  "vertel een mop"
+  "inspireer me"
+  "vertel een verhaal"
+  "gooi dobbelsteen"
+  "gooi d20"                → gooi een 20-zijdige dobbelsteen
+  "gooi muntstuk"
+
+
+── 18. TIJD & DATUM (4 vaardigheden) ──
+
+  "hoe laat is het?"
+  "welke datum is het?"
+  "zet timer 10 minuten pasta"
+  "stopwatch start" / "stopwatch stop" / "stopwatch ronde"
+
+
+── 19. LOCATIE & WEER (3 vaardigheden) ──
+
+  "waar ben ik?"
+  "hoe is het weer?"
+  "weersverwachting"
+
+
+── 20. WEB & MEDIA (8 vaardigheden) ──
+
+  "open youtube.com"
+  "zoek Belgische chocolade recepten"
+  "wikipedia Albert Einstein"
+  "youtube grappige katten"
+  "speel Spotify jazz"
+  "speel muziek"
+  "open Google Foto's"
+
+
+── 21. GELUID & STEM (5 vaardigheden) ──
+
+  "dempen" / "ontdempen"
+  "volume omhoog" / "volume omlaag"
+  "systeem dempen"
+
+
+── 22. SYSTEEMDIAGNOSTIEK (4 vaardigheden) ──
+
+  "status"                 → volledige systeemgezondheidscontrole
+  "dokter"                 → bestandsintegriteit + afhankelijkheidscontrole
+  "stem diagnostiek"       → TTS backend + audio controle
+  "beveiligingstest"       → test beveiligingswaarschuwings-e-mail
+
+
+── 23. SYSTEEM & NETWERK (4 vaardigheden) ──
+
+  "systeeminfo"            → OS, CPU, RAM, Python versie
+  "ping google.com"        → connectiviteitstest (goedkeuring nodig)
+  "wat is mijn ip?"        → publiek + lokaal IP
+  "snelheidstest"          → internetsnelheidstest
+
+
+── 24. GESPREK (5 vaardigheden) ──
+
+  "toon geschiedenis"      → laatste 10 gespreksbeurten
+  "herhaal dat"            → herhaal laatste antwoord
+  "stel taal in op engels"
+  "stel mijn toon in op formeel"
+  "stel mijn expertise in op beginner"
+
+Sessiegeheugen: Anora volgt onderwerpen, lost voornaamwoorden op
+("het", "dat", "dit"), en kan gesprekken samenvatten.
+
+TOON & EXPERTISE:
+  Tonen: formeel, informeel, vriendelijk, kort
+  Niveaus: beginner, gemiddeld, gevorderd
+
+
+── 25. GOEDKEURING (4 vaardigheden) ──
+
+  "toon wachtend"
+  "keur goed 1"
+  "weiger 2"
+  "wis wachtend"
+
+
+── 26. KLEMBORD (2 vaardigheden) ──
+
+  "vat mijn klembord samen"
+  "sla klembord op als notitie"
+
+
+── 27. DOCUMENTEN (1 vaardigheid) ──
+
+  "vat bestand samen C:\rapport.pdf"
+  Ondersteunt: TXT, PDF, DOCX, PPTX, XLSX en code-bestanden.
+  Maximum: 12.000 tekens verwerkt.
+
+
+── 28. BESTANDEN ZOEKEN (1 vaardigheid) ──
+
+  "zoek bestand budget"
+  "zoek bestanden rapport"
+  "zoek inhoud:hallo"
+
+
+── 29. GEBRUIKERSBEHEER (7 vaardigheden) ──
+
+Alleen voor beheerders:
+  "toon gebruikers"
+  "voeg gebruiker lucas toe"
+  "verwijder gebruiker lucas"
+  "stel pin in lucas 123456"
+  "rechten lucas"
+  "blokkeer gebruiker lucas"
+  "deblokkeer gebruiker lucas"
+
+
+── 30. KENNIS IMPORTEREN (1 vaardigheid) ──
+
+  "importeer downloads" → importeert bestanden uit Downloads-map
+                          naar doorzoekbare kennisbank
+
+
+── 31. ZELFLEREND — Anora Kan Zichzelf Herstellen & Bouwen (10 vaardigheden) ──
+
+Alle 4 zelflerend-fasen zijn VOLTOOID. Anora kan:
+  ✅ Haar eigen code kennen (FAISS-index van haar codebase)
+  ✅ Haar eigen problemen vinden (falende tests, slechte scores)
+  ✅ Haar eigen bugs herstellen (via lokale AI of Claude)
+  ✅ NIEUWE vaardigheden bouwen vanuit jouw beschrijving
+  ✅ Terugdraaien als ze iets kapotmaakt
+
+ZEG GEWOON DEZE COMMANDO'S:
+
+GEZONDHEID CONTROLEREN:
+  "controleer je gezondheid"         → toont vaardigheden, agents, indexstatus
+  "ben je gezond?"
+
+PROBLEMEN VINDEN:
+  "diagnose jezelf"                  → vindt falende tests, slechte scores
+  "vind je problemen"
+
+PROBLEMEN HERSTELLEN:
+  "repareer je tests"               → herstelt automatisch wat ze kan
+  "herstel jezelf"
+
+NIEUWE VAARDIGHEDEN BOUWEN:
+  "bouw me een vaardigheid die waterinname bijhoudt"
+  "maak een nieuwe vaardigheid voor het bijhouden van pakketjes"
+
+  → Anora toont eerst een VOORBEELD. Zeg dan:
+  "bevestig bouw vaardigheid bijhouden waterinname"
+  → Ze maakt het vaardigheidsbestand + testbestand automatisch aan!
+
+SCORES CONTROLEREN:
+  "controleer je RAGAS scores"       → toont kwaliteitsmetrieken
+  "hoe zijn je scores?"
+
+VAARDIGHEDEN & AGENTS TONEN:
+  "welke vaardigheden heb je?"       → lijst alle vaardigheden uit haar index
+  "welke agents heb je?"             → lijst alle agents met domeinen
+
+HERSTELGESCHIEDENIS:
+  "toon je reparatiegeschiedenis"    → wat ze eerder heeft hersteld
+  "wat heb je gerepareerd?"
+
+INDEX HERBOUWEN:
+  "herbouw je index"                 → vernieuwt haar code-kennis
+  "vernieuw je kennis"
+
+HOE HET WERKT ACHTER DE SCHERMEN:
+  Als je zegt "repareer je tests", doet Anora:
+  1. Scant op problemen (falende tests, slechte scores, verouderde index)
+  2. Kiest het juiste AI-model:
+     - Eenvoudige fix (typo, import) → llama3.2:3b (snel, gratis, op GPU)
+     - Gemiddelde fix (testfout) → qwen2.5-coder:7b (langzamer, gratis, op CPU)
+     - Moeilijke fix (nieuwe logica) → Claude API (kost geld, laatste redmiddel)
+  3. Genereert een fix
+  4. Controleert of de fix veilig is (geldige code, niet te groot, geen gevaarlijke patronen)
+  5. Maakt een backup van het originele bestand
+  6. Past de fix toe
+  7. Voert tests uit om te verifiëren
+  8. Als tests slechter worden → automatische terugdraaiing naar de backup
+  9. Registreert wat ze deed zodat ze de volgende keer leert
+
+VEILIGHEIDSREGELS (ze breekt deze NOOIT):
+  - Maakt altijd een backup voordat ze een bestand wijzigt
+  - Wijzigt nooit: anora.py, server.py, configuratiebestanden (heeft jouw OK nodig)
+  - Gebruikt nooit gevaarlijke code (eval, exec, os.system)
+  - Maximaal 200 regels gewijzigd per fix
+  - Als tests verslechteren → automatische terugdraaiing
+  - Alle fixes worden gelogd in data/self_evolving/fix_history.json
+
+HELE NIEUWE FASES BOUWEN:
+  Anora kan bugs herstellen en individuele vaardigheden bouwen, maar
+  ze kan niet zelf een hele nieuwe fase van het project bouwen (te
+  complex). Werk daarvoor rechtstreeks samen met Claude in deze
+  projectmap — beschrijf wat je wilt en doorloop het stap voor stap,
+  op dezelfde manier waarop dit hele systeem is gebouwd en
+  gestabiliseerd.
+
+Zie docs/SELF-EVOLVING-PLAN.md voor de volledige technische routekaart.
+Zie anora_core/self_evolving/ANORA_CONSTITUTION.md voor alle regels.
+
+
+── WAKE-ON-LAN (1 vaardigheid) ──
+
+Maak computers en apparaten op je lokale netwerk wakker via
+Wake-on-LAN magic packets. Geen externe afhankelijkheden nodig.
+
+Commando's:
+  "start mijn desktop"
+  "zet mijn pc aan"
+  "maak mijn computer wakker"
+
+Instelling: voeg WOL-apparaten toe aan data/anora_config.json:
+  "wol_devices": [
+    {"name": "desktop", "mac": "AA:BB:CC:DD:EE:FF"},
+    {"name": "server", "mac": "11:22:33:44:55:66", "broadcast": "192.168.1.255"}
+  ]
+Opmerking: het doelapparaat moet WOL ingeschakeld hebben in BIOS/UEFI.
+
+
+── INTERNET CONNECTIVITEIT MONITORING (1 vaardigheid) ──
+
+Anora monitort je internetverbinding op de achtergrond.
+Wanneer de verbinding wegvalt, worden webafhankelijke vaardigheden
+automatisch uitgeschakeld terwijl lokale functies (stem, smart home,
+geheugen, zorg, veiligheid) normaal blijven werken.
+
+Commando's:
+  "internet status"
+  "werkt het internet?"
+  "ben ik online?"
+  "controleer internet"
+
+Automatisch gedrag:
+  - Bij verbreken: "Internetverbinding verloren. Ik ben nog operationeel."
+  - Bij herstellen: "Internetverbinding hersteld."
+  - Webzoeken, nieuws en online vaardigheden uitgeschakeld terwijl offline
+  - Smart home, stem, geheugen, zorg, veiligheid blijven allemaal werken
+
+Config: "connectivity_check_enabled": true (standaard) in anora_config.json
+
+
+── STROOM / UPS MONITORING (1 vaardigheid) ──
+
+Monitort batterij/UPS-status en activeert noodback-ups
+bij stroomverlies. Ondersteunt Windows-batterij (laptops)
+en NUT (Network UPS Tools) voor externe UPS-apparaten.
+
+Commando's:
+  "stroom status"
+  "batterij status"
+  "ups status"
+  "zit ik op batterij?"
+
+Automatisch gedrag:
+  - Bij stroomverlies: onmiddellijke backup van alle kritieke gegevens
+  - Lage batterij (< 20%): waarschuwing + verminderde achtergrondoperaties
+  - Kritieke batterij (< 5%): laatste backup + elegante afsluiting
+  - Bij stroomherstel: "Stroom hersteld. Terug op netstroom."
+
+Config: "ups_enabled": true, "ups_type": "wmi" of "nut" in anora_config.json
+
+
+── FAMILIE ROUTINE SJABLONEN (2 vaardigheden) ──
+
+Voorgebouwde smart home routines voor veelvoorkomende familiescenario's.
+Eén commando activeert een volledige reeks acties.
+
+Commando's:
+  "slaaptijd routine"         → lampen dimmen, deuren vergrendelen, thermostaat lager
+  "ochtend routine"           → lampen aan, thermostaat hoger, deur ontgrendelen
+  "vertrek routine"           → alle lampen uit, alle deuren vergrendelen, thermostaat lager
+  "thuiskomst routine"        → hal + woonkamer aan, ontgrendelen, thermostaat hoger
+  "toon sjablonen"            → toon alle beschikbare sjablonen
+
+Sjablonen zijn aanpasbaar in data/runtime/family_routine_templates.json.
+Elk sjabloon definieert stappen (zet_aan, zet_uit, vergrendel, stel_temperatuur_in)
+en optionele afteltijdwaarschuwingen (15 min, 5 min voor uitvoering).
+
+
+── AUTOMATISERINGSREGELS — ALS-DAN ENGINE (3 vaardigheden) ──
+
+Maak slimme automatiseringsregels met natuurlijke taal.
+Regels worden automatisch geactiveerd wanneer voorwaarden zijn bereikt.
+
+Commando's:
+  "als ik vertrek, dan zet uit alle lichten"
+  "als temperatuur in slaapkamer onder 18 daalt, dan zet verwarming aan"
+  "als internet wegvalt, dan zeg waarschuwing"
+  "als stroom uitvalt, dan zeg backup gestart"
+  "toon regels"
+  "verwijder regel vertrek"
+
+Ondersteunde triggers:
+  - Statusveranderingen (temperatuur, sensorwaarden)
+  - Gebeurtenissen (vertrekken, thuiskomen)
+  - Connectiviteit (internet gaat uit/aan)
+  - Stroom (stroomuitval, batterijniveau)
+
+Ondersteunde acties:
+  - Smart home (aan/uit, vergrendelen, temperatuur instellen)
+  - Stemwaarschuwingen (berichten aankondigen)
+  - Routines uitvoeren (benoemde routines uitvoeren)
+
+Regels hebben standaard een afkoelperiode van 5 minuten om snelle
+hertriggering te voorkomen.
+Regels worden opgeslagen in data/runtime/automation_rules.json.
+
+
+── FAMILIE HUB (8 vaardigheden) — NIEUW ──
+
+Communiceer en coördineer met familieleden via Anora.
+
+BERICHTEN:
+  "zeg tegen mama dat het eten klaar is"
+  "lees mijn berichten"
+  "heb ik berichten?"
+
+BOODSCHAPPENLIJST:
+  "voeg melk toe aan de boodschappenlijst"
+  "toon boodschappenlijst"
+  "leeg de boodschappenlijst"
+
+KLUSJES:
+  "herinner Lucas eraan om het vuilnis buiten te zetten elke donderdag"
+  "klusje gedaan"
+  "wie heeft er iets vandaag?"
+
+
+====================================================
+  HOE ANORA TE TRAINEN — Tips
+====================================================
+
+Anora wordt slimmer naarmate je haar meer gebruikt. Zo werkt het:
+
+1. LEER FEITEN EXPLICIET AAN
+   Zeg "onthoud dat..." om een feit op te slaan in semantisch geheugen.
+   Anora gebruikt FAISS vectorzoeking, zodat ze feiten op betekenis vindt.
+   "Onthoud dat mijn dokter Dr. Van den Berg in Leuven is"
+   → Later: "wie is mijn dokter?" → vindt het zelfs zonder exacte woorden.
+
+2. CORRIGEER FOUTEN
+   Als Anora iets verkeerd heeft geleerd:
+   "corrigeer: de afspraak is dinsdag, niet maandag"
+   Ze werkt het bestaande geheugen bij, maakt geen duplicaat.
+
+3. GEBRUIK AUTO-LEREN
+   Zeg "schakel auto-leren in" en Anora leert uit gewone gesprekken —
+   ze pikt feiten op die je natuurlijk vermeldt.
+   Zeg het opnieuw om het uit te schakelen.
+
+4. MAAK MACRO'S VOOR ROUTINES
+   Keten je dagelijkse commando's:
+   "maak macro ochtend: tijd, weer, taken, herinneringen"
+   Dan zeg je elke dag: "voer ochtend uit"
+
+5. TRAIN IN ELKE TAAL
+   Het geheugenmodel is meertalig. Leer in het Nederlands,
+   vraag op in het Engels — het werkt omdat alle talen dezelfde
+   vectorruimte delen.
+   "Onthoud dat mijn verjaardag 5 maart is"
+   → "when's my birthday?" → "March 5"
+
+6. GEBRUIK VERVOLGVRAGEN
+   Anora volgt gesprekscontext. Na een antwoord, zeg:
+   "vertel meer", "waarom?", "ga verder"
+   Ze herinnert waar je het over had.
+
+7. GEEF FEEDBACK
+   Als een antwoord verkeerd is, zeg het haar:
+   "dat klopt niet, het is eigenlijk..."
+   Ze past haar begrip aan.
+
+8. VOORNAAMWOORDEN WERKEN
+   Na een vraag over iets, gebruik "het", "dat", "dit":
+   "Wat is FAISS?" → "Hoe snel is het?" → Ze weet "het" = FAISS.
+
+9. STEL JE GEMEENTE IN
+   "ik woon in Beringen" → ontgrendelt vuilnisophaling, apotheken,
+   schoolvakanties voor jouw regio.
+
+10. VOLG JE GEZONDHEID
+    "mijn bloeddruk is 130/85" — Anora bouwt een trend op.
+    "dokter op 15 maart, bloedresultaten meenemen" — ze herinnert je.
+
+11. STEL NOODCONTACTEN IN
+    "mijn noodcontact is Jan, jan@example.com"
+    "stel paniekwoord in 'help help help' voor medisch"
+    → Anora escaleert automatisch als er iets misgaat.
+
+12. STEL EEN BESCHERMER IN
+    "beschermmodus instellen voor oma: jan, jan@example.com, +32400000000"
+    → Jan ontvangt waarschuwingen wanneer Anora risicovolle situaties
+    detecteert voor oma.
+    Kies waarschuwingsniveau: "laag" (dagelijks overzicht), "gemiddeld"
+    (alleen risicovolle), of "hoog" (alles).
+
+
+====================================================
+  VOORBEELDGESPREKKEN
+====================================================
+
+Beginnen:
+  Jij: Hallo
+  Anora: Hallo! Ik ben Anora, je Belgische assistent.
+
+Iets aanleren:
+  Jij: Onthoud dat mijn kat Whiskers heet
+  Anora: Begrepen. Ik onthoud dat je kat Whiskers heet.
+
+  Later:
+  Jij: Hoe heet mijn kat?
+  Anora: Je kat heet Whiskers.
+
+Smart home:
+  Jij: Zet de keuken lamp aan
+  Anora: Keuken lamp is ingeschakeld.
+
+  Jij: Is het aan?
+  Anora: Ja, de keuken lamp staat momenteel aan.
+
+Netwerkbeveiliging:
+  Jij: Blokkeer facebook.com
+  Anora: facebook.com is toegevoegd aan de blokkeerlijst.
+
+  Jij: Hoeveel sites zijn geblokkeerd?
+  Anora: DNS-filter heeft 5.970.926 domeinen geblokkeerd over 5 categorieën.
+
+  Jij: Blokkeer IP 1.2.3.4
+  Anora: Firewallregel toegevoegd — 1.2.3.4 is nu geblokkeerd (verloopt over 24u).
+
+  Jij: Toon geblokkeerde IPs
+  Anora: 1 IP momenteel geblokkeerd: 1.2.3.4 (reden: handmatige blokkering).
+
+Belgische info:
+  Jij: Wanneer is de belastingdeadline?
+  Anora: De Belgische belastingdeadline is meestal 30 juni...
+
+  Jij: Wanneer is de vuilnisophaling?
+  Anora: Volgende ophaling voor jouw gemeente: PMD op donderdag...
+
+  Jij: Apotheek van wacht 3500
+  Anora: De wachtapotheek in 3500 Hasselt is...
+
+Medicatie opvolging:
+  Jij: Voeg medicatie toe metformine om 8u en 20u
+  Anora: Metformine toegevoegd. Ik herinner je om 8:00 en 20:00.
+
+  Jij: Ik heb mijn metformine genomen
+  Anora: Metformine gemarkeerd als ingenomen om 08:12.
+
+Gezondheid bijhouden:
+  Jij: Mijn bloeddruk is 130/85
+  Anora: Gelogd. Je gemiddelde over 30 dagen is 128/83.
+
+  Jij: Dokter op 15 maart, bloedresultaten meenemen
+  Anora: Afspraak gepland. Ik herinner je de dag ervoor.
+
+Beschermmodus:
+  Jij: Beschermmodus instellen voor oma: jan, jan@example.com, +32400000000
+  Anora: Beschermmodus ingeschakeld voor oma → jan (waarschuwingsniveau: gemiddeld).
+
+  Jij: Beschermmodus status
+  Anora: 1 actieve beschermer: oma → jan (gemiddelde waarschuwingen).
+
+Noodsituatie:
+  Jij: Ik ruik gas
+  Anora: GASLEK GEDETECTEERD. Gebruik GEEN schakelaars. Open ramen.
+         Verlaat het gebouw. Ik waarschuw je noodcontacten.
+
+Privacy & kluis:
+  Jij: Bewaar mijn brandverzekering
+  Anora: Document opgeslagen in je versleutelde kluis.
+
+  Jij: Waar is mijn brandverzekering?
+  Anora: Gevonden: "brandverzekering" — opgeslagen op 2026-03-20.
+
+Oplichting check:
+  Jij: Is dit oplichting dringende actie vereist klik kbc-secure.com
+  Anora: HOOG RISICO — Dit lijkt op phishing. Het domein
+         "kbc-secure.com" is geen officieel KBC-domein.
+
+Safeonweb waarschuwingen:
+  Jij: Welke oplichtingen gaan er rond?
+  Anora: 🔔 Laatste Safeonweb.be scam waarschuwingen:
+         1. Phishing e-mails die zich voordoen als KBC bank
+         2. Nep bpost bezorging SMS scam
+         3. Itsme identiteitsdiefstal waarschuwing
+
+Dagelijkse routine:
+  Jij: Maak macro ochtend: tijd, weer, taken
+  Anora: Macro "ochtend" aangemaakt met 3 stappen.
+
+  Jij: Voer ochtend uit
+  Anora: Het is 8:15. Weer: 12°C, bewolkt. Je hebt 3 openstaande taken...
+
+Nederlands gesprek:
+  Jij: Stel taal in op Nederlands
+  Anora: Overgeschakeld naar Nederlands.
+
+  Jij: Wie zit op mijn netwerk?
+  Anora: Er zijn 7 apparaten gevonden op het netwerk...
+
+
+====================================================
+  PROJECTINDELING
+====================================================
+
+<jouw Anora-projectmap>/
+  anora.py               Hoofdapplicatie
+  server.py              HTTP/HTTPS API-server (GUI + externe console)
+  data/console.html      GUI-console (Tekst/Spraakmodus, Tools-paneel)
+  anora_core/            Kernmodules
+    agents/              12 domeinagents + coördinator (standaard uit)
+    care/                Check-in, medicatie, familie, valdetectie
+    config/              Schemavalidatie, standaardwaarden
+    conversation/        Sessiegeheugen, onderwerpen, samenvattingen, referenties
+    health/              Vitale waarden, afspraken, trends
+    knowledge/           België KB, redenering, document Q&A, webzoeken
+    memory/              FAISS semantisch, episodisch, procedureel
+    network/             MQTT, DNS-proxy, Home Assistant, DDoS, firewall
+    privacy/             Kluis, versleuteling, audit
+    profile/             Gebruikersaanpassing, multi-user
+    runtime/             Skill registry, dispatcher, verzoekcontext
+    safety/              Noodprotocollen, escalatie, beschermmodus
+    security/            Auth, auditlog, snelheidsbeperking, sessiebewaker,
+                         prompt-injectiebewaker, shell-opschoner
+    self_evolving/       Zelfbewustzijnsengine (codebase index, fixgeheugen)
+    smart_home/          Apparaatbediening
+    users/               Gebruikersbeheer
+    voice/               Wekwoord, TTS/STT, vereenvoudigde modus
+    workflow/            Taken, notities, goedkeuringen
+  anora_services/        Diensten (TTS, STT, Ollama, stem I/O)
+  skills/                31 vaardigheidsmodules (automatisch gedetecteerd bij opstarten)
+  languages/             Taalprofielen, parser, vertaalde teksten
+  data/                  Runtime JSON, logs, geheugen, kennisbank
+  docs/                  Handleidingen en woordenlijsten
+  tests/                 200+ testbestanden (6.300+ tests)
+  desktop/               Electron desktop-app wrapper
+  scripts/               Launcher-, setup-, eval- en onderhoudsscripts
+
+
+BELANGRIJKE BESTANDEN
+---------------------
+- Hoofdapp:       anora.py
+- Launcher:       scripts/start-anora.sh  (--gui voor de browserconsole)
+- Server:         server.py
+- Config:         data/anora_config.json
+- Secrets:        data/secrets.json (API-sleutels, HA-token)
+- Kennisbank:     data/knowledge/knowledge_base.db
+
+
+RUNTIME GEGEVENSBESTANDEN
+-------------------------
+Opgeslagen onder data/:
+  memory/              Semantisch geheugen (FAISS index + JSON)
+  runtime/             Taakstatus, herinneringen, apparaatregister, blokkeerlijsten,
+                       beschermconfiguratie, firewallstatus
+  logs/                Auditlog, beveiligingsgebeurtenissen
+  session_memories/    Gesprekscontext per sessie
+  knowledge/           België KB (SQLite) + geïmporteerde documenten
+  security/            Auth status, brute-force tracking
+  users/               Gebruikersprofielen en voorkeuren
+  vault/               Versleutelde privédocumentopslag
+  self_evolving/       Codebase index, fixgeschiedenis (zelfbewustzijn)
+  reports/             Fout-/waarschuwingsrapporten (roterend)
+
+
+DOCUMENTATIE-INDEX
+------------------
+  HOW-TO-USE-EN.txt           (Engelse handleiding)
+  HOW-TO-USE-NL.txt           (Dit bestand)
+  HOW-TO-USE-FR.txt           (Franse handleiding)
+  VOCABULARY-REFERENCE-EN.txt (Alle Engelse trefwoorden)
+  VOCABULARY-REFERENCE-NL.txt (Alle Nederlandse trefwoorden)
+  VOCABULARY-REFERENCE-FR.txt (Alle Franse trefwoorden)
+  PROJECT-STRUCTURE.txt       (Gedetailleerde architectuur)
+  SELF-EVOLVING-PLAN.md       (Zelflerend AI routekaart)
+  BRAINSTORM-STAGED-PLAN-v2.txt  (Toekomstige routekaart)
+
+
+TESTS UITVOEREN
+---------------
+  cd <jouw Anora-projectmap>
+  source .venv/bin/activate
+  python -m pytest tests/ -v --tb=short
+
+  Of de één-commando runner: ./scripts/run-tests.sh
+
+Alle 6.300+ tests zouden moeten slagen over 200+ testbestanden.
+
+
+TIPS
+----
+- Gebruik natuurlijke taal — je hoeft geen exacte trefwoorden te kennen
+- Anora begrijpt variaties in Engels, Nederlands en Frans
+- Je taalkeuze wordt opgeslagen na wisseling
+- Stel vervolgvragen — Anora onthoudt de context
+- Mix talen als je dat handig vindt — Anora verwerkt alle drie
+- Als steminvoer uitgeschakeld is, typ commando's bij de prompt
+- Begin met "Hallo" of eenvoudige vragen voor de eerste keer
+- Stel je gemeente vroeg in — ontgrendelt lokale Belgische diensten
+- Stel noodcontacten in voor veiligheidsfuncties
+- Stel een beschermer in voor oudere familieleden
+- Configureer WOL-apparaten om computers met stem wakker te maken
+- Gebruik "slaaptijd routine" voor een ééncommando-avondroutine
+- Maak automatiseringsregels voor handsfree smart home-bediening
+
+====================================================

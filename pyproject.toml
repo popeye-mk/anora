@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["Python312", "OllamaApp", "OllamaData", ".venv", "node_modules"]
+filterwarnings = [
+    "ignore::DeprecationWarning:importlib._bootstrap",
+    "ignore::pytest.PytestUnhandledThreadExceptionWarning",
+]
+markers = [
+    "requires_spacy: needs spaCy + an English model (auto-skipped if absent)",
+    "requires_espeak: needs the espeak/espeak-ng binary (auto-skipped if absent)",
+    "integration: exercises multiple subsystems together",
+    "slow: takes noticeably longer than a unit test",
+]

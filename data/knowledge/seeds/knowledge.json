@@ -1,0 +1,282 @@
+{
+  "domain": "knowledge",
+  "description": "Seed knowledge for the KnowledgeAgent — Belgian daily life, general knowledge, factual queries, municipality services.",
+  "entries": [
+    {
+      "id": "knowledge_belgian_government",
+      "text": "Belgium is a federal state with three regions: Flanders, Wallonia, and Brussels-Capital. It has three communities: Flemish, French, and German-speaking. Government responsibilities are split between federal, regional, and community levels."
+    },
+    {
+      "id": "knowledge_garbage_collection",
+      "text": "Belgian garbage collection is organized per gemeente (municipality). Common types: restafval (residual waste), PMD (plastic, metal, drink cartons — blue bag), papier/karton (paper/cardboard), GFT (organic/green waste), grofvuil (bulky waste). Schedules vary by municipality."
+    },
+    {
+      "id": "knowledge_garbage_pmd",
+      "text": "PMD bags (blue bags) are for plastic bottles, metal packaging, and drink cartons. Since 2023, the New Blue Bag also accepts plastic trays, pots, tubes, and foils. PMD is collected fortnightly in most Belgian municipalities."
+    },
+    {
+      "id": "knowledge_pharmacy_oncall",
+      "text": "In Belgium, a pharmacy is always on call (wachtdienst/pharmacie de garde) for urgent medication needs outside normal hours. Find the on-call pharmacy at apotheek.be or by calling 0903 99 000. Each postal code area rotates the on-call duty."
+    },
+    {
+      "id": "knowledge_belgian_tax",
+      "text": "Belgian personal income tax (personenbelasting/impôt des personnes physiques) is filed annually. The declaration deadline is typically late June for paper filing and mid-July for Tax-on-web. Tax rates are progressive: 25% to 50% depending on income bracket."
+    },
+    {
+      "id": "knowledge_tax_on_web",
+      "text": "Tax-on-web (taxonweb.be) is Belgium's online tax filing platform. Log in with eID card reader or itsme app. Most employees receive a pre-filled declaration (voorstel van vereenvoudigde aangifte). Verify and submit or modify if needed."
+    },
+    {
+      "id": "knowledge_school_holidays_flanders",
+      "text": "Flemish school holidays typically include: herfstvakantie (autumn, 1 week around November 1), kerstvakantie (Christmas, 2 weeks), krokusvakantie (carnival, 1 week in February/March), paasvakantie (Easter, 2 weeks), and zomervakantie (summer, July-August)."
+    },
+    {
+      "id": "knowledge_school_holidays_wallonia",
+      "text": "Walloon school holidays include: congé de Toussaint (autumn), vacances d'hiver (Christmas), congé de détente (carnival), vacances de printemps (Easter), and grandes vacances (summer). Dates differ slightly from Flanders since the 2022 reform."
+    },
+    {
+      "id": "knowledge_belgian_healthcare",
+      "text": "Belgian healthcare uses a system of mutualiteiten/mutuelles (health insurance funds). Everyone must join one. The mutualiteit reimburses part of medical costs. Major funds: CM/MC, Solidaris/Socialistische Mutualiteit, Liberale Mutualiteit, Neutraal Ziekenfonds."
+    },
+    {
+      "id": "knowledge_belgian_eid",
+      "text": "The Belgian eID (elektronische identiteitskaart) is a smart card with a chip for digital identity. It works with card readers for online government services, tax filing, and itsme registration. Renew at your gemeente when it expires (valid for 10 years)."
+    },
+    {
+      "id": "knowledge_belgian_transport",
+      "text": "Belgian public transport: De Lijn (buses and trams in Flanders), TEC (buses in Wallonia), STIB/MIVB (metro, trams, buses in Brussels), NMBS/SNCB (national trains). Mobib card works across operators in Brussels. Plan routes at routeplanner.be."
+    },
+    {
+      "id": "knowledge_belgian_energy",
+      "text": "Belgian energy providers include Engie Electrabel, Luminus, Eneco, Mega, Octa+, and others. Compare prices at creg.be (federal regulator) or vreg.be (Flemish regulator). Switch providers to save money — switching is free in Belgium."
+    },
+    {
+      "id": "knowledge_belgian_housing",
+      "text": "Belgian housing: registratie-/enregistrement-rechten (registration tax) on property purchases — 3% in Flanders for first home (12% otherwise), 12.5% in Wallonia/Brussels. Notary fees are additional. Kadastraal inkomen (KI) determines property tax."
+    },
+    {
+      "id": "knowledge_belgian_driving",
+      "text": "Belgian driving: driving licence at age 18, car inspection (autokeuring/contrôle technique) every year after 4 years, road tax (verkeersbelasting) paid annually, car insurance (BA-verzekering) is mandatory. Speed limits: 30 km/h in zones, 50 km/h in town, 70/90 km/h outside, 120 km/h on highways."
+    },
+    {
+      "id": "knowledge_municipality_services",
+      "text": "Your gemeente (municipality) provides: identity documents, birth/marriage certificates, building permits, parking permits, garbage collection schedules, social services, and local police. Most services require an appointment. Check your gemeente website."
+    },
+    {
+      "id": "knowledge_belgian_weather",
+      "text": "Belgian weather: temperate maritime climate. Average temperatures: winter 0-6°C, spring 6-15°C, summer 15-25°C, autumn 8-15°C. Rain is common year-round (~200 rainy days per year). Weather forecast from KMI/IRM (meteo.be)."
+    },
+    {
+      "id": "knowledge_recycling_park",
+      "text": "Belgian recycling parks (containerpark/recypark) accept items not collected curbside: electronics, construction waste, hazardous waste, garden waste, textiles, and large items. Most are free for residents with ID. Check opening hours at your gemeente."
+    },
+    {
+      "id": "knowledge_belgian_food_culture",
+      "text": "Belgian food culture: world-famous for chocolate (Côte d'Or, Leonidas, Godiva), waffles (Brussels and Liège styles), frites (fries with mayo), beer (Trappist, lambic, abbey), moules-frites, stoofvlees/carbonnade, and waterzooi."
+    },
+    {
+      "id": "knowledge_dog_tax_rules",
+      "text": "Some Belgian gemeenten charge a dog tax (hondenbelasting). Not all municipalities have this. Check with your gemeente. Dogs must be registered, microchipped, and vaccinated against rabies for international travel. Leash rules vary by municipality."
+    },
+    {
+      "id": "knowledge_belgian_social_security",
+      "text": "Belgian social security (RSZ/ONSS) covers: healthcare, pensions, unemployment, child benefits, disability, and work accidents. Employees contribute approximately 13.07% of gross salary. The system is managed by different institutions per benefit type."
+    },
+    {
+      "id": "knowledge_belgian_pension",
+      "text": "The Belgian state pension (wettelijk pensioen/pension légale) is based on career length and earnings. Full pension requires 45 years of career. Early retirement is possible from age 60 under conditions. Check your pension estimate at mypension.be."
+    },
+    {
+      "id": "knowledge_itsme_app",
+      "text": "itsme is Belgium's digital identity app for secure login and document signing. Register with your eID and card reader, then use your phone for authentication. itsme works for government services, banks, tax filing, and more. Available on iOS and Android."
+    },
+    {
+      "id": "knowledge_belgian_emergency_numbers",
+      "text": "Belgian emergency numbers: 112 (general emergency, European standard), 101 (police), 100 (fire and ambulance), 1733 (GP on-call, non-urgent medical), 0800 32 123 (poison centre), 1813 (suicide prevention). All are free to call."
+    },
+    {
+      "id": "knowledge_belgian_postal_service",
+      "text": "bpost is Belgium's national postal service. Post offices and parcel points accept and deliver packages. Track packages at bpost.be. Parcel lockers (Bpack 24/7) allow pickup anytime. Letters within Belgium typically arrive the next working day."
+    },
+    {
+      "id": "knowledge_belgian_banks",
+      "text": "Major Belgian banks: KBC, BNP Paribas Fortis, Belfius, ING Belgium, Argenta, Crelan, and AXA Bank. Most offer mobile banking apps. Bancontact/Payconiq is the dominant electronic payment system in Belgium, accepted almost everywhere."
+    },
+    {
+      "id": "knowledge_bancontact",
+      "text": "Bancontact is Belgium's most used payment card system. Nearly all shops accept it. Payconiq by Bancontact allows mobile payments by scanning QR codes. Contactless payment (NFC) is standard. International Visa/Mastercard is needed for online purchases abroad."
+    },
+    {
+      "id": "knowledge_belgian_public_holidays",
+      "text": "Belgian public holidays: Nieuwjaar (1 Jan), Paasmaandag (Easter Monday), Dag van de Arbeid (1 May), OLH Hemelvaart (Ascension), Pinkstermaandag (Whit Monday), Nationale Feestdag (21 July), OLV Hemelvaart (15 Aug), Allerheiligen (1 Nov), Wapenstilstand (11 Nov), Kerstmis (25 Dec)."
+    },
+    {
+      "id": "knowledge_belgian_languages",
+      "text": "Belgium has three official languages: Dutch (spoken in Flanders, ~60% of population), French (spoken in Wallonia and Brussels, ~40%), and German (spoken in the Ostkantons, <1%). Brussels is officially bilingual (Dutch-French). Language borders are constitutionally fixed."
+    },
+    {
+      "id": "knowledge_beringen_info",
+      "text": "Beringen is a municipality in Limburg province, Flanders. Population around 48,000. Known for the former coal mine site be-MINE, now a cultural and recreation area. Postal code 3580 (Beringen), 3581 (Beverlo), 3582 (Koersel), 3583 (Paal)."
+    },
+    {
+      "id": "knowledge_limburg_province",
+      "text": "Limburg is the easternmost province of Flanders, bordering the Netherlands and the Walloon province of Liège. Capital: Hasselt. Known for fruit orchards, cycling routes, the Hoge Kempen National Park, and the former coal mining region."
+    },
+    {
+      "id": "knowledge_belgian_childcare",
+      "text": "Childcare (kinderopvang/crèche) in Belgium: Opgroeien (formerly Kind en Gezin) regulates Flemish childcare. Parents pay income-based fees for subsidized care. Waiting lists can be long — register early. Tax deduction for childcare costs is available."
+    },
+    {
+      "id": "knowledge_belgian_child_benefits",
+      "text": "Child benefits (groeipakket in Flanders, allocations familiales in Wallonia/Brussels) provide monthly payments for children. In Flanders, managed by agencies like Fons or KidsLife. Amounts depend on the child's age and family situation."
+    },
+    {
+      "id": "knowledge_belgian_unemployment",
+      "text": "Unemployment benefits in Belgium are managed by RVA/ONEM. Register at VDAB (Flanders), Forem (Wallonia), or Actiris (Brussels). Benefits are time-limited and depend on previous salary and career length. Active job searching is required."
+    },
+    {
+      "id": "knowledge_vdab",
+      "text": "VDAB (Vlaamse Dienst voor Arbeidsbemiddeling) is the Flemish employment agency. It offers job listings, training programs, career guidance, and unemployment registration. Website: vdab.be. Services are free for job seekers."
+    },
+    {
+      "id": "knowledge_belgian_car_inspection",
+      "text": "Car inspection (autokeuring/contrôle technique) is mandatory in Belgium. New cars: first inspection after 4 years, then annually. Inspection checks roadworthiness, emissions, and safety. Centres are run by GOCA-approved organisations. Book online at goca.be."
+    },
+    {
+      "id": "knowledge_belgian_solar_panels",
+      "text": "Solar panels are popular in Belgium. In Flanders, the digital meter replaced the old 'terugdraaiende teller'. Federal tax deduction of 40% applies for installations. Net metering is being phased out. Prosumer tariff applies for injecting electricity back into the grid."
+    },
+    {
+      "id": "knowledge_belgian_water",
+      "text": "Water providers in Belgium: De Watergroep and Farys in Flanders, SWDE in Wallonia, Vivaqua in Brussels. Belgian tap water is safe to drink and meets strict quality standards. Average household consumption is around 100 litres per person per day."
+    },
+    {
+      "id": "knowledge_belgian_voting",
+      "text": "Voting is compulsory in Belgium for citizens 18 and older. Elections: federal (every 5 years), regional/community (every 5 years), municipal/provincial (every 6 years), European (every 5 years). Non-voters may receive a fine."
+    },
+    {
+      "id": "knowledge_belgian_notary",
+      "text": "Notaries (notarissen/notaires) handle property transactions, wills, marriage contracts, and company formations in Belgium. Notary fees are regulated by law. Find a notary at notaris.be (Flanders) or notaire.be (Wallonia/Brussels)."
+    },
+    {
+      "id": "knowledge_recycling_glass",
+      "text": "Glass bottles and jars go in glass collection containers (glasbollen/bulles à verre) found at public locations, not in PMD bags. Separate by colour: white/clear glass and coloured glass. Remove lids first. Most Belgian municipalities have convenient collection points."
+    },
+    {
+      "id": "knowledge_recycling_textiles",
+      "text": "Old clothes and textiles can be donated via textile containers (kledingcontainers), charity shops (kringwinkels/Oxfam), or brought to the recycling park. Usable items are resold; damaged textiles are recycled into insulation or cleaning rags."
+    },
+    {
+      "id": "knowledge_belgian_cycling",
+      "text": "Belgium is very cycling-friendly, especially Flanders. Cycle paths (fietspaden) are common. Knooppuntennetwerk (junction network) allows planning scenic routes by numbered nodes. E-bikes are popular for commuting. Bicycle leasing via employers offers tax benefits."
+    },
+    {
+      "id": "knowledge_belgian_beer",
+      "text": "Belgium has over 1,500 beer brands. Trappist beers (Chimay, Westmalle, Orval, Rochefort, Achel, Westvleteren) are brewed by monks. Lambic beers (Cantillon, Boon) use spontaneous fermentation. Belgian beer culture is UNESCO Intangible Cultural Heritage."
+    },
+    {
+      "id": "knowledge_kringwinkel",
+      "text": "Kringwinkels are Flemish second-hand shops run by social enterprises. They sell used furniture, clothes, electronics, and household items at low prices. You can also donate items. Kringwinkels support circular economy and provide employment for disadvantaged groups."
+    },
+    {
+      "id": "knowledge_belgian_healthcare_costs",
+      "text": "Belgian healthcare costs: GP visit costs around €30, of which the mutualiteit reimburses about €25. Specialist visits are more expensive. Hospitalisation involves supplements. Maximum billing (maximumfactuur) caps out-of-pocket costs per family per year based on income."
+    },
+    {
+      "id": "knowledge_maximumfactuur",
+      "text": "The maximumfactuur (MAF/maximum à facturer) is a Belgian social protection measure that caps healthcare costs per family per year. Once the ceiling is reached (based on net taxable income), further medical costs are fully reimbursed by the mutualiteit."
+    },
+    {
+      "id": "knowledge_belgian_pharmacies",
+      "text": "Belgian pharmacies (apotheken/pharmacies) require a prescription for most medications. Over-the-counter drugs are available without prescription. Pharmacies are open during regular business hours; one pharmacy is always on-call per zone for nights, weekends, and holidays."
+    },
+    {
+      "id": "knowledge_global_medical_dossier",
+      "text": "The Globaal Medisch Dossier (GMD/Dossier Médical Global) is kept by your regular GP and contains your full medical history. Having a GMD gives better reimbursement for GP visits. Ask your GP to manage your GMD — registration is free."
+    },
+    {
+      "id": "knowledge_belgian_immigration",
+      "text": "Immigration in Belgium is managed by the Dienst Vreemdelingenzaken/Office des Étrangers. EU citizens register at their gemeente within 3 months of arrival. Non-EU citizens need visas or residence permits. Integration courses (inburgeringstraject) are mandatory in Flanders."
+    },
+    {
+      "id": "knowledge_inburgering",
+      "text": "Inburgering (civic integration) is mandatory for non-EU newcomers in Flanders. It includes Dutch language classes (NT2), civic orientation, and career guidance via VDAB. Courses are provided by Agentschap Integratie en Inburgering. Non-compliance can result in fines."
+    },
+    {
+      "id": "knowledge_stookolie",
+      "text": "Many Belgian homes use stookolie (heating oil/mazout) for central heating. Prices fluctuate with oil markets. Order via a dealer; group orders (samenaankoop) offer discounts. The fuel tank must be inspected regularly. Belgium is transitioning to heat pumps and gas."
+    },
+    {
+      "id": "knowledge_epc_certificate",
+      "text": "An EPC (energieprestatiecertificaat/certificat PEB) rates a building's energy efficiency on a scale from A+ to F. Required when selling or renting property in Belgium. A lower score means better insulation and lower energy bills. Improve with insulation, double glazing, and renewable energy."
+    },
+    {
+      "id": "knowledge_belgian_insurance",
+      "text": "Common Belgian insurances: BA auto (mandatory car liability), familiale (family liability — covers accidental damage to others), hospitalisatie (hospitalisation insurance), brand (fire/home insurance — mandatory for renters), and rechtsbijstand (legal assistance)."
+    },
+    {
+      "id": "knowledge_familiale_insurance",
+      "text": "A familiale verzekering (family liability insurance) covers accidental damage you or family members cause to others. Not legally required but highly recommended. Costs around €100/year. Covers incidents like your child breaking a neighbour's window or your dog biting someone."
+    },
+    {
+      "id": "knowledge_belgian_trains",
+      "text": "NMBS/SNCB operates Belgian trains. Tickets: standard, Go Pass (youth, 10 trips for €53), Rail Pass (adults, 10 trips), weekend ticket (return for the price of a single). Free train travel for children under 12 with a paying adult. Buy at stations or via the NMBS app."
+    },
+    {
+      "id": "knowledge_de_lijn",
+      "text": "De Lijn operates buses and trams in Flanders. Payment: Mobib card, contactless bank card, or SMS ticket. A single trip costs around €2.50 with Mobib, €3 by SMS. Subscriptions and 10-trip cards offer discounts. Plan routes at delijn.be or the De Lijn app."
+    },
+    {
+      "id": "knowledge_belgian_road_tax",
+      "text": "Road tax (verkeersbelasting) is an annual tax on registered vehicles in Belgium. Amount depends on engine power (fiscal horsepower/PK). Paid in the region of the owner's residence. Electric vehicles currently have reduced or zero road tax in Flanders."
+    },
+    {
+      "id": "knowledge_green_electricity",
+      "text": "Green electricity certificates (groenestroomcertificaten) reward solar panel owners in Flanders. The scheme has changed over the years. Current installations receive a federal tax deduction instead. Check VREG for the latest regulations on renewable energy incentives."
+    },
+    {
+      "id": "knowledge_heat_pump",
+      "text": "Heat pumps are an energy-efficient alternative to gas or oil heating. Types: air-to-water, ground-source, and air-to-air. Belgium offers subsidies for heat pump installation in certain regions. They work best in well-insulated homes."
+    },
+    {
+      "id": "knowledge_belgian_internet_safety",
+      "text": "Safe online practices: use strong unique passwords, enable two-factor authentication, verify emails before clicking links (phishing is common), keep software updated, use itsme for secure authentication. Report cybercrime to the Belgian police via meldpunt.belgie.be."
+    },
+    {
+      "id": "knowledge_mijn_burgerprofiel",
+      "text": "Mijn Burgerprofiel (my citizen profile) at burgerprofiel.be lets Flemish citizens view government data about themselves: address, vehicles, building permits, family composition. Log in with eID or itsme. Also manage digital mailbox for government correspondence."
+    },
+    {
+      "id": "knowledge_csam_login",
+      "text": "CSAM (Central Security and Access Management) is the Belgian federal authentication system for online government services. Login options: eID + card reader, itsme app, security code via mobile. Used for Tax-on-web, social security, and other federal platforms."
+    },
+    {
+      "id": "knowledge_belgian_metric_system",
+      "text": "Belgium uses the metric system: kilometres for distance, Celsius for temperature, kilograms for weight, litres for volume, metres for height. Prices are in euros. Time uses the 24-hour clock in official contexts but 12-hour in casual speech."
+    },
+    {
+      "id": "knowledge_belgian_tipping",
+      "text": "Tipping in Belgium is not mandatory — service is included in restaurant bills by law. Rounding up or leaving small change (1-2 euros) is common and appreciated. Tipping taxi drivers and hairdressers is optional."
+    },
+    {
+      "id": "knowledge_general_knowledge_query",
+      "text": "Anora can answer general knowledge questions: 'who was the first Belgian king' (Leopold I), 'what is the capital of Belgium' (Brussels), 'how many provinces does Flanders have' (5). For detailed or current topics, Anora may consult its knowledge base."
+    },
+    {
+      "id": "knowledge_unit_conversion",
+      "text": "Anora converts units on request: 'convert 72 Fahrenheit to Celsius' (22.2°C), '10 miles in kilometres' (16.1 km), '5 pounds in kilograms' (2.3 kg). It handles length, weight, temperature, volume, and area conversions."
+    },
+    {
+      "id": "knowledge_math_calculations",
+      "text": "Anora handles math: 'what is 15 percent of 250' (37.50), 'square root of 144' (12), '358 divided by 7' (51.14). It performs basic arithmetic, percentages, and common mathematical functions."
+    },
+    {
+      "id": "knowledge_dictionary_lookup",
+      "text": "Ask Anora for word definitions: 'what does serendipity mean', 'wat betekent defenestration', or 'que veut dire ubiquitaire'. Anora provides definitions in the language of the query. It can also translate words between its three supported languages."
+    },
+    {
+      "id": "knowledge_translation",
+      "text": "Anora translates between English, Dutch, and French: 'how do you say thank you in Dutch' (dankjewel/bedankt), 'translate apple to French' (pomme). It handles words, phrases, and short sentences within these three languages."
+    }
+  ]
+}

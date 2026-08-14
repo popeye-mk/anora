@@ -1,0 +1,234 @@
+{
+  "domain": "workflow",
+  "description": "Seed knowledge for the WorkflowAgent — task management, reminders, notes, timers, daily briefing.",
+  "entries": [
+    {
+      "id": "workflow_task_add",
+      "text": "Anora manages tasks. Say 'add task buy groceries' or 'I need to call the dentist' to create a task. Tasks are stored with a description and creation timestamp. You can set priorities with 'add high priority task: renew passport'."
+    },
+    {
+      "id": "workflow_task_list",
+      "text": "Ask 'what are my tasks', 'show my to-do list', or 'any open tasks' to see all pending tasks. Anora lists tasks with their description, priority, and when they were added. Completed tasks are archived automatically."
+    },
+    {
+      "id": "workflow_task_complete",
+      "text": "Mark a task done by saying 'task done buy groceries' or 'complete the dentist task'. Anora matches the description and marks it as completed with a timestamp. Say 'clear completed tasks' to remove them from the list."
+    },
+    {
+      "id": "workflow_reminders",
+      "text": "Set reminders with 'remind me to call Jan at 3pm', 'reminder: take medicine at 8 in the morning', or 'remind me in 30 minutes to check the oven'. Anora stores the reminder and announces it at the specified time."
+    },
+    {
+      "id": "workflow_reminder_list",
+      "text": "Ask 'what reminders do I have' or 'show my reminders' to see all active reminders with their scheduled time and description. Past reminders are automatically cleared. Say 'cancel the 3pm reminder' to remove one."
+    },
+    {
+      "id": "workflow_notes",
+      "text": "Save notes with 'note: the wifi password is ABC123' or 'take a note: meeting moved to Thursday'. Ask 'show my notes' or 'what notes do I have' to review. Notes are timestamped and stored locally."
+    },
+    {
+      "id": "workflow_timers",
+      "text": "Set timers with 'set a timer for 10 minutes', 'timer 5 minutes for eggs', or 'start a 30 minute timer'. Anora counts down and announces when the timer is done. Multiple timers can run simultaneously."
+    },
+    {
+      "id": "workflow_daily_brief",
+      "text": "Anora's daily briefing summarizes your day each morning: weather, upcoming appointments, pending tasks, medication reminders, and calendar events. Activate with 'daily briefing' or configure it to run automatically at your preferred time."
+    },
+    {
+      "id": "workflow_recurring_reminders",
+      "text": "Set recurring reminders with 'remind me every day at 9am to check email' or 'weekly reminder on Monday: submit timesheet'. Recurring reminders repeat until cancelled. Cancel with 'stop the daily email reminder'."
+    },
+    {
+      "id": "workflow_shopping_list",
+      "text": "The shared shopping list lets you add items with 'add milk to the shopping list' and review with 'what is on the shopping list'. Items can be removed with 'remove milk from the list'. The list is shared with all family members."
+    },
+    {
+      "id": "workflow_priority_levels",
+      "text": "Tasks support priority levels: high, medium, and low. Say 'add high priority task: pay electricity bill' to set priority. Tasks are displayed sorted by priority. Ask 'what are my high priority tasks' to filter."
+    },
+    {
+      "id": "workflow_no_tasks_response",
+      "text": "When you have no pending tasks, Anora responds with 'You have no tasks' or 'Your task list is empty'. When you have no active reminders, Anora says 'No reminders set'. These are clear status confirmations."
+    },
+    {
+      "id": "workflow_task_categories",
+      "text": "Organize tasks by category: 'add home task: fix the leaky tap', 'add work task: prepare presentation'. Ask 'what are my home tasks' to filter. Categories help separate personal and professional to-do items."
+    },
+    {
+      "id": "workflow_due_dates",
+      "text": "Set task deadlines with 'add task pay rent by March 1' or 'task due Friday: submit report'. Anora tracks due dates and warns when deadlines approach. Overdue tasks are highlighted in the task list."
+    },
+    {
+      "id": "workflow_morning_routine",
+      "text": "Configure a morning routine with Anora: weather briefing, daily appointments, pending tasks, medication reminders, and garbage collection alerts. Say 'start my morning routine' or schedule it automatically at your wake-up time."
+    },
+    {
+      "id": "workflow_evening_review",
+      "text": "End your day with an evening review: completed tasks, remaining tasks, tomorrow's appointments, and any outstanding reminders. Say 'evening review' or 'what did I get done today' for a productivity summary."
+    },
+    {
+      "id": "workflow_delegate_tasks",
+      "text": "Share tasks with family members via the Family Hub: 'assign grocery shopping to Jan' or 'tell Marie to pick up the prescription'. Family members see assigned tasks in their task lists."
+    },
+    {
+      "id": "workflow_recurring_tasks",
+      "text": "Set recurring tasks: 'add weekly task: water the plants on Sunday', 'monthly task: pay electricity bill on the 15th'. Recurring tasks regenerate automatically after completion on the next scheduled date."
+    },
+    {
+      "id": "workflow_note_search",
+      "text": "Search through saved notes with 'find my note about the wifi password' or 'search notes for insurance'. Anora uses semantic search to find notes by meaning, not just exact keywords."
+    },
+    {
+      "id": "workflow_timer_management",
+      "text": "Manage multiple timers simultaneously: 'set a 10 minute timer for eggs' and 'set a 25 minute timer for laundry'. Ask 'how much time is left on the egg timer'. Cancel specific timers with 'cancel the laundry timer'."
+    },
+    {
+      "id": "workflow_calendar_integration",
+      "text": "Anora can track appointments and events. Add events with 'meeting with Jan on Thursday at 2pm' or 'dentist appointment March 20 at 10am'. Ask 'what is on my calendar this week' for an overview."
+    },
+    {
+      "id": "workflow_pomodoro_technique",
+      "text": "Use the Pomodoro technique with Anora: 'start a pomodoro' for a 25-minute focus timer, followed by a 5-minute break. After 4 pomodoros, take a longer 15-30 minute break. Anora tracks your pomodoro count and focus time."
+    },
+    {
+      "id": "workflow_quick_capture",
+      "text": "Quickly capture ideas without categorizing: 'quick note: check if the library is open Saturday' or 'jot down: call plumber about bathroom'. Quick notes are timestamped and can be reviewed and organized later."
+    },
+    {
+      "id": "workflow_task_progress",
+      "text": "Track task progress with 'update task fix website: 50% done' or 'how is the renovation task going'. For multi-step tasks, Anora tracks completion percentage and estimated remaining effort."
+    },
+    {
+      "id": "workflow_context_reminders",
+      "text": "Location and context-based reminders: 'remind me to buy milk when I go to the store', 'when I get home, remind me to call Jan'. These trigger based on context rather than a specific time."
+    },
+    {
+      "id": "workflow_weekly_planning",
+      "text": "Plan your week with 'what should I do this week' or 'weekly planning'. Anora lists upcoming appointments, deadlines, recurring tasks, and any overdue items. Helps prioritize and allocate time for important tasks."
+    },
+    {
+      "id": "workflow_habit_tracking",
+      "text": "Track daily habits with Anora: 'I exercised today', 'I meditated', 'I read for 30 minutes'. Ask 'how is my exercise streak' to see consistency. Building streaks motivates habit formation. Anora congratulates you on maintaining streaks."
+    },
+    {
+      "id": "workflow_goal_setting",
+      "text": "Set long-term goals: 'my goal is to lose 5 kilos by June', 'I want to read 12 books this year'. Anora tracks progress and periodically checks in. Break big goals into smaller milestones for steady progress."
+    },
+    {
+      "id": "workflow_birthday_reminders",
+      "text": "Store birthdays: 'remember Jan's birthday is March 15'. Anora reminds you a few days before so you have time to prepare. Ask 'whose birthday is coming up' to see upcoming birthdays in the next month."
+    },
+    {
+      "id": "workflow_appointment_prep",
+      "text": "Add preparation notes to appointments: 'doctor appointment Friday, bring blood test results and medication list'. Anora reminds you of the appointment AND the preparation items the evening before and morning of."
+    },
+    {
+      "id": "workflow_garbage_collection",
+      "text": "Anora reminds you about garbage collection the evening before. Belgian collection varies by gemeente and bag type (PMD, restafval, papier, GFT). Configure your gemeente to get the correct schedule. Say 'what garbage goes out tomorrow'."
+    },
+    {
+      "id": "workflow_bill_tracking",
+      "text": "Track recurring bills: 'add monthly bill electricity 95 EUR on the 15th', 'insurance due January 15'. Anora reminds you before payment is due. Ask 'what bills are coming up' to see the next month's expected expenses."
+    },
+    {
+      "id": "workflow_travel_checklist",
+      "text": "Create travel checklists: 'I am travelling to Spain on July 10'. Anora generates a checklist: passport, travel insurance, chargers, medications, notify bank, arrange pet care, set smart home to away mode. Customize per trip."
+    },
+    {
+      "id": "workflow_moving_checklist",
+      "text": "Moving house checklist: notify gemeente (adreswijziging), redirect post (bpost), update bank address, update mutualiteit, transfer energy contracts, internet provider, change GP, update car registration (DIV), update employer."
+    },
+    {
+      "id": "workflow_car_maintenance",
+      "text": "Track car maintenance: 'car service due at 60000 km', 'tyres changed November 2025', 'autokeuring due March 2026'. Anora reminds you of upcoming maintenance. Belgium requires annual car inspection (technische keuring) after 4 years."
+    },
+    {
+      "id": "workflow_home_maintenance",
+      "text": "Track home maintenance: 'boiler service due October', 'chimney sweep annually', 'gutters cleaned in November', 'garden fence needs painting'. Seasonal reminders keep your home in good condition and prevent expensive repairs."
+    },
+    {
+      "id": "workflow_subscription_tracker",
+      "text": "Track subscriptions: 'Netflix 15.99 per month', 'gym membership 30 per month', 'newspaper 25 per month'. Ask 'what subscriptions do I have' or 'how much do I spend on subscriptions'. Helps identify subscriptions you no longer use."
+    },
+    {
+      "id": "workflow_warranty_tracker",
+      "text": "Track warranties: 'washing machine warranty expires December 2027', 'laptop warranty 3 years from June 2025'. Anora reminds you before warranties expire so you can address issues or consider extended warranty."
+    },
+    {
+      "id": "workflow_project_breakdown",
+      "text": "Break projects into steps: 'project renovate bathroom' then add sub-tasks: 'get quotes from 3 contractors', 'choose tiles', 'apply for building permit'. Track progress as a percentage. See all steps with 'show bathroom project'."
+    },
+    {
+      "id": "workflow_meeting_notes",
+      "text": "Save meeting notes: 'meeting note: agreed on new budget of 5000 EUR for kitchen'. Notes are timestamped and searchable. Ask 'what did we agree about the kitchen' to find relevant notes using semantic search."
+    },
+    {
+      "id": "workflow_expense_tracking",
+      "text": "Track expenses: 'I spent 45 EUR on groceries today', 'car repair cost 350 EUR'. Ask 'how much did I spend this week' or 'what were my expenses this month'. Helps with budgeting and identifying spending patterns."
+    },
+    {
+      "id": "workflow_seasonal_tasks",
+      "text": "Seasonal task reminders: spring (garden preparation, clean gutters), summer (check AC, water garden), autumn (prepare heating, leaf cleanup, check roof), winter (protect pipes, salt paths, check insulation). Anora reminds based on season."
+    },
+    {
+      "id": "workflow_school_tasks",
+      "text": "Track school-related tasks for families: 'school parent meeting March 5', 'field trip permission slip due Friday', 'school holiday starts April 7'. Belgian school calendars differ between Flemish and French communities."
+    },
+    {
+      "id": "workflow_pet_care_reminders",
+      "text": "Pet care tracking: 'dog vaccination due May', 'flea treatment every month', 'vet appointment Wednesday'. Ask 'when is the dog's next vaccination'. Anora keeps pet health and care reminders alongside human ones."
+    },
+    {
+      "id": "workflow_grocery_meal_planning",
+      "text": "Plan meals for the week and auto-generate shopping lists. Say 'Monday: spaghetti, Tuesday: chicken stir-fry' and Anora can add missing ingredients to the shopping list. Meal planning reduces food waste and saves money."
+    },
+    {
+      "id": "workflow_reading_list",
+      "text": "Maintain a reading list: 'add book Atomic Habits to my reading list', 'I finished reading Thinking Fast and Slow'. Ask 'what is on my reading list' or 'what books have I read this year'. Track your reading progress."
+    },
+    {
+      "id": "workflow_contact_follow_up",
+      "text": "Set follow-up reminders for contacts: 'remind me to call the plumber back on Thursday', 'follow up with insurance company next week'. Helps ensure important calls and emails do not fall through the cracks."
+    },
+    {
+      "id": "workflow_energy_meter_reading",
+      "text": "Belgian energy meter readings: Fluvius requests annual readings for non-digital meters. Say 'meter reading electricity 45123 gas 12456' to store readings. Anora reminds you when the reading period opens (typically December/January)."
+    },
+    {
+      "id": "workflow_tax_preparation",
+      "text": "Tax season preparation: gather income documents (loonfiche 281.10), collect deductible receipts (donations, childcare, mortgage), check Tax-on-web pre-fill, deadline typically late June (paper) or mid-July (online). Anora can remind and track documents."
+    },
+    {
+      "id": "workflow_emergency_contacts_list",
+      "text": "Maintain an emergency contacts list: doctor, dentist, pharmacy, plumber, electrician, locksmith, vet, insurance broker, school, and family contacts. Say 'add emergency contact plumber: 011 123 456'. Ask 'what is the plumber's number' to recall."
+    },
+    {
+      "id": "workflow_cleaning_schedule",
+      "text": "Set up a cleaning schedule: vacuum Monday and Thursday, bathroom Tuesday, kitchen deep clean Saturday. Anora reminds about scheduled cleaning tasks. Rotating assignments work for families: 'assign bathroom cleaning to Jan this week'."
+    },
+    {
+      "id": "workflow_plant_care",
+      "text": "Track plant care: 'water the orchid every 10 days', 'fertilize houseplants monthly from March to October', 'repot the ficus in spring'. Anora reminds based on plant-specific schedules. Different plants have different needs."
+    },
+    {
+      "id": "workflow_important_dates",
+      "text": "Store important dates: anniversaries, contract renewal dates, passport expiry, car insurance renewal, domain name renewal. Anora reminds you well in advance so you can take action before deadlines pass."
+    },
+    {
+      "id": "workflow_daily_journal",
+      "text": "Keep a voice journal: 'journal: today was a good day, finished the garden and had dinner with Jan'. Entries are timestamped and stored. Ask 'read my journal from last week' or 'what happened on March 10' to review."
+    },
+    {
+      "id": "workflow_weather_planning",
+      "text": "Use weather forecasts for planning: Anora mentions upcoming rain when you have outdoor tasks scheduled, suggests moving the barbecue if storms are forecast, and recommends good weather windows for garden work or painting."
+    },
+    {
+      "id": "workflow_delegation_family",
+      "text": "Delegate tasks within the family: 'tell Jan to buy bread on the way home', 'assign Marie to walk the dog today'. Family members see their assigned tasks. Check household task distribution with 'who is doing what today'."
+    },
+    {
+      "id": "workflow_time_blocking",
+      "text": "Time blocking technique: assign specific time blocks to tasks. 'Block 9 to 11 for deep work', 'block 2 to 3 for admin'. Anora reminds you when a time block starts and protects focus time from interruptions."
+    }
+  ]
+}

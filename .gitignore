@@ -1,0 +1,112 @@
+﻿# Secrets & credentials
+data/secrets.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.bak.*
+.venv/
+.pip_cache/
+.pytest_cache/
+Python312/
+
+# Ollama model data
+ollama/models/blobs/
+ollama/models/manifests/
+ollama app/
+
+# Node / Electron (desktop/)
+node_modules/
+desktop/dist/
+desktop/out/
+
+# Runtime-generated data files
+data/memory.json
+data/knowledge_cache.json
+data/learned_memory.txt
+data/pending.json
+data/approvals.json
+data/notes.json
+data/reminders.json
+data/tasks.json
+data/console.html
+data/cert.pem
+data/key.pem
+
+# Session state
+session_memories/
+
+# App runtime state (rewritten on every run — must not be tracked)
+runtime/daily_brief_state.json
+runtime/proactive_state.json
+
+# Archives / backups
+JarvisSafe/
+downloads/
+backups/
+*.bundle
+.trash/
+
+# Temp debug/test scripts
+_*.py
+test_output*.txt
+test_result*.txt
+
+# Environment & logs
+.env
+*.log
+
+# Ollama runtime state
+OllamaData/db.sqlite-shm
+OllamaData/db.sqlite-wal
+OllamaData/ollama.pid
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+# LibreOffice/OpenOffice open-file locks
+.~lock.*#
+
+# Transient eval-run config backups (run-eval.sh restores the original)
+*.evalbak.*
+
+# ── Local backup hygiene (added 2026-07-16) ─────────────────────────
+# Goal: commit SOURCE only. Keep models, runtime state, personal data,
+# and all secret material out of the local repo.
+
+# Large models / vendored binaries
+ollama/
+OllamaApp/
+OllamaData/
+third_party/
+assets/tts/*
+!assets/tts/piper-windows/
+assets/tts/piper-windows/*
+!assets/tts/piper-windows/README.txt
+scripts/tablet/
+
+# TLS key material & certificates — NEVER commit
+*.pem
+*.key
+data/security/
+
+# Generated indexes / runtime state / personal data
+data/runtime/
+data/memory/
+data/self_evolving/
+data/reports/
+data/backups/
+data/logs/
+data/users/
+data/vault/
+data/session_memories/
+data/knowledge/knowledge_base.db
+data/knowledge/knowledge_cache.json
+
+# Eval run artefacts (keep ground_truth*.json — that's source data)
+data/eval/history/
+data/eval/*.log
+data/eval/results.*
+data/eval/intent_stress_results.json

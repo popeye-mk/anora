@@ -1,0 +1,250 @@
+{
+  "domain": "privacy",
+  "description": "Seed knowledge for the PrivacyAgent — digital vault, encryption, privacy audit, data ownership.",
+  "entries": [
+    {
+      "id": "privacy_vault_concept",
+      "text": "Anora's Digital Vault is an encrypted local storage for important documents like insurance policies, medical records, and identity documents. Store files with 'store my fire insurance'. All vault documents are encrypted at rest using Fernet encryption."
+    },
+    {
+      "id": "privacy_vault_operations",
+      "text": "Vault operations include: store a document ('store my car insurance'), find a document ('where is my fire insurance'), list all documents ('what documents do I have'), and delete a document ('delete my old insurance'). Documents are organized by category."
+    },
+    {
+      "id": "privacy_vault_categories",
+      "text": "Vault documents are organized into categories: insurance (fire, car, health), medical (prescriptions, test results, vaccination records), identity (ID card, passport, driving licence), financial (bank statements, tax documents), and other (custom categories)."
+    },
+    {
+      "id": "privacy_encryption_basics",
+      "text": "Anora uses Fernet symmetric encryption (AES-128-CBC with HMAC) for data at rest. The encryption key is derived from a passphrase using PBKDF2 with 480,000 iterations and SHA-256. A random salt is stored in data/runtime/encryption_salt.bin."
+    },
+    {
+      "id": "privacy_encryption_scope",
+      "text": "When encryption is enabled, Anora encrypts: memory files, task lists, notes, user profiles, conversation history, and vault documents. Encryption is opt-in (disabled by default) and can be enabled in settings. All files are encrypted before saving and decrypted on load."
+    },
+    {
+      "id": "privacy_audit_dashboard",
+      "text": "The privacy dashboard shows your privacy status. Say 'how private am I' or 'privacy audit' to get a report covering: outbound connections, encryption status, blocklist status, vault integrity, file permissions, authentication state, and data exposure summary."
+    },
+    {
+      "id": "privacy_audit_checks",
+      "text": "The full privacy audit checks eight areas: no outbound connections to trackers, encryption enabled for sensitive files, no plaintext passwords in config, vault documents encrypted, file permissions restricted, no unexpected network listeners, PIN authentication active, and PIN not expired."
+    },
+    {
+      "id": "privacy_data_ownership",
+      "text": "All Anora data stays on your local machine. No data is sent to cloud services unless you explicitly use a web search. Memory, conversations, vault documents, and health data are stored locally. You own all your data and can export or delete it at any time."
+    },
+    {
+      "id": "privacy_legacy_access",
+      "text": "The Digital Vault supports emergency family access. A designated legacy contact can unlock the vault with a separate vault-specific PUK code. All access is fully audited: who accessed, when, and which documents were viewed."
+    },
+    {
+      "id": "privacy_encrypted_backups",
+      "text": "Anora's backup system encrypts critical files before copying them. When encryption is enabled, backups are encrypted using the same Fernet key. Restoring a backup decrypts the files automatically. Backups are stored locally in the data/backups/ directory."
+    },
+    {
+      "id": "privacy_no_cloud",
+      "text": "Anora processes everything locally: the Ollama LLM runs on your hardware, voice recognition uses a local model, and FAISS vector search runs in-process. No conversation data, personal memories, or health records leave your device."
+    },
+    {
+      "id": "privacy_status_command",
+      "text": "Ask 'privacy status' or 'how private am I' for a quick summary of your privacy posture. Anora reports whether encryption is enabled, how many vault documents are stored, whether authentication is active, and if any privacy issues were detected."
+    },
+    {
+      "id": "privacy_gdpr_rights",
+      "text": "Under GDPR (General Data Protection Regulation), you have the right to access, correct, delete, and export your personal data. Anora supports all these rights locally: view your data, edit it, delete memories, and export files. No cloud consent needed since everything is local."
+    },
+    {
+      "id": "privacy_cookie_tracking",
+      "text": "Website cookies track your browsing activity. First-party cookies are from the site you visit. Third-party cookies track you across websites for advertising. Use browser settings or extensions to block tracking cookies. Anora's DNS blocking can also block known trackers."
+    },
+    {
+      "id": "privacy_vpn_basics",
+      "text": "A VPN (Virtual Private Network) encrypts your internet traffic and hides your IP address. Useful on public WiFi networks. VPNs do not make you anonymous — the VPN provider can still see your traffic. Choose a trustworthy no-log provider."
+    },
+    {
+      "id": "privacy_two_factor_auth",
+      "text": "Two-factor authentication (2FA) adds a second verification step beyond your password. Methods include authenticator apps (most secure), SMS codes (less secure), and hardware keys (most secure). Enable 2FA on email, banking, and social media accounts."
+    },
+    {
+      "id": "privacy_data_breach_response",
+      "text": "If your data appears in a breach: change the password on the affected account immediately, change it on any other account using the same password, enable 2FA, monitor bank statements for suspicious activity, and consider a credit freeze."
+    },
+    {
+      "id": "privacy_file_shredding",
+      "text": "Deleting a file normally does not erase its data — it just marks the space as available. Secure deletion overwrites the data. When Anora deletes vault documents, it overwrites the file content before removing it to prevent recovery."
+    },
+    {
+      "id": "privacy_local_ai_advantage",
+      "text": "Anora runs its AI model (Ollama) entirely on your local hardware. Unlike cloud AI assistants, your conversations are never sent to external servers. No training on your data, no data retention policies to worry about. Complete conversational privacy."
+    },
+    {
+      "id": "privacy_social_media_risks",
+      "text": "Social media oversharing risks: burglars monitoring vacation posts, scammers harvesting personal details for social engineering, employers checking profiles, and data brokers collecting information. Review privacy settings regularly on all platforms."
+    },
+    {
+      "id": "privacy_email_encryption",
+      "text": "Regular email is not encrypted — it can be read by email providers and intercepted. For sensitive communications, use end-to-end encrypted email (ProtonMail, Tutanota) or encrypt attachments before sending. PGP/GPG encryption is available for advanced users."
+    },
+    {
+      "id": "privacy_smart_device_risks",
+      "text": "Smart devices (TVs, speakers, cameras) may collect data and send it to manufacturers. Mitigate risks: update firmware, change default passwords, segment IoT devices on a separate network, and use DNS blocking to prevent unwanted data transmission."
+    },
+    {
+      "id": "privacy_children_data",
+      "text": "Children's data requires extra protection. Do not share children's photos publicly, review app permissions on their devices, teach them about online privacy, and be cautious about school apps that collect student data. Belgian law follows GDPR with additional child protections."
+    },
+    {
+      "id": "privacy_right_to_be_forgotten",
+      "text": "Under GDPR Article 17, you can request companies to delete your personal data. This includes search engine results, social media accounts, and marketing databases. Companies must respond within 30 days. Anora's local architecture means your data is already under your control."
+    },
+    {
+      "id": "privacy_encrypted_messaging",
+      "text": "For private messaging, use end-to-end encrypted apps: Signal (recommended, open source), WhatsApp (encrypted but owned by Meta), or Threema (paid, Swiss-based). Regular SMS and standard email are not encrypted and can be intercepted."
+    },
+    {
+      "id": "privacy_public_wifi_risks",
+      "text": "Public WiFi networks (cafes, airports, hotels) are insecure. Attackers can intercept unencrypted traffic, perform man-in-the-middle attacks, and create fake hotspots. Use a VPN on public WiFi, avoid banking or sensitive operations, and verify the network name with staff."
+    },
+    {
+      "id": "privacy_password_manager",
+      "text": "Password managers store all your passwords in one encrypted vault. You only remember one master password. Recommended: Bitwarden (open source), KeePass (local-only), 1Password. They generate strong unique passwords for each account automatically."
+    },
+    {
+      "id": "privacy_browser_fingerprinting",
+      "text": "Browser fingerprinting tracks you by combining your browser version, screen size, installed fonts, plugins, and other settings into a unique identifier. Even without cookies, websites can recognize you. Use Firefox with privacy settings or Brave browser to reduce fingerprinting."
+    },
+    {
+      "id": "privacy_dns_over_https",
+      "text": "DNS over HTTPS (DoH) encrypts your DNS queries so your ISP cannot see which websites you visit. Enable in browser settings or use a Pi-hole with DoH upstream. Cloudflare (1.1.1.1) and Google (8.8.8.8) offer free DoH resolvers."
+    },
+    {
+      "id": "privacy_tor_browser",
+      "text": "The Tor Browser routes traffic through multiple encrypted relays for anonymous browsing. Useful for privacy-sensitive research. Much slower than normal browsing. Not needed for everyday use. Legal in Belgium but avoid illegal activities."
+    },
+    {
+      "id": "privacy_metadata_photos",
+      "text": "Photos contain EXIF metadata: GPS location, camera model, date, time. Sharing photos online may reveal your location and habits. Remove metadata before sharing with tools like ExifTool or your phone's built-in strip metadata option."
+    },
+    {
+      "id": "privacy_tracking_pixels",
+      "text": "Tracking pixels are tiny invisible images in emails that tell the sender when you opened the email, your IP address, and device info. Block them: disable automatic image loading in your email client, or use a privacy-focused email provider."
+    },
+    {
+      "id": "privacy_app_permissions",
+      "text": "Mobile apps often request unnecessary permissions: camera, microphone, contacts, location. Review permissions in phone settings. Deny permissions that are not essential for the app's function. A flashlight app does not need access to your contacts."
+    },
+    {
+      "id": "privacy_location_tracking",
+      "text": "Your phone tracks your location continuously via GPS, WiFi, and cell towers. Disable location services for apps that do not need it. Review location history in Google or Apple settings. Turn off location entirely when not needed."
+    },
+    {
+      "id": "privacy_smart_tv_spying",
+      "text": "Smart TVs collect viewing data and may listen through built-in microphones. Mitigate: disable ACR (automatic content recognition), turn off voice features, connect TV to a guest network, block tracking domains via Pi-hole DNS blocking."
+    },
+    {
+      "id": "privacy_voice_assistant_privacy",
+      "text": "Cloud voice assistants (Alexa, Google, Siri) send audio to remote servers for processing. Some recordings are reviewed by humans. Anora processes voice locally — no audio leaves your device. This is a fundamental privacy advantage."
+    },
+    {
+      "id": "privacy_data_broker_removal",
+      "text": "Data brokers collect and sell personal information. In the EU, GDPR gives you the right to request deletion. Search your name online to find exposed data. Contact data brokers directly to request removal. Services like DeleteMe automate this process."
+    },
+    {
+      "id": "privacy_belgian_privacy_commission",
+      "text": "The Belgian Gegevensbeschermingsautoriteit (GBA) / Autorité de protection des données (APD) is the national data protection authority. File complaints about privacy violations at gegevensbeschermingsautoriteit.be. They enforce GDPR in Belgium."
+    },
+    {
+      "id": "privacy_right_to_access",
+      "text": "Under GDPR Article 15, you can request any company to provide all personal data they hold about you. They must respond within 30 days. This includes data they collected, how they use it, and who they shared it with. The request is free."
+    },
+    {
+      "id": "privacy_data_portability",
+      "text": "GDPR Article 20 gives you the right to receive your personal data in a machine-readable format and transfer it to another service. Social media platforms must provide data export. Anora supports local data export for full portability."
+    },
+    {
+      "id": "privacy_consent_withdrawal",
+      "text": "You can withdraw consent for data processing at any time under GDPR. Unsubscribe from marketing emails, revoke app permissions, close accounts. Companies must make it as easy to withdraw consent as it was to give it."
+    },
+    {
+      "id": "privacy_secure_file_sharing",
+      "text": "For secure file sharing: use end-to-end encrypted services like Tresorit (Belgian company), Proton Drive, or encrypted zip files. Avoid sharing sensitive documents via regular email. Use password-protected links with expiry dates."
+    },
+    {
+      "id": "privacy_webcam_security",
+      "text": "Webcam hacking (camfecting) allows attackers to watch you through your camera. Protection: cover webcam when not in use, keep OS and software updated, use antivirus, do not click suspicious links. Physical webcam covers are cheap and effective."
+    },
+    {
+      "id": "privacy_secure_messaging_comparison",
+      "text": "Messaging app privacy comparison: Signal (best, open source, end-to-end encrypted), WhatsApp (encrypted but Meta collects metadata), Telegram (not encrypted by default, only secret chats are), SMS (no encryption). For privacy, Signal is recommended."
+    },
+    {
+      "id": "privacy_email_aliases",
+      "text": "Email aliases let you give each service a unique address. If one gets leaked or spammed, disable just that alias. Services: SimpleLogin (Belgian, open source), Apple Hide My Email, Firefox Relay. Helps identify which service sold your email."
+    },
+    {
+      "id": "privacy_credit_card_virtual",
+      "text": "Virtual credit cards generate temporary card numbers for online purchases. If compromised, only the virtual number is affected. Some Belgian banks offer this feature. Reduces risk of credit card fraud from data breaches."
+    },
+    {
+      "id": "privacy_eid_digital_identity",
+      "text": "The Belgian eID and itsme app provide strong digital identity. Use them for government services, banking, and signing documents. Protect your eID PIN code. Report a lost or stolen eID immediately. Never share eID credentials with anyone."
+    },
+    {
+      "id": "privacy_wifi_network_naming",
+      "text": "Your WiFi network name (SSID) should not reveal personal information. Avoid names like 'Janssens Family' or your address. Use a neutral name. Hide the SSID if desired, though determined attackers can still find it."
+    },
+    {
+      "id": "privacy_old_device_disposal",
+      "text": "Before disposing of old phones, laptops, or hard drives: factory reset is not enough for drives. Use secure erase tools, or physically destroy the storage. Remove SIM cards and memory cards. Belgian recycling parks accept electronics (WEEE)."
+    },
+    {
+      "id": "privacy_social_media_settings",
+      "text": "Social media privacy checklist: set profiles to private, limit who can see posts, disable location tagging, review tagged photos, limit ad tracking, use two-factor authentication, regularly review connected apps, and audit friend lists."
+    },
+    {
+      "id": "privacy_phishing_protection",
+      "text": "Phishing protection: check sender email addresses carefully, hover over links before clicking, do not enter credentials on pages reached via email links, use bookmarks for important sites (bank, email), enable 2FA everywhere."
+    },
+    {
+      "id": "privacy_ransomware_protection",
+      "text": "Ransomware encrypts your files and demands payment. Protection: regular backups (3-2-1 rule: 3 copies, 2 media types, 1 offsite), keep software updated, do not open suspicious attachments, use antivirus. If infected: do not pay, report to police."
+    },
+    {
+      "id": "privacy_home_network_audit",
+      "text": "Regularly audit your home network: check connected devices (remove unknown ones), update router firmware, change WiFi password periodically, review DNS settings, check for open ports. Anora's network scanning features help with this audit."
+    },
+    {
+      "id": "privacy_children_online_safety",
+      "text": "Protecting children's digital privacy: use age-appropriate apps, enable parental controls, discuss what is safe to share online, monitor younger children's activity, set screen time limits, teach them to recognize suspicious messages."
+    },
+    {
+      "id": "privacy_workplace_monitoring",
+      "text": "Belgian employers can monitor work email and internet use with prior notice (CAO 81). They cannot read personal emails. Know your rights: employers must inform about monitoring scope. Use personal devices for private communication during work."
+    },
+    {
+      "id": "privacy_health_data_sensitivity",
+      "text": "Health data is special category data under GDPR, requiring extra protection. Anora stores health vitals locally and encrypted when encryption is enabled. Never share health data through unencrypted channels. Medical providers must protect your data."
+    },
+    {
+      "id": "privacy_digital_inheritance",
+      "text": "Plan your digital legacy: document important accounts and passwords (stored securely), set up legacy contacts on Google and Apple accounts, include digital assets in your will. Anora's vault can store access information for designated legacy contacts."
+    },
+    {
+      "id": "privacy_incognito_limitations",
+      "text": "Browser incognito or private mode does NOT make you anonymous. It only prevents local history storage. Your ISP, employer, and websites still see your activity. For actual privacy, combine with VPN and DNS-level protections."
+    },
+    {
+      "id": "privacy_iot_data_collection",
+      "text": "Many IoT devices phone home with usage data: smart thermostats, robot vacuums (floor maps), smart TVs, and fitness trackers. Block outbound telemetry with DNS blocking via Pi-hole. Choose local-only devices when possible."
+    },
+    {
+      "id": "privacy_search_engine_private",
+      "text": "Privacy-friendly search engines: DuckDuckGo (no tracking), Startpage (Google results without tracking), Brave Search (independent index). Google stores search history tied to your account. Switching search engines is one of the easiest privacy improvements."
+    },
+    {
+      "id": "privacy_backup_encryption",
+      "text": "Backups should be encrypted, especially offsite backups. An unencrypted backup of your files is a privacy risk if stolen. Use encrypted backup software or encrypt before uploading. Anora's backup system encrypts when encryption is enabled."
+    }
+  ]
+}

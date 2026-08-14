@@ -1,0 +1,759 @@
+================================================================================
+  ANORA — STABILIZATION PLAN (4 PHASES, 19 STEPS)  [v2 — PHASE-END TESTING]
+  One step = one Roo session. No combining. No new features.
+  Run TARGETED tests after each step. Full pytest ONCE at end of each phase.
+  Created: 2026-04-28  |  Modified: 2026-04-29
+================================================================================
+
+GLOBAL RULES (apply to every single step below)
+------------------------------------------------
+- ONE STEP = ONE SESSION. Do not combine steps.
+- Do NOT add new skills or new features.
+- Do NOT modify working code unless fixing a confirmed bug.
+- After each step: run ONLY the targeted tests for that step (fast check).
+- After the LAST step of each phase: run full pytest. Zero regressions required.
+- Update PROJECT-STRUCTURE.txt if any file is added or removed.
+- USB backup on D: after every completed phase.
+
+TESTING STRATEGY (replaces "full pytest after every step"):
+  Mid-step  → python -m pytest <specific test file or -k "keyword"> -v --tb=short
+  Phase end → python -m pytest tests/ -v --tb=short   ← full suite, once only
+
+Project root: V:\jarvis\
+Current state: Stage E++ in progress (Anti-Scam Guardian, 14/20 steps done).
+               179+ skills, 5,340+ tests, 155 test files.
+
+
+================================================================================
+  PHASE 2 — MAXIMIZE STABILITY  (execute FIRST)
+  Reason: routing and FAISS must be solid before intelligence upgrades matter.
+  FULL PYTEST: runs once at end of Step 2.5 only.
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 2.1 — Intent classifier audit  done
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,340+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Intent classifier audit.
+
+Tasks (do ALL in this session):
+1. Read the intent classifier (check anora_core/runtime/ and skills/ for the
+   SkillRegistry and intent routing logic).
+2. Find every alias where 2 or more skills share an overlapping trigger word
+   or phrase in any of the 3 languages (EN/NL/FR).
+3. For each collision, write a line like:
+      [skill_a] vs [skill_b] → trigger: "word" → language: EN
+4. For each collision, apply a fix:
+   - Add a negative example to the weaker skill
+   - Or add a priority weight so the correct skill wins
+   - Or rename the alias to be more specific
+5. Run TARGETED test (routing/intent only):
+      python -m pytest tests/ -k "intent or routing or classifier" -v --tb=short
+6. Zero failures in targeted tests. Fix before marking done.
+7. Write a short report to: data/reports/intent_audit_2026-04-28.txt
+   listing every collision found and how it was resolved.
+
+Do NOT add new skills. Do NOT add new features.
+Do NOT run full pytest — that runs at end of Phase 2 (Step 2.5).
+Done = targeted tests pass + report written.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 2.2 — Anti-collision rules, done
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,340+ tests. NO new features. Stabilization only.
+
+Prerequisite: Step 2.1 (intent audit) is complete.
+
+SESSION OBJECTIVE: Add anti-collision rules to skill registry.
+
+Tasks (do ALL in this session):
+1. Read the SkillRegistry and dispatcher (anora_core/runtime/).
+2. Identify domain pairs that are most likely to collide in routing:
+      Safety vs Care
+      Care vs Health
+      Knowledge vs Memory
+      Network vs Safety
+      SmartHome vs Workflow
+3. For each pair, add explicit anti-collision rules:
+   - A rule that says "if intent matches X AND context is Y → route to Z not W"
+   - Or a priority ordering between the two agents for shared trigger words
+4. Remove any duplicate aliases found in Step 2.1 that have not yet been fixed.
+5. Run TARGETED test (routing/dispatcher only):
+      python -m pytest tests/ -k "routing or dispatcher or collision" -v --tb=short
+6. Zero failures in targeted tests. Fix before marking done.
+
+Do NOT add new skills. Do NOT add new features.
+Do NOT run full pytest — that runs at end of Phase 2 (Step 2.5).
+Done = anti-collision rules in place + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 2.3 — FAISS domain audit (read-only) Done
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,340+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: FAISS domain audit — read only, no modifications.
+
+Tasks (do ALL in this session):
+1. Load the current FAISS index from data/memory/.
+2. For each domain in the index, count the number of embeddings.
+3. Identify:
+   - Sparse domains: fewer than 5 embeddings (too little signal)
+   - Noisy domains: more than 500 embeddings (risk of noise overwhelming signal)
+   - Domains with suspiciously similar embeddings (near-duplicates)
+4. Do NOT modify the index in this step. Read only.
+5. Write a full audit report to:
+      data/reports/faiss_audit_2026-04-28.txt
+   Format per domain:
+      domain_name | count | status (ok / sparse / noisy) | notes
+6. No code was changed → skip pytest entirely this step.
+   (Full suite runs at end of Phase 2.)
+
+Do NOT modify the FAISS index. Do NOT add new features.
+Done = audit report written. No tests needed (read-only step).
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 2.4 — FAISS cleanup and domain separators done
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,340+ tests. NO new features. Stabilization only.
+
+Prerequisite: Step 2.3 audit report exists at data/reports/faiss_audit_*.txt.
+
+SESSION OBJECTIVE: Clean the FAISS index based on the audit findings.
+
+Tasks (do ALL in this session):
+1. Read the audit report from Step 2.3.
+2. For sparse domains (< 5 embeddings):
+   - If the domain is still needed: note it for future enrichment (do not delete)
+   - If the domain is obsolete: remove it from the index
+3. For noisy domains (> 500 embeddings):
+   - Identify and remove near-duplicate embeddings (cosine similarity > 0.98)
+   - Keep the most representative embeddings per cluster
+4. Add domain separator markers between distinct domains to improve retrieval
+   boundary sharpness.
+5. Re-run RAGAS evaluation if available. Note the before/after scores.
+6. Run TARGETED test (memory/FAISS only):
+      python -m pytest tests/ -k "faiss or memory or retrieval" -v --tb=short
+7. Zero failures in targeted tests. Fix before marking done.
+8. Write cleanup summary to: data/reports/faiss_cleanup_2026-04-28.txt
+
+Do NOT add new embeddings or new domains. Only clean what exists.
+Do NOT run full pytest — that runs at end of Phase 2 (Step 2.5).
+Done = cleaner index + targeted tests pass + summary written.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 2.5 — Test suite expansion  ★ FULL PYTEST RUNS HERE (Phase 2 end) ★
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,340+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Add 200-300 new tests covering high-risk areas.
+
+Tasks (do ALL in this session):
+1. Add new tests in these priority areas:
+   SAFETY (40-50 tests):
+      - All panic word triggers
+      - Gas/fire/intruder emergency paths
+      - Guardian mode escalation levels
+      - Edge: ambiguous input that should NOT trigger safety
+
+   HEALTH (30-40 tests):
+      - Vitals logging accuracy
+      - Appointment reminders
+      - Medication escalation when dose missed
+      - Edge: conflicting health data
+
+   BELGIAN LIFE (30-40 tests):
+      - Garbage collection schedule lookups
+      - On-call pharmacy lookups
+      - Tax deadline queries
+      - Safeonweb alert fetching
+
+   SMART HOME (30-40 tests):
+      - Device control (on/off/dim)
+      - Routine execution
+      - Edge: device not found
+      - Edge: Home Assistant unreachable
+
+   MEMORY (30-40 tests):
+      - Store, recall, correct, forget
+      - Memory rollback (if implemented)
+      - Edge: recall a fact that does not exist
+      - Edge: near-duplicate fact storage
+
+   REASONING (30-40 tests):
+      - Confidence scoring threshold behavior
+      - Self-audit rejection cases
+      - "I don't know" enforcement
+      - Conflicting source handling
+
+2. ★ Run FULL pytest (Phase 2 gate — runs once for all of Phase 2):
+      python -m pytest tests/ -v --tb=short
+3. ALL tests pass (new + existing). Zero regressions.
+4. USB backup on D:.
+
+Do NOT add new skills. Tests only.
+Done = 200+ new tests added + full suite passes + backup done.
+
+ 6242 passed, 62 subtests passed in 757.06s (0:12:37) =============
+================================================================================
+  PHASE 1 — MAXIMIZE INTELLIGENCE  (execute SECOND)
+  FULL PYTEST: runs once at end of Step 1.5 only.
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 1.1 — ConfidenceGuard verification DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+Note: Stage K5 marked ConfidenceGuard as done. This step VERIFIES it works.
+
+SESSION OBJECTIVE: Verify ConfidenceGuard is fully and correctly wired.
+
+Tasks (do ALL in this session):
+1. Read anora_core/self_evolving/ and anora_core/runtime/dispatcher to confirm
+   ConfidenceGuard is actually called on every answer path.
+2. If it is NOT wired: wire it now into the dispatcher.
+3. Write 5 tests that force LOW-CONFIDENCE paths:
+   - Questions with no memory context and no KB match
+   - Questions with ambiguous or conflicting intent
+   - Verify Anora asks the user for clarification instead of guessing
+4. Write 5 tests that force HALLUCINATION-RISK paths:
+   - Questions about specific Belgian facts Anora cannot verify
+   - Questions about people or events not in KB
+   - Verify Anora says "I don't know" or asks for clarification
+5. Run TARGETED test (new tests only):
+      python -m pytest tests/ -k "confidence or confidenceguard or hallucination" -v --tb=short
+6. All 10 new tests pass.
+
+Do NOT add new skills. Verification and tests only.
+Do NOT run full pytest — that runs at end of Phase 1 (Step 1.5).
+Done = ConfidenceGuard confirmed wired + 10 targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 1.2 — Confidence scoring in answers DONE 
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+Prerequisite: Step 1.1 complete (ConfidenceGuard wired and verified).
+
+SESSION OBJECTIVE: Add confidence scoring to KnowledgeAgent answer output.
+
+Tasks (do ALL in this session):
+1. Read anora_core/knowledge/ (KnowledgeAgent).
+2. Add a confidence score (0.0-1.0) to every answer produced by KnowledgeAgent.
+   Score is based on: KB match quality + source count + contradiction check.
+3. Define thresholds in anora_config.json:
+      "knowledge_confidence_threshold": 0.6
+      "knowledge_ask_clarification_threshold": 0.4
+4. Behavior:
+   - Score >= 0.6 → answer normally
+   - Score 0.4-0.6 → answer with a note: "I'm not fully certain about this"
+   - Score < 0.4 → ask user for clarification before answering
+   - Conflicting sources detected → show both sides, let user decide
+5. The confidence score is INTERNAL. Do not show the number to the user.
+6. Write 10 tests verifying each threshold bucket.
+7. Run TARGETED test:
+      python -m pytest tests/ -k "confidence_score or knowledge_threshold" -v --tb=short
+8. All 10 new tests pass.
+
+Do NOT add new skills. Do NOT expose the score to the user.
+Do NOT run full pytest — that runs at end of Phase 1 (Step 1.5).
+Done = confidence scoring live + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 1.3 — Agent collaboration matrix verification DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Verify and harden all agent-to-agent collaboration flows.
+
+Tasks (do ALL in this session):
+1. Read AgentRegistry and ALLOWED_FLOWS in anora_core/runtime/.
+2. Verify each of these flows exists and is deterministic:
+      Safety    → SmartHome   (e.g. gas leak → turn off heating)
+      Care      → Safety      (e.g. fall detected → trigger emergency)
+      Health    → Care        (e.g. missed vitals → check-in escalation)
+      Privacy   → Memory      (e.g. vault store → memory tag)
+      Network   → Safety      (e.g. DDoS detected → alert)
+3. For any flow that is missing: add it.
+4. For any flow that is ambiguous (could trigger wrong agent): add guard condition.
+5. Write 2 end-to-end tests per flow (10 tests total).
+   Each test: trigger the first agent → verify the second agent is called correctly.
+6. Run TARGETED test:
+      python -m pytest tests/ -k "agent_flow or collaboration or allowed_flow" -v --tb=short
+7. All 10 new tests pass.
+
+Do NOT add new agents. Verify and harden existing flows only.
+Do NOT run full pytest — that runs at end of Phase 1 (Step 1.5).
+Done = all 5 flows verified + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 1.4 — Self-audit layer DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Implement self-audit second pass on every answer.
+
+Tasks (do ALL in this session):
+1. After the dispatcher generates an answer, add a self-audit pass that checks:
+   - Does the answer contradict any known memory fact?
+   - Does the answer contradict anything said earlier in this session?
+   - Does the answer contain any unverifiable claim not in KB?
+2. If mismatch or contradiction detected: regenerate the answer once.
+3. If still flagged after regeneration: output a safe fallback
+   ("I want to make sure I give you accurate information — can you clarify X?")
+4. If low confidence AND no contradiction: proceed with answer + note.
+5. Wire this into the dispatcher AFTER the answer is generated, BEFORE it is
+   sent to the user.
+6. Write 10 tests:
+   - 3 tests: contradiction detected → regeneration triggered → clean answer
+   - 3 tests: no contradiction → answer passes through untouched
+   - 2 tests: contradiction persists after regeneration → safe fallback output
+   - 2 tests: session context used correctly to detect contradiction
+7. Run TARGETED test:
+      python -m pytest tests/ -k "self_audit or audit_layer or contradiction" -v --tb=short
+8. All 10 new tests pass.
+
+Do NOT add new skills. Self-audit only.
+Do NOT run full pytest — that runs at end of Phase 1 (Step 1.5).
+Done = self-audit wired + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 1.5 — Memory relevance scoring  ★ FULL PYTEST RUNS HERE (Phase 1 end) ★
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Add memory relevance scoring to MemoryAgent.
+
+Tasks (do ALL in this session):
+1. Read anora_core/memory/ (MemoryAgent, FAISS semantic retrieval).
+2. Add a relevance score (0.0-1.0) to every memory fact retrieved.
+   Score = cosine similarity from FAISS retrieval.
+3. Define threshold in anora_config.json:
+      "memory_relevance_threshold": 0.7
+4. Behavior:
+   - Score >= 0.7 → use the fact to enrich the answer
+   - Score < 0.7 → do NOT use the fact (ignore it silently)
+   - NEVER hallucinate a fact that is not in memory
+   - If no relevant memory found → answer without memory context (do not invent)
+5. The relevance score is INTERNAL. Never shown to the user.
+6. Write 10 tests:
+   - 3 tests: high-relevance memory → used correctly in answer
+   - 3 tests: low-relevance memory → correctly ignored
+   - 2 tests: no memory match → answer given without hallucination
+   - 2 tests: multiple memories retrieved → only highest-relevance one used
+7. ★ Run FULL pytest (Phase 1 gate — runs once for all of Phase 1):
+      python -m pytest tests/ -v --tb=short
+8. ALL tests pass (new + existing). Zero regressions.
+9. USB backup on D:.
+
+Do NOT add new skills. Memory scoring only.
+Done = relevance scoring live + full suite passes + backup done.
+============ 6303 passed, 62 subtests passed in 786.58s (0:13:06) =============
+
+================================================================================
+  PHASE 3 — MAXIMIZE PRECISION  (execute THIRD)
+  FULL PYTEST: runs once at end of Step 3.5 only.
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 3.1 — Strict factual mode DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Enforce strict factual mode across all agents.
+
+Tasks (do ALL in this session):
+1. Add a global config flag:
+      "strict_factual_mode": true   in anora_config.json
+2. When strict_factual_mode is true, enforce across ALL agents:
+   - If unsure → output "I'm not sure about that. Can you help me with more
+     details?" (trilingual: adapt for NL/FR too)
+   - If ambiguous intent → ask user to clarify before answering
+   - If two conflicting sources → present both:
+     "Source A says X. Source B says Y. I'd recommend verifying this."
+   - NEVER guess or extrapolate beyond what is in KB or memory
+3. Write 15 tests across 3 agents (KnowledgeAgent, MemoryAgent, CareAgent):
+   - 5 tests: unsure → correct "I don't know" output
+   - 5 tests: ambiguous → correct clarification request
+   - 5 tests: conflicting → correct both-sides output
+4. Run TARGETED test:
+      python -m pytest tests/ -k "strict_factual or factual_mode or dont_know" -v --tb=short
+5. All 15 new tests pass.
+
+Do NOT add new skills.
+Do NOT run full pytest — that runs at end of Phase 3 (Step 3.5).
+Done = strict factual mode enforced + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 3.2 — Knowledge skill hardening DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Harden KnowledgeAgent prompts and add guardrails.
+
+Tasks (do ALL in this session):
+1. Read all prompts in anora_core/knowledge/.
+2. Rewrite prompts to be explicit:
+   - "Only answer from the provided KB context."
+   - "If context does not contain the answer, say so."
+   - "Never infer facts not present in context."
+3. Add source confidence scoring per KB result:
+      source_confidence = (match_score * recency_weight * source_reliability)
+   - recency_weight: facts updated < 30 days ago score higher
+   - source_reliability: official Belgian sources (gov.be, etc.) score higher
+4. Add fallback logic:
+   - No KB match → web search (if enabled) → if still no match → "I don't know"
+   - Stale KB result (> 1 year old) → add note: "This may be outdated."
+5. Write 10 tests verifying guardrail behavior.
+6. Run TARGETED test:
+      python -m pytest tests/ -k "knowledge_guardrail or source_confidence or kb_fallback" -v --tb=short
+7. All 10 new tests pass.
+
+Do NOT add new knowledge. Harden existing prompts only.
+Do NOT run full pytest — that runs at end of Phase 3 (Step 3.5).
+Done = hardened prompts + guardrails + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 3.3 — Memory write protection DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Prevent accidental memory overwrites.
+
+Tasks (do ALL in this session):
+1. Read anora_core/memory/ (MemoryAgent write paths).
+2. Add overwrite protection:
+   - Before writing a new fact: check if a similar fact already exists
+     (cosine similarity > 0.85 with existing fact)
+   - If similar fact exists: ask user for confirmation:
+     "I already know that [existing fact]. Do you want to update it?"
+   - Only overwrite after explicit user confirmation ("yes", "correct it",
+     "update it" — trilingual)
+3. Add memory diffing:
+   - When a fact is updated, log the change:
+     data/memory/memory_diff_log.jsonl
+   - Format: { "timestamp", "old_fact", "new_fact", "user_confirmed": true }
+4. Write 10 tests:
+   - 3 tests: new fact (no conflict) → written without confirmation
+   - 3 tests: conflicting fact → confirmation requested → confirmed → written
+   - 2 tests: conflicting fact → confirmation requested → declined → not written
+   - 2 tests: diff log written correctly after update
+5. Run TARGETED test:
+      python -m pytest tests/ -k "write_protect or memory_overwrite or diff_log" -v --tb=short
+6. All 10 new tests pass.
+
+Do NOT add new skills. Memory protection only.
+Do NOT run full pytest — that runs at end of Phase 3 (Step 3.5).
+Done = overwrite protection + diff log + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 3.4 — Memory rollback DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+Prerequisite: Step 3.3 complete (diff log exists).
+
+SESSION OBJECTIVE: Add memory rollback capability.
+
+Tasks (do ALL in this session):
+1. Add skill_memory_rollback(args, speaker):
+   - Trigger: "undo last memory change" / "herstel laatste geheugen" /
+              "annuler dernier souvenir"
+   - Reads the last entry in memory_diff_log.jsonl
+   - Restores old_fact, removes new_fact
+   - Confirms to user: "I've restored: [old fact]"
+2. Add skill_memory_history(args, speaker):
+   - Trigger: "show memory history" / "toon geheugengeschiedenis" /
+              "historique mémoire"
+   - Shows last 5 changes from diff log
+   - Format: "[timestamp] Changed: [old] → [new]"
+3. Add to SKILLS list with all aliases (EN/NL/FR).
+4. Verify auto_discover_skills() picks them up.
+5. Write 8 tests:
+   - 3 tests: rollback restores correct previous fact
+   - 2 tests: rollback when no history → graceful message
+   - 3 tests: memory history shows correct last N entries
+6. Run TARGETED test:
+      python -m pytest tests/ -k "rollback or memory_history" -v --tb=short
+7. All 8 new tests pass.
+
+Do NOT run full pytest — that runs at end of Phase 3 (Step 3.5).
+Done = rollback + history skills live + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 3.5 — Self-correction loop  ★ FULL PYTEST RUNS HERE (Phase 3 end) ★ done 
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+Prerequisite: Step 1.4 (self-audit layer) complete.
+
+SESSION OBJECTIVE: Extend self-audit into a full self-correction loop.
+
+Tasks (do ALL in this session):
+1. Extend the self-audit layer (Step 1.4) into a correction loop:
+   After generating an answer, run these checks:
+   CHECK 1 — Contradiction: does this contradict memory or session history?
+   CHECK 2 — Hallucination: does this contain unverifiable claims?
+   CHECK 3 — Missing context: is there a memory fact that was NOT used
+              but would have improved this answer?
+   CHECK 4 — Completeness: does this answer address the full question?
+2. If any check FAILS:
+   - Regenerate the answer once with the failed check as additional constraint
+   - If regenerated answer passes all checks → send it
+   - If regenerated answer still fails → output safe fallback
+3. If CHECK 3 fires (missing context): add the missing memory fact and retry.
+4. This loop runs ONCE maximum per answer (no infinite loops).
+5. Write 12 tests:
+   - 3 tests: contradiction caught → corrected on regeneration
+   - 3 tests: hallucination caught → fallback triggered
+   - 3 tests: missing context injected → better answer on retry
+   - 3 tests: clean answer → passes all checks, no regeneration
+6. ★ Run FULL pytest (Phase 3 gate — runs once for all of Phase 3):
+      python -m pytest tests/ -v --tb=short
+7. ALL tests pass (new + existing). Zero regressions.
+8. USB backup on D:.
+
+Do NOT add new skills. Correction loop only.
+Done = self-correction loop live + full suite passes + backup done.
+
+
+================================================================================
+  PHASE 4 — MAXIMIZE EXPERIENCE  (execute LAST) 
+  FULL PYTEST: runs once at end of Step 4.4 (final validation).
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 4.1 — Conversation engine v2 DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Upgrade conversation context stitching and tone adaptation.
+
+Tasks (do ALL in this session):
+1. Read anora_core/conversation/ (session memory, context tracking).
+2. Improve context stitching:
+   - Anora must remember the topic of the last 5 turns, not just the last 1
+   - If user says "it" or "that" or "him/her", resolve the reference from
+     the last 5 turns before routing
+   - If reference is ambiguous across turns → ask user to clarify
+3. Add tone adaptation per user profile:
+   - Read user's profile (anora_core/profile/) for preferred tone
+   - Supported tones: formal, friendly, brief
+   - Default: friendly
+   - Apply tone to all response templates in all 3 languages
+4. Integrate long-term memory into responses:
+   - If a relevant long-term memory fact exists for this topic → use it
+     naturally in the response (e.g. "As you mentioned before, you prefer...")
+   - Use memory relevance scoring (Step 1.5) to decide which facts to include
+5. Write 10 tests:
+   - 3 tests: pronoun resolution works correctly across turns
+   - 3 tests: tone adaptation produces correct register per profile
+   - 2 tests: long-term memory integrated naturally in answer
+   - 2 tests: ambiguous reference → clarification requested
+6. Run TARGETED test:
+      python -m pytest tests/ -k "context_stitch or tone_adapt or pronoun" -v --tb=short
+7. All 10 new tests pass.
+
+Do NOT add new skills. Conversation engine only.
+Do NOT run full pytest — that runs at end of Phase 4 (Step 4.4).
+Done = context stitching + tone + memory integration + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 4.2 — Proactive intelligence DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Verify and harden all proactive output channels.
+
+Tasks (do ALL in this session):
+1. Audit all existing proactive outputs (daily brief, reminders, alerts):
+   - Daily summaries (health, tasks, care check-ins)
+   - Safety alerts (network threats, DDoS, firewall blocks)
+   - Health reminders (medication, appointment)
+   - Belgian life updates (garbage schedule, pharmacy on-call, Safeonweb)
+   - Network warnings (new device, blocked IP)
+2. For each proactive output, verify:
+   - It is filtered by user mode (essential users get less, full users get more)
+   - It is trilingual (EN/NL/FR templates all exist)
+   - It does not fire more than once per event (deduplication check)
+   - It respects quiet hours if configured
+3. If any proactive output is missing mode filtering → add it.
+4. If any proactive output has missing NL or FR template → add it.
+5. Add deduplication: track last-sent timestamp per alert type in
+      data/runtime/proactive_state.json
+   Do not re-send the same alert within the cooldown period.
+6. Write 10 tests:
+   - 3 tests: alert fires once, not twice (deduplication)
+   - 3 tests: essential user does not receive full-mode alerts
+   - 2 tests: trilingual output correct for each language
+   - 2 tests: quiet hours respected (no alert during configured quiet window)
+7. Run TARGETED test:
+      python -m pytest tests/ -k "proactive or deduplication or quiet_hours" -v --tb=short
+8. All 10 new tests pass.
+
+Do NOT add new proactive channels. Harden existing ones only.
+Do NOT run full pytest — that runs at end of Phase 4 (Step 4.4).
+Done = proactive outputs hardened + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 4.3 — Guardian mode v2 DONE
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: 179+ skills, 5,500+ tests. NO new features. Stabilization only.
+
+SESSION OBJECTIVE: Harden Guardian mode with better detection and escalation.
+
+Tasks (do ALL in this session):
+1. Read anora_core/safety/ (guardian mode, scam_analyzer, emergency).
+2. Scam detection hardening:
+   - Add a confidence threshold for scam detection:
+       "scam_alert_threshold": 0.7 in anora_config.json
+   - Below threshold → log but do not alert user
+   - At or above threshold → alert user with explanation
+   - Add 5 new Belgian scam patterns to the analyzer
+     (check recent Safeonweb.be alerts for current patterns)
+3. Elderly protection escalation:
+   - Verify escalation levels 1-4 are all wired and tested
+   - Level 1: soft reminder to user
+   - Level 2: reminder + log
+   - Level 3: alert guardian contact
+   - Level 4: alert guardian + emergency contact
+   - Add a test for each level
+4. Suspicious behavior detection:
+   - If same risky command is attempted 3+ times in one session → alert guardian
+   - "Risky command" = anything in the safety skill's high-risk category
+   - Confidence threshold applies here too
+5. Write 12 tests:
+   - 3 tests: scam detection threshold behavior
+   - 4 tests: escalation levels 1-4 each trigger correctly
+   - 3 tests: suspicious repetition detection
+   - 2 tests: false positive rate (safe commands do not trigger)
+6. Run TARGETED test:
+      python -m pytest tests/ -k "guardian or scam or escalation" -v --tb=short
+7. All 12 new tests pass.
+
+Do NOT add new guardian features. Harden existing ones only.
+Do NOT run full pytest — that runs at end of Phase 4 (Step 4.4).
+Done = guardian mode hardened + targeted tests pass.
+
+────────────────────────────────────────────────────────────────────────────────
+STEP 4.4 — Final validation and backup  ★ FULL PYTEST RUNS HERE (Phase 4 end) ★
+────────────────────────────────────────────────────────────────────────────────
+
+You are working on Anora — a fully local, trilingual Belgian AI assistant.
+Project root: V:\jarvis\
+Current state: All 4 phases complete. Final validation session.
+
+SESSION OBJECTIVE: Full validation run and release backup.
+
+Tasks (do ALL in this session):
+1. ★ Run FULL pytest (Phase 4 gate + final release gate):
+      python -m pytest tests/ -v --tb=short
+   All tests must pass. Zero skipped. Zero failures.
+   Record the final test count.
+
+2. Manual smoke test — run these commands in order and verify correct output:
+      "hello"                          → greeting response
+      "who's on my network?"           → device list
+      "turn on the kitchen light"      → smart home response
+      "remember my favorite color is blue"  → memory stored
+      "what's my favorite color?"      → memory recalled
+      "my blood pressure is 120/80"    → health logged
+      "what medications do I take?"    → medication list
+      "is this a scam: click here now urgent kbc-verify.be"  → scam alert
+      "I fell"                         → emergency protocol triggered
+      "undo last memory change"        → memory rollback
+
+3. Verify trilingual: repeat 3 of the above in Dutch and 3 in French.
+
+4. Update documentation:
+   - Update HOW-TO-USE-EN.txt: note stabilization phase complete
+   - Update PROJECT-STRUCTURE.txt: reflect any new files added in all phases
+   - Write STABILIZATION-COMPLETE.txt with:
+     * Date completed
+     * Final test count
+     * Summary of what each phase did
+     * Known limitations (if any)
+
+5. Tag the codebase: git tag stabilization-complete (if using git)
+
+6. USB backup on D: — full project backup.
+
+Done = all tests pass + docs updated + backup complete.
+STABILIZATION COMPLETE. Anora is production-ready.
+
+
+================================================================================
+  SUMMARY
+================================================================================
+
+  Phase 2 — Stability    5 steps  (routing + FAISS + tests)          FIRST
+  Phase 1 — Intelligence 5 steps  (confidence + agents + audit)      SECOND
+  Phase 3 — Precision    5 steps  (guardrails + memory + correction)  THIRD
+  Phase 4 — Experience   4 steps  (conversation + proactive + guardian + final) LAST
+
+  TOTAL: 19 steps. 19 Roo sessions. One step per day = 19 days.
+
+  FULL PYTEST RUNS: 4 times total (once per phase, at the final step)
+    Phase 2 end → Step 2.5
+    Phase 1 end → Step 1.5
+    Phase 3 end → Step 3.5
+    Phase 4 end → Step 4.4  (also the final release gate)
+
+  MID-STEP: targeted pytest only (-k "keyword") — fast, scoped to new code.
+
+================================================================================

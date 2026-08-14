@@ -1,0 +1,298 @@
+{
+  "domain": "conversation",
+  "description": "Seed knowledge for the ConversationAgent — context management, history, language switching, repeating.",
+  "entries": [
+    {
+      "id": "conversation_context",
+      "text": "Anora maintains conversation context so you can have natural multi-turn dialogues. If you ask about the weather and then say 'what about tomorrow', Anora understands you mean tomorrow's weather. Context is tracked per session."
+    },
+    {
+      "id": "conversation_history",
+      "text": "Ask 'what did we talk about' or 'conversation history' to see a summary of recent exchanges. Anora tracks the last several turns of dialogue including your questions and its responses."
+    },
+    {
+      "id": "conversation_repeat",
+      "text": "Say 'repeat that', 'say that again', or 'what did you just say' and Anora will repeat its last response. This is useful when you missed something or want to hear the answer again."
+    },
+    {
+      "id": "conversation_language_switching",
+      "text": "Anora supports three languages: English, Dutch (Nederlands), and French (Français). Switch languages by saying 'speak English', 'spreek Nederlands', or 'parle français'. Anora detects and responds in the language you use."
+    },
+    {
+      "id": "conversation_language_detection",
+      "text": "Anora automatically detects which language you are speaking and responds in the same language. If you speak Dutch, Anora replies in Dutch. You can also manually set the language with 'switch to French' or 'change language to English'."
+    },
+    {
+      "id": "conversation_multilingual_mix",
+      "text": "Anora follows a language consistency rule: it never mixes English, Dutch, and French in one response. When input language is detected, the entire response is delivered in that single language."
+    },
+    {
+      "id": "conversation_greeting",
+      "text": "Anora responds to greetings in the appropriate language: 'hello' gets an English response, 'hallo' or 'hey' gets Dutch, and 'bonjour' or 'salut' gets French. Greetings set the language context for the conversation."
+    },
+    {
+      "id": "conversation_turn_tracking",
+      "text": "Each conversation turn consists of a user message and an Anora response. Turns are stored in session memory with timestamps. Past turns provide context for understanding follow-up questions and references."
+    },
+    {
+      "id": "conversation_session_flow",
+      "text": "A conversation session starts when you begin speaking to Anora and maintains context until idle timeout or explicit session end. During a session, Anora remembers topics discussed and can reference earlier parts of the conversation."
+    },
+    {
+      "id": "conversation_clarification",
+      "text": "When Anora does not understand a request, it asks for clarification rather than guessing. Responses include: 'Could you rephrase that?', 'I did not understand, could you say that differently?', or language-appropriate equivalents."
+    },
+    {
+      "id": "conversation_no_history",
+      "text": "When no conversation history exists (start of a new session), Anora responds to 'what did we talk about' with 'We have not had any previous conversations in this session' or the equivalent in the active language."
+    },
+    {
+      "id": "conversation_tone_awareness",
+      "text": "Anora adapts its conversational tone based on user profile settings. Tone options include friendly, professional, and concise. The tone setting affects how responses are worded but not their content or accuracy."
+    },
+    {
+      "id": "conversation_follow_up",
+      "text": "Anora understands follow-up questions: after asking about blood pressure, saying 'is that normal' refers to blood pressure. After discussing weather, 'what about Friday' means Friday's weather. Context carries forward within a session."
+    },
+    {
+      "id": "conversation_pronoun_resolution",
+      "text": "Anora resolves pronouns based on context: if you mentioned 'Jan' and then say 'call him', Anora understands 'him' refers to Jan. If you discussed a task and say 'delete it', Anora knows which task you mean."
+    },
+    {
+      "id": "conversation_topic_switching",
+      "text": "Anora handles topic switches smoothly. You can go from asking about weather to setting a reminder to checking your medications. Each new topic is routed to the appropriate skill while maintaining overall session context."
+    },
+    {
+      "id": "conversation_interruption_handling",
+      "text": "If Anora is speaking and you start talking, voice activity detection can interrupt the response. This is natural — like interrupting someone in conversation. Anora stops its current response and listens to your new input."
+    },
+    {
+      "id": "conversation_error_recovery",
+      "text": "When Anora misunderstands a request, say 'no, I meant...' or 'that is not what I asked'. Anora recognizes correction patterns and re-processes your request. Say 'start over' to clear the current conversation context and begin fresh."
+    },
+    {
+      "id": "conversation_humor_handling",
+      "text": "Anora can engage with light humour and casual conversation. It understands common jokes, idioms, and informal language. In friendly tone mode, Anora may add warmth to responses while maintaining accuracy."
+    },
+    {
+      "id": "conversation_silence_handling",
+      "text": "If there is a long silence during voice interaction, Anora does not repeatedly prompt. It waits patiently. After the configured idle timeout, the session ends quietly. There is no pressure to keep talking."
+    },
+    {
+      "id": "conversation_confirmation_patterns",
+      "text": "Anora recognizes confirmation and denial patterns: 'yes', 'correct', 'that is right', 'ja', 'oui' for confirmation. 'No', 'nee', 'non', 'that is wrong', 'cancel' for denial. These help with multi-step interactions."
+    },
+    {
+      "id": "conversation_emotional_awareness",
+      "text": "Anora recognizes basic emotional cues in conversation. If you express frustration, sadness, or anxiety, Anora adjusts its tone to be more supportive. It does not replace professional support but acknowledges your feelings."
+    },
+    {
+      "id": "conversation_speed_adjustment",
+      "text": "Ask Anora to adjust speaking pace: 'speak slower', 'talk faster', or 'normal speed'. This controls the TTS speech rate. Elderly users often prefer a slower, clearer pace. Speed preference is saved to your profile."
+    },
+    {
+      "id": "conversation_volume_control",
+      "text": "Control Anora's volume: 'speak louder', 'lower your voice', or 'volume up'. Volume adjustments help in noisy environments or for users with hearing difficulties. The setting persists until changed."
+    },
+    {
+      "id": "conversation_multi_command",
+      "text": "Anora handles compound requests: 'turn off the lights and set a timer for 10 minutes' processes both actions. Complex chains like 'add milk to the list, set a reminder for 5pm, and what is the weather' are split and handled sequentially."
+    },
+    {
+      "id": "conversation_acknowledgment",
+      "text": "Anora uses brief acknowledgments for simple commands: 'Done', 'Got it', 'Saved' for quick actions. Longer explanations are reserved for complex queries. This keeps interactions efficient, especially for repeated daily tasks."
+    },
+    {
+      "id": "conversation_smalltalk",
+      "text": "Anora handles small talk naturally: 'how are you', 'what is your name', 'tell me a joke'. These lighten interactions and make the assistant feel approachable. In professional mode, small talk responses are briefer."
+    },
+    {
+      "id": "conversation_dutch_informal",
+      "text": "In Dutch, Anora understands both formal (u) and informal (je/jij) address. It defaults to informal for a friendly feel. Users who prefer formal Dutch can say 'gebruik u alstublieft' and Anora will switch to formal address for that profile."
+    },
+    {
+      "id": "conversation_french_formal",
+      "text": "In French, Anora uses the polite 'vous' form by default. Users who prefer the informal 'tu' form can say 'tu peux me tutoyer'. Anora stores this preference in the user profile and uses it consistently."
+    },
+    {
+      "id": "conversation_dialect_tolerance",
+      "text": "Anora tolerates common Belgian Dutch dialect variations: 'ge' for 'je', 'gij' for 'jij', Limburgish and Antwerp expressions. While it responds in standard Dutch, it understands regional speech patterns from Flemish dialect speakers."
+    },
+    {
+      "id": "conversation_spelling_tolerance",
+      "text": "When processing text input, Anora tolerates minor spelling mistakes, typos, and phonetic spelling. 'Waht is the wether' is understood as 'what is the weather'. This is especially important for elderly users or those with motor difficulties."
+    },
+    {
+      "id": "conversation_partial_commands",
+      "text": "Anora handles incomplete commands gracefully. Saying 'set a timer' without specifying duration prompts 'For how long would you like the timer?'. Partial inputs trigger helpful follow-up questions rather than errors."
+    },
+    {
+      "id": "conversation_last_topic_recall",
+      "text": "Say 'what were we just talking about' or 'go back to the previous topic' and Anora returns to the last discussed subject. This helps when you accidentally switch topics or want to continue a previous discussion."
+    },
+    {
+      "id": "conversation_context_window",
+      "text": "Anora's conversation context window holds the last several turns of dialogue. Very old turns from the same session are summarized to save space. For long sessions, early details may be condensed but key facts are retained."
+    },
+    {
+      "id": "conversation_session_summary",
+      "text": "At the end of a session or when asked, Anora can generate a session summary: key topics discussed, actions taken, reminders set, and facts stored. Say 'summarize this conversation' to get an overview."
+    },
+    {
+      "id": "conversation_multi_user_context",
+      "text": "In multi-user mode, Anora maintains separate conversation contexts per user. When Jan speaks, his context is loaded; when Marie speaks, hers is loaded. Speaker recognition ensures each person gets the right context."
+    },
+    {
+      "id": "conversation_time_references",
+      "text": "Anora understands relative time references: 'tomorrow', 'next Monday', 'in two hours', 'this weekend', 'volgende week' (next week), 'demain' (tomorrow). These are resolved to actual dates and times based on the current moment."
+    },
+    {
+      "id": "conversation_yes_no_questions",
+      "text": "When Anora asks a yes/no question, it expects a clear confirmation or denial. Recognized affirmatives include 'yes', 'yeah', 'sure', 'ja', 'jawel', 'oui', 'bien sûr'. Negatives include 'no', 'nee', 'non', 'nope', 'niet'."
+    },
+    {
+      "id": "conversation_numeric_input",
+      "text": "Anora parses numbers from both speech and text: 'five', 'vijf', 'cinq', '5' are all understood. Large numbers, decimals, and fractions work too: 'one and a half hours', 'anderhalf uur', 'une heure et demie'."
+    },
+    {
+      "id": "conversation_date_parsing",
+      "text": "Dates are parsed in multiple formats: '15 March', 'March 15th', '15/03/2026', '15 maart', '15 mars'. Anora also understands named dates: 'Christmas', 'Kerstmis', 'Noël', 'New Year', 'Nieuwjaar', 'Nouvel An'."
+    },
+    {
+      "id": "conversation_address_parsing",
+      "text": "Anora recognizes Belgian addresses in conversation: 'Kerkstraat 15, 3580 Beringen' or 'Rue de la Loi 16, 1000 Brussels'. Addresses are used for navigation, weather, and location-based features."
+    },
+    {
+      "id": "conversation_phone_number_parsing",
+      "text": "Anora recognizes Belgian phone numbers: mobile (04xx xx xx xx), landline (0xx xx xx xx), and emergency numbers (112, 101, 100). Numbers can be spoken digit-by-digit or as groups: 'zero four seven two, twelve, thirty-four, fifty-six'."
+    },
+    {
+      "id": "conversation_politeness",
+      "text": "Anora responds politely to 'thank you', 'thanks', 'dankjewel', 'bedankt', 'merci', 'merci beaucoup'. It replies with 'You're welcome', 'Graag gedaan', or 'De rien' in the appropriate language. Politeness is always reciprocated."
+    },
+    {
+      "id": "conversation_goodbye",
+      "text": "Ending a conversation with 'goodbye', 'tot ziens', 'au revoir', 'see you later', 'dag', or 'salut' triggers a farewell response. Anora may summarize what was accomplished in the session before saying goodbye."
+    },
+    {
+      "id": "conversation_wake_word_response",
+      "text": "When you say the wake word 'Anora', the system plays a brief acknowledgment tone and begins listening. If nothing follows within the listening timeout, Anora asks 'Yes? How can I help?' in the active language."
+    },
+    {
+      "id": "conversation_ambient_noise",
+      "text": "Anora's speech recognition handles moderate background noise: TV, kitchen sounds, traffic. In very noisy environments, accuracy decreases. Moving closer to the microphone or reducing background noise helps recognition quality."
+    },
+    {
+      "id": "conversation_whispering_detection",
+      "text": "If Anora detects very low volume input (whispering), it may ask you to speak a bit louder. It does not adjust its own volume automatically but tells you it had difficulty hearing: 'I could not hear you clearly, could you speak up?'"
+    },
+    {
+      "id": "conversation_question_chaining",
+      "text": "Anora handles rapid question chains: 'What time is it? And what is the weather? And do I have tasks today?' Each question is processed in order with separate responses, delivered as a combined answer or sequentially."
+    },
+    {
+      "id": "conversation_ellipsis_understanding",
+      "text": "Anora understands elliptical sentences that rely on context: after discussing Paris weather, saying 'and London?' means 'what is the weather in London?'. After listing groceries, 'also eggs' means 'add eggs to the list'."
+    },
+    {
+      "id": "conversation_negation_understanding",
+      "text": "Anora handles negation correctly: 'I do not want to set a timer' is not treated as 'set a timer'. 'Don't remind me about that' cancels the reminder. 'Not tomorrow but Friday' correctly updates the date to Friday."
+    },
+    {
+      "id": "conversation_correction_mid_sentence",
+      "text": "Users can correct themselves mid-sentence: 'Set a timer for five... no, ten minutes'. Anora takes the corrected value (ten minutes). Words like 'actually', 'I mean', 'wait', and 'correction' signal a self-correction."
+    },
+    {
+      "id": "conversation_preference_learning",
+      "text": "Over time, Anora learns conversational preferences: if you always ask for weather in the morning, it may include weather in your daily brief. If you frequently ask about a sport, it may proactively mention scores."
+    },
+    {
+      "id": "conversation_explicit_vs_implicit",
+      "text": "Anora distinguishes explicit commands ('set a timer for 5 minutes') from implicit suggestions ('I should probably set a timer'). Explicit commands are acted on immediately. Implicit statements prompt a confirmation: 'Would you like me to set a timer?'"
+    },
+    {
+      "id": "conversation_response_length",
+      "text": "Anora adjusts response length based on tone setting: concise mode gives one-sentence answers, friendly mode gives conversational responses, professional mode gives structured explanations. You can also say 'keep it short' or 'give me more detail'."
+    },
+    {
+      "id": "conversation_rephrasing",
+      "text": "Ask Anora to explain differently: 'say that in simpler words', 'explain it to me like I am a child', 'can you rephrase that'. Anora reformulates its answer using simpler vocabulary and shorter sentences."
+    },
+    {
+      "id": "conversation_conversation_mode",
+      "text": "Anora has a free conversation mode where you can chat without specific commands. Just talk naturally and Anora responds conversationally. This is great for companionship, practice in another language, or just passing time."
+    },
+    {
+      "id": "conversation_voice_vs_text",
+      "text": "Anora supports both voice and text input. Voice uses speech-to-text transcription; text is typed directly. Responses are delivered via TTS for voice interactions and as text for typed interactions. Both modes share the same context."
+    },
+    {
+      "id": "conversation_active_listening",
+      "text": "Anora uses active listening cues in longer dialogues: 'I see', 'I understand', 'go on'. These acknowledgments appear during pauses to show Anora is engaged and ready for more input, without interrupting your thought."
+    },
+    {
+      "id": "conversation_sensitive_topics",
+      "text": "When conversation touches sensitive topics like grief, loneliness, or health fears, Anora responds with empathy and care. It does not dismiss feelings. It may suggest speaking with a trusted person or professional if appropriate."
+    },
+    {
+      "id": "conversation_storytelling",
+      "text": "Anora can tell short stories, anecdotes, or fun facts when asked: 'tell me something interesting', 'vertel een verhaal', 'raconte-moi une histoire'. Stories are age-appropriate and drawn from general knowledge."
+    },
+    {
+      "id": "conversation_quoting",
+      "text": "When Anora references something you said earlier, it quotes you: 'You mentioned earlier that you like Italian food'. This makes it clear which information is being referenced and helps maintain clear communication."
+    },
+    {
+      "id": "conversation_disambiguation",
+      "text": "When a request is ambiguous, Anora asks: 'Did you mean the city Paris or the person named Paris?', 'Do you want the current temperature or the forecast?'. Disambiguation ensures accurate responses without wrong assumptions."
+    },
+    {
+      "id": "conversation_countdown_feedback",
+      "text": "For time-sensitive operations, Anora provides countdown feedback: 'Timer set for 5 minutes, I will let you know when it is done'. When the timer ends, Anora announces it clearly in the active language."
+    },
+    {
+      "id": "conversation_list_reading",
+      "text": "When reading lists (tasks, groceries, medications), Anora numbers each item and pauses between them for clarity. For long lists, it may ask 'Shall I continue?' after every five items to avoid overwhelming the listener."
+    },
+    {
+      "id": "conversation_contextual_help",
+      "text": "Say 'help' at any point to get context-sensitive guidance. If you are in the middle of setting a reminder, help explains reminder options. If you just started a session, help lists common commands. Help is always in the active language."
+    },
+    {
+      "id": "conversation_language_practice",
+      "text": "Anora can help you practice a second language: 'help me practice French', 'leer me Nederlands'. It speaks in the target language, corrects your pronunciation feedback via text, and explains grammar when asked."
+    },
+    {
+      "id": "conversation_echo_confirmation",
+      "text": "For important actions, Anora echoes back what it understood: 'I will set a reminder for tomorrow at 3pm to call the doctor. Is that correct?' This prevents mistakes from misheard commands before the action is executed."
+    },
+    {
+      "id": "conversation_sarcasm_handling",
+      "text": "Anora has limited sarcasm detection. It tends to take statements literally: 'great, another rainy day' may be interpreted as positive. If misunderstood, just rephrase directly. Anora works best with straightforward language."
+    },
+    {
+      "id": "conversation_name_pronunciation",
+      "text": "Anora uses TTS phoneme hints for Belgian names that are commonly mispronounced. Names like Govaerts, Vandenberghe, or De Smedt are pronounced with Flemish phonetics rather than English defaults."
+    },
+    {
+      "id": "conversation_idiomatic_expressions",
+      "text": "Anora understands common idioms in all three languages: 'it is raining cats and dogs', 'het regent pijpenstelen', 'il pleut des cordes'. Idioms are interpreted by meaning, not literally translated."
+    },
+    {
+      "id": "conversation_turn_taking",
+      "text": "Anora uses voice activity detection to determine when you have finished speaking before it responds. A brief pause signals end of turn. If Anora responds too quickly, you can adjust the pause threshold in settings."
+    },
+    {
+      "id": "conversation_repeat_slower",
+      "text": "Say 'repeat that slower' or 'herhaal dat langzamer' and Anora repeats the last response at a reduced speech rate. This is a one-time adjustment — the next response returns to the normal configured speed."
+    },
+    {
+      "id": "conversation_memory_during_chat",
+      "text": "During conversation, Anora may automatically store important facts you mention — like a new allergy, a changed phone number, or a family event. It confirms: 'I have noted that your daughter's wedding is in June'. You can say 'don't remember that' to prevent storage."
+    },
+    {
+      "id": "conversation_reading_back",
+      "text": "Ask Anora to read back information: 'read my grocery list', 'read my last note', 'what does my reminder say'. Anora reads stored content aloud with clear pacing, useful when your hands are busy or you cannot look at a screen."
+    }
+  ]
+}

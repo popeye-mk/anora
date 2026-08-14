@@ -1,0 +1,298 @@
+{
+  "domain": "health",
+  "description": "Seed knowledge for the HealthAgent — vitals, blood pressure, weight tracking, appointments, wellbeing.",
+  "entries": [
+    {
+      "id": "health_bp_basics",
+      "text": "Blood pressure is measured in millimetres of mercury (mmHg) and given as two numbers: systolic (top) over diastolic (bottom). A normal reading is around 120/80 mmHg. Readings above 140/90 are considered high blood pressure (hypertension). Readings below 90/60 may indicate low blood pressure (hypotension)."
+    },
+    {
+      "id": "health_bp_logging",
+      "text": "Anora can log your blood pressure readings. Say 'my blood pressure is 130/85' or '130 over 85' and it will be stored with a timestamp. You can review trends with 'what is my blood pressure trend' to see if your readings are rising, stable, or falling."
+    },
+    {
+      "id": "health_weight_tracking",
+      "text": "Anora tracks your weight over time. Say 'I weigh 78 kilos' or 'my weight is 172 pounds' to log a reading. Ask 'how is my weight trend' to see your recent history with average, minimum, maximum, and direction (rising, stable, or falling)."
+    },
+    {
+      "id": "health_heart_rate",
+      "text": "Heart rate (pulse) is measured in beats per minute (bpm). A normal resting heart rate for adults is 60 to 100 bpm. Athletes may have lower resting rates. Anora can log heart rate readings: say 'my heart rate is 72 bpm'."
+    },
+    {
+      "id": "health_temperature",
+      "text": "Normal body temperature is approximately 36.5 to 37.5 degrees Celsius (97.7 to 99.5 Fahrenheit). A temperature above 38°C (100.4°F) is generally considered a fever. Anora can log temperature readings: say 'my temperature is 37.5'."
+    },
+    {
+      "id": "health_glucose",
+      "text": "Blood glucose (blood sugar) is typically measured in mg/dL or mmol/L. Normal fasting glucose is 70 to 100 mg/dL. Levels above 126 mg/dL may indicate diabetes. Anora can log glucose readings: say 'my glucose is 95 mg/dL'."
+    },
+    {
+      "id": "health_vitals_types",
+      "text": "Anora supports five vital sign types: blood pressure (systolic/diastolic in mmHg), weight (kilograms or pounds), heart rate (beats per minute), body temperature (Celsius or Fahrenheit), and blood glucose (mg/dL or mmol/L). Each can be logged by speaking naturally."
+    },
+    {
+      "id": "health_trend_analysis",
+      "text": "Anora analyses vital sign trends over a configurable window (default 30 days). The trend report includes direction (rising, stable, or falling), average value, minimum, maximum, percentage change, and health warnings when thresholds are exceeded."
+    },
+    {
+      "id": "health_warnings",
+      "text": "Anora issues health warnings when vitals exceed safe thresholds: blood pressure above 140/90 or below 90/60, heart rate above 100 or below 50, body temperature above 38.5°C or below 35°C, and glucose above 180 mg/dL. These are informational alerts, not medical advice."
+    },
+    {
+      "id": "health_appointments",
+      "text": "Anora manages health appointments. Say 'doctor appointment on March 15, bring blood test results' to add one. Ask 'when is my next appointment' to see upcoming visits. Preparation notes are stored and reminded the day before and the morning of the appointment."
+    },
+    {
+      "id": "health_break_reminders",
+      "text": "Anora can set break reminders to encourage healthy habits. Say 'remind me to take breaks every 2 hours' and Anora will use the timer system to create recurring reminders for stretching, hydration, or rest."
+    },
+    {
+      "id": "health_not_medical_advice",
+      "text": "Anora tracks health data and identifies trends but does not provide medical advice. Vital sign readings and trend analyses are for personal tracking only. Always consult a healthcare professional for medical decisions."
+    },
+    {
+      "id": "health_history_review",
+      "text": "You can review your vital sign history by asking 'what is my blood pressure history' or 'show my weight this month'. Anora retrieves entries from the last 30 days by default and presents statistics including average, trend direction, and any warnings."
+    },
+    {
+      "id": "health_natural_language",
+      "text": "Anora understands natural language for vitals: '130 over 85' or '130/85' for blood pressure, '78 kilos' or '78 kg' for weight, '72 bpm' for heart rate, '37.5 degrees' for temperature, and '120 mg/dl' for glucose."
+    },
+    {
+      "id": "health_bmi_calculation",
+      "text": "Body Mass Index (BMI) is calculated as weight in kg divided by height in meters squared. Normal range is 18.5 to 24.9. BMI 25-29.9 is overweight, 30+ is obese, below 18.5 is underweight. Anora can calculate your BMI if you provide height and weight."
+    },
+    {
+      "id": "health_cholesterol_basics",
+      "text": "Total cholesterol below 200 mg/dL is desirable. LDL (bad cholesterol) should be below 100 mg/dL. HDL (good cholesterol) should be above 60 mg/dL. Triglycerides should be below 150 mg/dL. Log cholesterol results with 'my cholesterol is 185'."
+    },
+    {
+      "id": "health_sleep_importance",
+      "text": "Adults need 7-9 hours of sleep per night. Poor sleep increases risk of heart disease, obesity, and cognitive decline. Track sleep with 'I slept 7 hours' or 'I went to bed at 11pm and woke at 6am'. Anora logs sleep duration and quality."
+    },
+    {
+      "id": "health_hydration_guidelines",
+      "text": "Adults should drink approximately 2 litres (8 glasses) of water daily. Needs increase with exercise, hot weather, and certain medications. Dehydration symptoms include headache, fatigue, dark urine, and dizziness."
+    },
+    {
+      "id": "health_exercise_recommendations",
+      "text": "Adults should aim for 150 minutes of moderate aerobic activity or 75 minutes of vigorous activity per week, plus muscle-strengthening activities on 2 or more days. Walking, cycling, and swimming are good moderate activities."
+    },
+    {
+      "id": "health_stress_management",
+      "text": "Common stress management techniques include deep breathing exercises, progressive muscle relaxation, regular physical activity, adequate sleep, and social connection. Chronic stress affects blood pressure, immunity, and mental health."
+    },
+    {
+      "id": "health_vaccination_tracking",
+      "text": "Track vaccinations by saying 'I got my flu shot today' or 'I had my COVID booster on March 1'. Anora stores vaccination dates and can remind you when boosters are due. Common vaccines: flu (yearly), COVID, tetanus (every 10 years)."
+    },
+    {
+      "id": "health_allergy_tracking",
+      "text": "Store allergies with 'I am allergic to peanuts' or 'I have a penicillin allergy'. Anora keeps a list of known allergies accessible anytime. This information is critical during emergencies and medical appointments."
+    },
+    {
+      "id": "health_mental_health_basics",
+      "text": "Mental health is as important as physical health. Warning signs include persistent sadness, loss of interest, sleep changes, and withdrawal from activities. Belgian mental health crisis line: 1813. Anora can track mood if you share how you are feeling."
+    },
+    {
+      "id": "health_diabetes_management",
+      "text": "Type 2 diabetes management involves blood glucose monitoring, medication adherence, healthy eating, and regular exercise. Normal fasting glucose is 70-100 mg/dL. HbA1c below 7% is the typical target. Log glucose readings with Anora for trend tracking."
+    },
+    {
+      "id": "health_blood_pressure_tips",
+      "text": "To lower blood pressure: reduce salt intake to under 6g per day, eat more fruits and vegetables, exercise regularly, maintain healthy weight, limit alcohol, manage stress, and take prescribed medication consistently."
+    },
+    {
+      "id": "health_medication_side_effects",
+      "text": "Common medication side effects include nausea, dizziness, drowsiness, and dry mouth. Tell Anora about side effects with 'the new medication makes me dizzy'. Tracking helps doctors adjust prescriptions during appointments."
+    },
+    {
+      "id": "health_eye_health",
+      "text": "Adults should have eye exams every 2 years, yearly after age 60 or if diabetic. Blue light from screens can cause eye strain. The 20-20-20 rule: every 20 minutes, look at something 20 feet away for 20 seconds."
+    },
+    {
+      "id": "health_dental_health",
+      "text": "Brush teeth twice daily for 2 minutes, floss once daily. Visit the dentist every 6 months for check-ups. In Belgium, annual dental check-ups are partially covered by mutualiteit/mutuelle. Track appointments with Anora."
+    },
+    {
+      "id": "health_posture_ergonomics",
+      "text": "Good posture reduces back and neck pain. When sitting: feet flat on floor, back supported, screen at eye level. Take movement breaks every 30-60 minutes. Anora can set posture reminder timers throughout the workday."
+    },
+    {
+      "id": "health_belgian_mutualiteit",
+      "text": "Belgian mutualiteiten (health insurance funds) reimburse part of medical costs. Major funds: CM/MC, Solidaris, Liberale Mutualiteit, Neutraal Ziekenfonds. Joining one is mandatory. They cover doctor visits, hospital stays, medications, and physiotherapy."
+    },
+    {
+      "id": "health_doctor_visit_cost",
+      "text": "Belgian GP consultation costs around 30 EUR. The mutualiteit reimburses about 25 EUR, leaving a remgeld (co-payment) of about 4-6 EUR. Patients with verhoogde tegemoetkoming (increased reimbursement) pay less. Specialists cost more with higher co-payments."
+    },
+    {
+      "id": "health_globaal_medisch_dossier",
+      "text": "A Globaal Medisch Dossier (GMD) with your GP gives you better reimbursement on visits and ensures one doctor coordinates your care. The GMD is free to open. Your GP keeps your complete medical history, improving continuity of care."
+    },
+    {
+      "id": "health_maximumfactuur",
+      "text": "The Belgian maximumfactuur (MAF) caps annual out-of-pocket medical expenses based on household income. Once you reach the ceiling, further medical costs are fully reimbursed. The ceiling ranges from 250 to 1800 EUR depending on income category."
+    },
+    {
+      "id": "health_hospital_admission",
+      "text": "Belgian hospital stays: choose between a shared room (lowest cost), two-person room, or private room (highest cost, supplement fees). Mutualiteit covers the base cost. Ask about estimated costs before admission. Hospital insurance (hospitalisatieverzekering) covers supplements."
+    },
+    {
+      "id": "health_prescription_cost",
+      "text": "Belgian medication costs depend on category: A (vital, fully reimbursed), B (important, small co-pay), C (comfort, higher co-pay), D (not reimbursed). Generic medications cost less than brand-name equivalents. Ask the pharmacist about alternatives."
+    },
+    {
+      "id": "health_physiotherapy_belgium",
+      "text": "Physiotherapy (kinesitherapie) in Belgium requires a doctor's prescription. Mutualiteiten reimburse a set number of sessions per year (varies by condition). Common conditions: back pain, post-surgery rehab, sports injuries, respiratory therapy, and fall prevention."
+    },
+    {
+      "id": "health_belgian_emergency_room",
+      "text": "Belgian emergency rooms (spoeddienst/urgences) treat life-threatening situations. For non-emergencies, use the GP on call (huisarts van wacht) by calling 1733. Emergency room visits without referral incur a 19.50 EUR supplement to discourage unnecessary use."
+    },
+    {
+      "id": "health_huisarts_van_wacht",
+      "text": "Outside GP office hours in Belgium, call 1733 to reach the duty GP (huisarts van wacht/médecin de garde). Available evenings, weekends, and holidays. The duty GP handles urgent non-emergency medical needs. Costs are similar to regular GP visits."
+    },
+    {
+      "id": "health_oxygen_saturation",
+      "text": "Blood oxygen saturation (SpO2) measures how much oxygen your blood carries. Normal is 95-100%. Below 92% is concerning and requires medical attention. Pulse oximeters clip on a finger for quick measurement. Say 'my oxygen is 97 percent' to log it."
+    },
+    {
+      "id": "health_iron_deficiency",
+      "text": "Iron deficiency causes fatigue, pale skin, dizziness, brittle nails, and cold extremities. Common in women, elderly, and vegetarians. Blood tests confirm it. Treatment: iron-rich foods (red meat, spinach, lentils) and iron supplements if prescribed."
+    },
+    {
+      "id": "health_vitamin_d_deficiency",
+      "text": "Vitamin D deficiency is common in Belgium due to limited sunlight from October to March. Symptoms: fatigue, bone pain, muscle weakness. Adults need 600-800 IU daily. Sources: sunlight, fatty fish, fortified foods, and supplements."
+    },
+    {
+      "id": "health_thyroid_basics",
+      "text": "The thyroid regulates metabolism. Hypothyroidism (underactive): fatigue, weight gain, cold sensitivity, dry skin. Hyperthyroidism (overactive): weight loss, rapid heartbeat, anxiety, heat sensitivity. Diagnosed by blood test (TSH, T3, T4). Treatable with medication."
+    },
+    {
+      "id": "health_kidney_health",
+      "text": "Kidney health indicators: creatinine and eGFR in blood tests. Drink adequate water, control blood pressure and blood sugar, limit salt and processed foods. Early kidney disease has no symptoms. Regular check-ups detect problems early, especially for diabetics."
+    },
+    {
+      "id": "health_liver_health",
+      "text": "Liver health: limit alcohol, maintain healthy weight, avoid unnecessary medications, get hepatitis vaccinations. Blood tests (ALT, AST, GGT) check liver function. Fatty liver disease is increasingly common due to diet and obesity."
+    },
+    {
+      "id": "health_uric_acid_gout",
+      "text": "High uric acid can cause gout — painful joint inflammation, often in the big toe. Triggers: red meat, shellfish, alcohol (especially beer), sugary drinks. Treatment: medication, diet changes, adequate hydration. Normal uric acid: 3.5-7.2 mg/dL."
+    },
+    {
+      "id": "health_migraine_management",
+      "text": "Migraine management: identify triggers (stress, certain foods, weather changes, poor sleep), keep a headache diary, take medication early during an attack, rest in a dark quiet room. Preventive medications exist for frequent migraines. Track headaches with Anora."
+    },
+    {
+      "id": "health_back_pain_prevention",
+      "text": "Back pain prevention: maintain good posture, strengthen core muscles, lift with your legs not your back, sleep on a supportive mattress, take movement breaks during desk work, maintain healthy weight. Most back pain resolves within 6 weeks."
+    },
+    {
+      "id": "health_skin_cancer_checks",
+      "text": "Check skin regularly for changes: the ABCDE rule for moles — Asymmetry, Border irregularity, Colour variation, Diameter over 6mm, and Evolution (change over time). Belgium has high melanoma rates. Annual dermatologist checks recommended for fair skin."
+    },
+    {
+      "id": "health_colon_screening",
+      "text": "Colon cancer screening is recommended from age 50 in Belgium. A faecal immunochemical test (FIT) checks for hidden blood. If positive, a colonoscopy follows. Early detection dramatically improves outcomes. Flemish screening programme sends invitations by mail."
+    },
+    {
+      "id": "health_breast_screening",
+      "text": "Mammography screening for breast cancer is offered free to women aged 50-69 in Belgium every 2 years. Contact your mutualiteit for appointments. Report any breast changes (lumps, dimpling, discharge) to your doctor immediately."
+    },
+    {
+      "id": "health_prostate_health",
+      "text": "Prostate issues are common in men over 50. Symptoms: frequent urination, weak stream, difficulty starting. PSA blood test screens for prostate cancer, but discuss with your doctor as it can give false positives. Annual check-ups recommended after 50."
+    },
+    {
+      "id": "health_smoking_cessation",
+      "text": "Quitting smoking: benefits start within 20 minutes (heart rate drops). After 1 year, heart disease risk halves. Aids: nicotine patches/gum, medication (Champix, Zyban), Tabakstop coaching (free in Belgium, 0800 111 00). Belgian mutualiteiten reimburse cessation aids."
+    },
+    {
+      "id": "health_alcohol_guidelines",
+      "text": "Belgian health guidelines recommend maximum 10 standard drinks per week with at least 2 alcohol-free days. One standard drink: 250ml beer, 100ml wine, or 35ml spirits. Excessive drinking damages liver, brain, heart, and increases cancer risk."
+    },
+    {
+      "id": "health_food_allergies",
+      "text": "Common food allergies: peanuts, tree nuts, milk, eggs, wheat, soy, fish, shellfish. Symptoms range from mild (hives, tingling) to severe anaphylaxis. Always carry an EpiPen if prescribed. In Belgium, allergens must be declared on food labels and in restaurants."
+    },
+    {
+      "id": "health_celiac_disease",
+      "text": "Celiac disease is an autoimmune reaction to gluten (found in wheat, barley, rye). Symptoms: bloating, diarrhea, fatigue, weight loss. Diagnosed by blood test and intestinal biopsy. Treatment: strict lifelong gluten-free diet. Gluten-free options are widely available in Belgium."
+    },
+    {
+      "id": "health_lactose_intolerance",
+      "text": "Lactose intolerance means difficulty digesting milk sugar. Symptoms: bloating, gas, cramps, diarrhea after dairy. Solutions: lactose-free milk products, lactase enzyme tablets before eating dairy, or plant-based alternatives. Severity varies per person."
+    },
+    {
+      "id": "health_heart_attack_signs",
+      "text": "Heart attack warning signs: chest pressure or squeezing, pain spreading to arm, jaw, neck, or back, shortness of breath, cold sweat, nausea. Women may have subtler symptoms like fatigue and back pain. Call 112 immediately. Chew an aspirin if not allergic."
+    },
+    {
+      "id": "health_stroke_signs_fast",
+      "text": "Recognize stroke with FAST: Face drooping, Arm weakness, Speech difficulty, Time to call 112. Every minute counts — treatment within 4.5 hours dramatically improves outcomes. Do not drive yourself. Stay calm and note when symptoms started."
+    },
+    {
+      "id": "health_asthma_management",
+      "text": "Asthma management: use controller inhaler daily as prescribed, keep reliever inhaler for attacks, avoid triggers (dust, pollen, smoke, cold air), monitor peak flow, have an action plan for flare-ups. Annual flu vaccination recommended for asthmatics."
+    },
+    {
+      "id": "health_seasonal_allergies",
+      "text": "Hay fever (hooikoorts) affects many in Belgium from February to September. Symptoms: sneezing, runny nose, itchy eyes. Management: antihistamines, nasal steroid sprays, avoid peak pollen times (morning), keep windows closed. Check pollen forecast at airallergy.be."
+    },
+    {
+      "id": "health_sleep_apnea",
+      "text": "Sleep apnea causes breathing pauses during sleep. Signs: loud snoring, gasping awake, morning headaches, excessive daytime sleepiness. Diagnosis by sleep study. Treatment: CPAP machine, weight loss, positional therapy. Untreated apnea increases heart disease risk."
+    },
+    {
+      "id": "health_healthy_eating_plate",
+      "text": "Healthy eating guide: half your plate should be vegetables and fruits, one quarter whole grains, one quarter protein (meat, fish, legumes, eggs). Drink water primarily. Limit processed foods, sugar, salt, and saturated fats. Belgium's food pyramid was updated in 2017."
+    },
+    {
+      "id": "health_omega3_benefits",
+      "text": "Omega-3 fatty acids support heart and brain health. Sources: fatty fish (salmon, mackerel, herring), walnuts, flaxseed, chia seeds. Recommendation: eat fatty fish at least twice per week. Fish oil supplements are an alternative but discuss with your doctor."
+    },
+    {
+      "id": "health_probiotics_gut",
+      "text": "Gut health affects overall wellbeing. Probiotics (good bacteria) are found in yoghurt, kefir, sauerkraut, and kimchi. Prebiotics (fibre that feeds good bacteria) come from garlic, onions, bananas, and whole grains. A diverse diet supports a healthy microbiome."
+    },
+    {
+      "id": "health_dehydration_signs",
+      "text": "Dehydration signs: dark yellow urine, dry mouth, headache, dizziness, fatigue, reduced urination. Elderly are at higher risk because thirst sensation decreases with age. Aim for 6-8 glasses of water daily, more in hot weather or during exercise."
+    },
+    {
+      "id": "health_repetitive_strain",
+      "text": "Repetitive strain injury (RSI) affects hands, wrists, and arms from repetitive movements like typing. Prevention: ergonomic keyboard and mouse, regular breaks, stretching exercises, proper desk setup. Early treatment prevents chronic pain."
+    },
+    {
+      "id": "health_osteoarthritis",
+      "text": "Osteoarthritis is wear-and-tear joint damage, common in knees, hips, and hands after 50. Symptoms: pain, stiffness, reduced flexibility. Management: exercise (strengthens supporting muscles), weight control, pain medication, joint replacement for severe cases."
+    },
+    {
+      "id": "health_vertigo_balance",
+      "text": "Vertigo causes a spinning sensation. Common causes: BPPV (inner ear crystals), vestibular neuritis, Meniere's disease. Diagnosis by a doctor. Treatment depends on cause: repositioning manoeuvres for BPPV, medication, vestibular rehabilitation exercises."
+    },
+    {
+      "id": "health_tinnitus",
+      "text": "Tinnitus is ringing, buzzing, or hissing in the ears. Causes: noise exposure, age-related hearing loss, earwax, stress. No cure but management includes sound therapy, hearing aids, cognitive behavioural therapy, and avoiding loud noise. Protect ears at concerts."
+    },
+    {
+      "id": "health_mental_health_support_be",
+      "text": "Belgian mental health support: huisarts (GP) as first contact, psycholoog (terugbetaald via mutualiteit since 2022 for up to 20 sessions), CAW (social-emotional support), CGG (centrum geestelijke gezondheidszorg), and crisis line 1813."
+    },
+    {
+      "id": "health_burnout_prevention",
+      "text": "Burnout prevention: set boundaries between work and personal time, prioritize sleep, exercise regularly, delegate tasks, take vacations, seek help early. Belgium has a high burnout rate. Long-term sick leave for burnout is covered by mutualiteit after 1 month."
+    },
+    {
+      "id": "health_anxiety_coping",
+      "text": "Anxiety coping techniques: deep breathing (4-7-8 method), grounding exercises (5-4-3-2-1 senses), progressive muscle relaxation, regular exercise, limiting caffeine, and seeking professional help if anxiety interferes with daily life."
+    },
+    {
+      "id": "health_wound_healing_nutrition",
+      "text": "Nutrition for wound healing: protein (meat, fish, eggs, legumes), vitamin C (citrus, peppers, broccoli), zinc (meat, seeds, nuts), iron (red meat, spinach). Good nutrition speeds recovery after surgery or injury. Stay hydrated."
+    }
+  ]
+}

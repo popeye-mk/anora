@@ -1,0 +1,286 @@
+{
+  "domain": "network",
+  "description": "Seed knowledge for the NetworkAgent — device scanning, DNS blocking, threat detection, network monitoring.",
+  "entries": [
+    {
+      "id": "network_device_scanning",
+      "text": "Anora can scan your local network to discover connected devices. Say 'what devices are on my network' or 'show network devices' to see a list of all devices with their IP addresses, MAC addresses, and hostnames. Scans use ARP discovery on the local subnet."
+    },
+    {
+      "id": "network_new_devices",
+      "text": "Anora identifies new devices that appear on your network by comparing current scan results against a known device baseline. Say 'identify new devices' or 'any new devices on my network' to see devices that were not previously seen."
+    },
+    {
+      "id": "network_dns_blocking",
+      "text": "Anora integrates with Pi-hole or AdGuard Home for DNS-level domain blocking. Say 'block facebook.com' or 'block tiktok.com on the DNS' to add a domain to the blocklist. This prevents all devices on your network from accessing the blocked domain."
+    },
+    {
+      "id": "network_dns_stats",
+      "text": "Anora can show DNS query statistics from your Pi-hole or AdGuard Home instance. Say 'show DNS statistics' or 'DNS stats' to see total queries, blocked queries, top queried domains, and blocking percentage for today."
+    },
+    {
+      "id": "network_threat_detection",
+      "text": "Anora monitors network connections for suspicious activity. Say 'check for suspicious connections' or 'network threat check' to scan for unusual outbound connections, connections to known malicious IPs, and unexpected open ports on local devices."
+    },
+    {
+      "id": "network_unblock_domain",
+      "text": "Remove a domain from the DNS blocklist by saying 'unblock facebook.com' or 'remove facebook.com from DNS block'. This restores access to the domain for all devices on the network."
+    },
+    {
+      "id": "network_speed_test",
+      "text": "Anora can run a network speed test to check your internet connection performance. Say 'run a speed test' or 'how fast is my internet' to measure download speed, upload speed, and ping latency."
+    },
+    {
+      "id": "network_connectivity",
+      "text": "Anora monitors internet connectivity continuously. If the connection drops, Anora announces 'Internet connection lost' and switches to offline mode. When connectivity returns, Anora announces 'Internet connection restored' and re-enables online features."
+    },
+    {
+      "id": "network_pihole_integration",
+      "text": "Anora connects to Pi-hole or AdGuard Home via their REST APIs for DNS management. Configuration requires the Pi-hole URL and API key stored in secrets.json. Features include blocking, unblocking, statistics, and query log access."
+    },
+    {
+      "id": "network_security_audit",
+      "text": "The network security audit checks for: devices with open management ports, connections to known malicious IP ranges, unexpected DNS queries, devices communicating on unusual ports, and unencrypted traffic patterns. Results are logged in the security audit trail."
+    },
+    {
+      "id": "network_device_naming",
+      "text": "Anora lets you assign friendly names to network devices. Say 'name device 192.168.1.45 as Jan's laptop' so future reports show recognizable names instead of IP addresses. Named devices are stored locally."
+    },
+    {
+      "id": "network_local_only",
+      "text": "All network scanning and monitoring is performed locally on your network. No device information, DNS logs, or network topology data is sent to external servers. Anora processes everything on your hardware for complete privacy."
+    },
+    {
+      "id": "network_wifi_channels",
+      "text": "WiFi interference causes slow connections. 2.4 GHz has more range but fewer non-overlapping channels (1, 6, 11). 5 GHz is faster with more channels but shorter range. If WiFi is slow, try changing the router channel to avoid congestion from neighbours."
+    },
+    {
+      "id": "network_bandwidth_monitoring",
+      "text": "Anora can monitor bandwidth usage per device if the router supports SNMP or if traffic data flows through a monitored gateway. Identify devices consuming excessive bandwidth with 'which device is using the most bandwidth'."
+    },
+    {
+      "id": "network_port_forwarding",
+      "text": "Port forwarding directs incoming internet traffic to a specific device on your local network. Needed for hosting game servers, remote access, or smart home external access. Anora can check for open ports but router configuration is done via the router admin page."
+    },
+    {
+      "id": "network_dns_explained",
+      "text": "DNS (Domain Name System) translates domain names (like google.com) to IP addresses. Your router or Pi-hole acts as DNS resolver. Blocking a domain at DNS level prevents all devices from reaching it — more effective than browser-only blocking."
+    },
+    {
+      "id": "network_ip_address_basics",
+      "text": "Your local IP (like 192.168.1.x) identifies devices on your home network. Your public IP identifies your household on the internet. Anora scans local IPs. Say 'what is my IP address' to see both local and public addresses."
+    },
+    {
+      "id": "network_parental_controls",
+      "text": "Anora supports parental controls via DNS blocking: block inappropriate domains, social media during homework hours, or gaming sites at bedtime. Say 'block TikTok' or 'enable kids mode'. Schedules can restrict access to specific time windows."
+    },
+    {
+      "id": "network_vpn_status",
+      "text": "Check VPN status with 'is my VPN on' or 'am I connected to the VPN'. Anora detects active VPN connections by checking network interfaces. VPNs encrypt traffic but may slow down connection speed."
+    },
+    {
+      "id": "network_router_security",
+      "text": "Router security best practices: change default admin password, use WPA3 or WPA2 encryption, update firmware regularly, disable WPS (WiFi Protected Setup), hide SSID if desired, and enable the firewall. These prevent unauthorized access to your network."
+    },
+    {
+      "id": "network_mesh_wifi",
+      "text": "Mesh WiFi systems (like TP-Link Deco, Google Nest WiFi, or ASUS ZenWiFi) use multiple access points for whole-home coverage. They eliminate dead zones and automatically route devices to the strongest signal. Anora sees mesh nodes as separate devices on the network."
+    },
+    {
+      "id": "network_ethernet_vs_wifi",
+      "text": "Ethernet (wired) connections are faster and more reliable than WiFi. Use Ethernet for desktop computers, smart TVs, and game consoles when possible. WiFi is convenient for mobile devices. Cat6 cables support gigabit speeds over 100 metres."
+    },
+    {
+      "id": "network_iot_segmentation",
+      "text": "Security best practice: put IoT devices (smart plugs, cameras, sensors) on a separate VLAN or guest network. This prevents a compromised smart device from accessing your computers and personal data. Many modern routers support network segmentation."
+    },
+    {
+      "id": "network_latency_troubleshooting",
+      "text": "High latency (ping) causes lag in video calls and gaming. Common causes: WiFi interference, too many devices on one access point, ISP congestion, or distant servers. Test with 'run a speed test'. Latency under 20ms is excellent, under 50ms is good."
+    },
+    {
+      "id": "network_belgian_isp_info",
+      "text": "Major Belgian ISPs: Proximus (largest, fibre rollout), Telenet (cable, Flanders), VOO (cable, Wallonia), Orange Belgium (mobile-first), and Scarlet (budget). Typical home speeds range from 100 Mbps to 1 Gbps depending on technology and plan."
+    },
+    {
+      "id": "network_wake_on_lan",
+      "text": "Wake-on-LAN (WoL) lets Anora turn on computers remotely by sending a magic packet to the device's MAC address. Say 'wake up my desktop' to send a WoL packet. The target computer must have WoL enabled in BIOS and network settings."
+    },
+    {
+      "id": "network_dhcp_explained",
+      "text": "DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses to devices when they connect to your network. Your router runs the DHCP server. Devices can also use static IPs for consistent addressing — useful for servers and smart home hubs."
+    },
+    {
+      "id": "network_mac_address_explained",
+      "text": "A MAC address is a unique hardware identifier for every network device, like a fingerprint. Anora uses MAC addresses to track devices across scans even if their IP changes. Format: six groups of two hex digits (e.g., AA:BB:CC:DD:EE:FF)."
+    },
+    {
+      "id": "network_subnet_explained",
+      "text": "A subnet defines the range of IP addresses on your local network. Most home networks use 192.168.1.0/24 (addresses 192.168.1.1 to 192.168.1.254). Anora scans within your configured subnet to discover devices."
+    },
+    {
+      "id": "network_device_count",
+      "text": "Ask 'how many devices are on my network' to get a quick count. Anora reports the total number of active devices found in the last scan. Compare against your expected count to spot unauthorized devices."
+    },
+    {
+      "id": "network_device_offline",
+      "text": "Anora can detect when a known device goes offline. Say 'is my NAS online' or 'check if the printer is connected' and Anora pings the device to verify its status. Useful for monitoring servers and critical devices."
+    },
+    {
+      "id": "network_scan_schedule",
+      "text": "Anora can run network scans on a schedule: hourly, daily, or on demand. Scheduled scans help detect new or unauthorized devices automatically. Configure scan frequency in the network settings or say 'scan my network every hour'."
+    },
+    {
+      "id": "network_open_ports",
+      "text": "Open ports on a device indicate running services. Common ports: 80 (HTTP), 443 (HTTPS), 22 (SSH), 3389 (RDP). Unexpected open ports may indicate vulnerabilities. Say 'scan ports on 192.168.1.50' to check a specific device."
+    },
+    {
+      "id": "network_firewall_basics",
+      "text": "A firewall controls incoming and outgoing network traffic based on rules. Your router has a built-in firewall. Anora can check if specific ports are accessible from outside your network. Keep the firewall enabled for security."
+    },
+    {
+      "id": "network_dns_over_https",
+      "text": "DNS over HTTPS (DoH) encrypts DNS queries to prevent snooping. Some browsers enable DoH by default. If using Pi-hole, DoH may bypass local DNS blocking. Configure browsers to use the local DNS server for Pi-hole blocking to work."
+    },
+    {
+      "id": "network_guest_network",
+      "text": "A guest network provides internet access to visitors without exposing your main network devices. Guests cannot see your computers, NAS, or smart home devices. Most modern routers support guest networks — enable one for visitors."
+    },
+    {
+      "id": "network_upnp_risks",
+      "text": "UPnP (Universal Plug and Play) lets devices automatically open ports on your router. While convenient, it is a security risk — malware can use UPnP to expose services. Consider disabling UPnP on your router and configuring port forwarding manually."
+    },
+    {
+      "id": "network_network_map",
+      "text": "Ask 'show me a network map' or 'network overview' to see all discovered devices organized by type: computers, phones, smart home devices, and unknown. The map helps visualize what is connected and identify unfamiliar devices."
+    },
+    {
+      "id": "network_connection_type",
+      "text": "Anora can identify how devices connect: wired (Ethernet) or wireless (WiFi). This helps troubleshoot performance — a device expected to be wired but connecting via WiFi may have a cable issue."
+    },
+    {
+      "id": "network_blocked_domains_list",
+      "text": "Say 'show blocked domains' or 'list DNS blocks' to see all domains currently blocked via Pi-hole or AdGuard Home. The list shows each blocked domain and when it was added. Useful for reviewing and cleaning up old blocks."
+    },
+    {
+      "id": "network_dns_query_log",
+      "text": "Anora can show recent DNS queries: 'show DNS query log' or 'what domains were queried today'. This reveals which websites devices on your network are visiting. Useful for parental monitoring or detecting suspicious activity."
+    },
+    {
+      "id": "network_bandwidth_throttling",
+      "text": "Some routers support QoS (Quality of Service) to prioritize traffic. Video calls and gaming can be prioritized over downloads. Anora can explain QoS settings but router configuration is done via the router admin page."
+    },
+    {
+      "id": "network_ipv6_basics",
+      "text": "IPv6 is the newer internet protocol with longer addresses (e.g., 2001:0db8::1). Most Belgian ISPs support IPv6 alongside IPv4. Anora scans IPv4 addresses by default. IPv6 devices may not appear in standard ARP scans."
+    },
+    {
+      "id": "network_ping_test",
+      "text": "Say 'ping google.com' or 'ping 192.168.1.1' to test connectivity to a specific host. Anora reports the response time in milliseconds. No response means the host is unreachable or blocking ping requests."
+    },
+    {
+      "id": "network_traceroute",
+      "text": "A traceroute shows the path your data takes to reach a destination. Say 'traceroute to google.com' to see each hop between your network and the target. Useful for diagnosing where slowdowns or failures occur in the network path."
+    },
+    {
+      "id": "network_wifi_password",
+      "text": "Anora does not store or reveal WiFi passwords for security. To find your WiFi password, check the sticker on your router or access the router admin page. Anora can tell you the router admin IP (usually 192.168.1.1 or 192.168.0.1)."
+    },
+    {
+      "id": "network_smart_home_devices",
+      "text": "Smart home devices (Philips Hue, TP-Link, Shelly) appear on network scans. Anora can identify known smart home device manufacturers from their MAC address prefix. This helps distinguish smart plugs from unknown devices."
+    },
+    {
+      "id": "network_nas_monitoring",
+      "text": "If you have a NAS (Network Attached Storage) like Synology or QNAP, Anora can monitor its online status by pinging its IP. Say 'is my NAS online' or 'check the NAS'. Advanced monitoring requires the NAS API credentials."
+    },
+    {
+      "id": "network_printer_status",
+      "text": "Check if your network printer is available: 'is the printer online' or 'can I print'. Anora pings the printer's IP address to verify connectivity. If the printer is offline, Anora suggests checking power and WiFi connection."
+    },
+    {
+      "id": "network_security_camera_check",
+      "text": "Anora can verify that security cameras are online by checking their network presence. Say 'are my cameras online' or 'check camera status'. This helps ensure surveillance is working without physically inspecting each camera."
+    },
+    {
+      "id": "network_connection_history",
+      "text": "Anora keeps a log of device connection events: when devices first appeared, when they last connected, and when they disconnected. Say 'show device history for Jan's laptop' to see the connection timeline."
+    },
+    {
+      "id": "network_alert_new_device",
+      "text": "Enable alerts for new device connections: 'alert me when a new device connects'. Anora announces when an unknown device joins the network, giving you the MAC address and manufacturer. This is an early warning for unauthorized access."
+    },
+    {
+      "id": "network_device_manufacturer",
+      "text": "Anora identifies device manufacturers from the first three octets of the MAC address (OUI lookup). This helps identify unknown devices: a MAC starting with DC:A6:32 is a Raspberry Pi, 3C:22:FB is Apple, and so on."
+    },
+    {
+      "id": "network_adguard_integration",
+      "text": "AdGuard Home is an alternative to Pi-hole for DNS-level blocking. It provides a REST API for managing block lists, viewing statistics, and controlling DNS settings. Anora supports both Pi-hole and AdGuard Home — configure the active one in secrets.json."
+    },
+    {
+      "id": "network_ssl_certificate_check",
+      "text": "Anora can check SSL certificate validity for internal services. Say 'check certificate for my NAS' to verify the HTTPS certificate is valid and not expired. This helps maintain secure connections to local services."
+    },
+    {
+      "id": "network_local_dns_records",
+      "text": "If you run a local DNS server or Pi-hole, you can add custom DNS records: 'nas.local' pointing to 192.168.1.100. This lets you access devices by name instead of IP. Anora can explain how to set this up."
+    },
+    {
+      "id": "network_outage_detection",
+      "text": "When internet connectivity drops, Anora logs the outage start time. When connectivity returns, it logs the end time and calculates downtime. Say 'any internet outages today' to see a summary of connection drops."
+    },
+    {
+      "id": "network_router_reboot",
+      "text": "Many network issues can be resolved by rebooting the router. Anora cannot reboot routers directly but can suggest it: 'Try unplugging your router for 30 seconds and plugging it back in'. It can monitor when the router comes back online."
+    },
+    {
+      "id": "network_proximus_fibre",
+      "text": "Proximus is rolling out fibre optic (FTTH) across Belgium. Fibre offers symmetrical speeds up to 1 Gbps or more. Check availability at proximus.be. Fibre replaces the older VDSL copper connections for much faster, more reliable internet."
+    },
+    {
+      "id": "network_telenet_coax",
+      "text": "Telenet uses coaxial cable (DOCSIS) for internet in Flanders. Speeds up to 1 Gbps are available. Coax has higher download than upload speeds. Telenet also offers a business-grade option with static IPs for home servers."
+    },
+    {
+      "id": "network_mobile_hotspot",
+      "text": "When your home internet is down, a mobile phone hotspot provides temporary connectivity. Belgian mobile data plans vary — check your data allowance before heavy use. Anora switches to offline mode for features that need low bandwidth."
+    },
+    {
+      "id": "network_powerline_adapters",
+      "text": "Powerline adapters use electrical wiring to extend network coverage without new cables. Plug one adapter near the router and another near the device. Performance depends on wiring quality. They are a good alternative when WiFi does not reach and running Ethernet is impractical."
+    },
+    {
+      "id": "network_wifi_6",
+      "text": "WiFi 6 (802.11ax) offers faster speeds, better performance with many devices, and improved range over WiFi 5. If your router and devices support WiFi 6, enable it for the best experience. Belgian ISP-provided routers are increasingly WiFi 6 capable."
+    },
+    {
+      "id": "network_network_troubleshooting",
+      "text": "When experiencing network issues, Anora can guide troubleshooting: check if other devices work (isolate the problem), run a speed test, ping the router, check WiFi signal strength, and verify DNS resolution. Say 'my internet is slow' to start diagnostics."
+    },
+    {
+      "id": "network_blocked_device",
+      "text": "Some routers allow blocking specific devices by MAC address. Anora can help identify the MAC address of a device you want to block. Actual blocking is configured on the router admin page. Useful for restricting children's devices at certain times."
+    },
+    {
+      "id": "network_arp_spoofing_detection",
+      "text": "ARP spoofing is an attack where a malicious device impersonates another device on the network. Anora's network scans can detect duplicate MAC addresses or IP conflicts that may indicate ARP spoofing. Suspicious findings are flagged in threat reports."
+    },
+    {
+      "id": "network_dns_rebinding_protection",
+      "text": "DNS rebinding attacks trick your browser into accessing internal network resources. Pi-hole and AdGuard Home can filter DNS responses that resolve to private IP ranges from external domains. Enable this protection for an extra layer of network security."
+    },
+    {
+      "id": "network_network_report",
+      "text": "Say 'generate network report' or 'network summary' to get a comprehensive overview: total devices, new devices since last scan, blocked domains count, DNS statistics, any security alerts, and internet connectivity status."
+    },
+    {
+      "id": "network_bandwidth_test_schedule",
+      "text": "Schedule regular speed tests to track internet performance over time. Say 'run a speed test every day at 8am'. Results are stored locally so you can compare: 'show my speed test history' reveals trends and identifies recurring slowdowns."
+    },
+    {
+      "id": "network_multicast_mdns",
+      "text": "mDNS (multicast DNS) lets devices discover each other by name on the local network without a DNS server. Apple devices use Bonjour, Android and Linux use Avahi. Devices appear as 'hostname.local'. Anora can resolve mDNS names to IP addresses."
+    }
+  ]
+}

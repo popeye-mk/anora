@@ -1,0 +1,449 @@
+====================================================
+  ANORA — VOCABULARY REFERENCE (ENGLISH)
+  Updated: 2026-04-06 | All keywords for 98 skills
+====================================================
+
+This guide lists all keywords and phrases that Anora recognizes.
+Use these words to trigger skills. Anora also understands natural
+language variations — you don't need to memorize exact keywords.
+
+
+====================================================
+  1. SMART HOME CONTROL
+====================================================
+
+KEYWORDS:
+turn on, turn on the, switch on, turn off, turn off the, switch off,
+set thermostat, set temperature, thermostat to, set the thermostat,
+set the temperature, is the, device status, check device, is it on,
+is it off, light, lamp, kitchen, bedroom, living room
+
+EXAMPLE COMMANDS:
+- "Turn on the kitchen light"
+- "Turn off the bedroom lamp"
+- "Switch on the hall light"
+- "Set thermostat to 21"
+- "Set the temperature to 19 degrees"
+- "Is the living room light on?"
+- "Is it off?"
+
+SETUP REQUIRED:
+- Home Assistant URL + token in data/secrets.json
+- Devices registered in device registry
+
+
+====================================================
+  2. NETWORK ADMINISTRATION
+====================================================
+
+KEYWORDS:
+who's on my network, who is on my network, network devices, scan network,
+network scan, show network devices, list network devices, new device alert,
+new devices, unknown devices, check for new devices, any new devices,
+block domain, block site, block website, block this domain, block this site,
+unblock domain, unblock site, unblock website, unblock this domain,
+unblock this site, dns stats, dns statistics, dns status,
+how many sites blocked, blocked sites, how many domains blocked
+
+EXAMPLE COMMANDS:
+- "Who's on my network?"
+- "Scan network"
+- "Any new devices?"
+- "Block facebook.com"
+- "Unblock facebook.com"
+- "DNS stats"
+- "How many sites blocked today?"
+
+
+====================================================
+  3. MEMORY & LEARNING
+====================================================
+
+KEYWORDS:
+remember, remember that, learn, learn that, teach, recall, what do you
+know, who is, forget, correct, memory, show memory, export memory,
+clear memory, what have you learned, auto-learn, toggle auto-learn,
+know about
+
+EXAMPLE COMMANDS:
+- "Remember that my birthday is March 5"
+- "Remember that Lucas is allergic to peanuts"
+- "Learn that Brussels is the capital of Belgium"
+- "What do you know about Lucas?"
+- "Who is my doctor?"
+- "Recall WiFi password"
+- "Correct: my birthday is actually March 6"
+- "Forget my WiFi password"
+- "Show memory"
+- "Export memory"
+- "What have you learned from me?"
+- "Toggle auto-learn"
+- "Clear all memory"
+
+
+====================================================
+  4. TASKS & REMINDERS
+====================================================
+
+KEYWORDS:
+add task, task, todo, to do, show tasks, list tasks, task done,
+complete task, mark done, delete task, remove task, clear completed,
+remind, remind me, reminder, set reminder, show reminders,
+list reminders, cancel reminder, delete reminder
+
+EXAMPLE COMMANDS:
+- "Add task buy groceries"
+- "Show tasks"
+- "Task done 1"
+- "Delete task 3"
+- "Clear completed"
+- "Remind me in 5 minutes to call mom"
+- "Remind me daily at 9am to take vitamins"
+- "Remind me every Monday at 10am team meeting"
+- "Show reminders"
+- "Cancel reminder 2"
+
+
+====================================================
+  5. NOTES
+====================================================
+
+KEYWORDS:
+note, save note, show notes, list notes, search notes, find notes,
+summarize note, summary note, delete note, remove note
+
+EXAMPLE COMMANDS:
+- "Note meeting with Jan about project"
+- "Show notes"
+- "Search notes project"
+- "Summarize note 3"
+- "Delete note 5"
+
+
+====================================================
+  6. MACROS
+====================================================
+
+KEYWORDS:
+create macro, macro, make macro, run macro, execute macro, list macros,
+show macros, delete macro, remove macro
+
+EXAMPLE COMMANDS:
+- "Create macro morning: time, weather, tasks"
+- "Run morning"
+- "List macros"
+- "Delete macro morning"
+
+
+====================================================
+  7. BELGIUM KNOWLEDGE
+====================================================
+
+KEYWORDS:
+doctor, gp, huisarts, appointment, mutuality, mutualiteit, healthcare,
+tax, taxes, belasting, impôt, myminfin, tax-on-web, fps finance,
+municipality, commune, gemeente, address, registration, domicile,
+train, bus, sncb, nmbs, de lijn, stib, mivb, tec, transport,
+pharmacy, apotheek, pharmacie, wachtapotheek, pharmacie de garde,
+holiday, feestdag, congé, vakantie, vacances, public holiday,
+ebox, e-box, myebox, digital mailbox, eID, itsme,
+housing, rental, lease, work, employment, unemployment,
+social benefits, welfare, banking, finance, education, school,
+cybersecurity, online safety, belgium, belgian
+
+EXAMPLE COMMANDS:
+- "How do I file my taxes?"
+- "Where is the duty pharmacy?"
+- "When is the next school holiday?"
+- "How do I activate my eBox?"
+- "How do I register my address?"
+- "What train should I take?"
+- "Tell me about Belgian healthcare"
+- "Open Belgian tax portal"
+
+
+====================================================
+  8. INFORMATION & KNOWLEDGE
+====================================================
+
+KEYWORDS:
+what is, what are, explain, tell me about, ask, question, define,
+definition, meaning, news, headlines, calculator, calc, compute,
+ollama, enable ollama, disable ollama, ollama status, switch model,
+explain why, why does, why is, how does
+
+EXAMPLE COMMANDS:
+- "What is photosynthesis?"
+- "Explain quantum computing"
+- "Define schadenfreude"
+- "News"
+- "Calculator"
+- "Enable ollama"
+- "Disable ollama"
+- "Ollama status"
+- "Switch model to mistral"
+- "Explain why the sky is blue"
+
+
+====================================================
+  9. ENTERTAINMENT
+====================================================
+
+KEYWORDS:
+joke, tell me a joke, funny, quote, inspire, inspirational,
+story, tell me a story, dice, roll dice, roll d20, d6, d20,
+flip, coin, flip a coin, heads or tails
+
+EXAMPLE COMMANDS:
+- "Tell me a joke"
+- "Inspire me"
+- "Tell me a story"
+- "Roll dice"
+- "Roll d20"
+- "Flip a coin"
+
+
+====================================================
+  10. TIME & DATE
+====================================================
+
+KEYWORDS:
+time, what time, clock, date, today, what date, what day,
+timer, set timer, countdown, stopwatch, start stopwatch,
+stop stopwatch, lap, chrono
+
+EXAMPLE COMMANDS:
+- "What time is it?"
+- "What's the date?"
+- "Set timer 10 minutes pasta"
+- "Stopwatch start"
+- "Stopwatch stop"
+- "Stopwatch lap"
+
+
+====================================================
+  11. LOCATION & WEATHER
+====================================================
+
+KEYWORDS:
+location, where am I, gps, coordinates, weather, forecast,
+temperature, rain, sun, wind, humidity, what's the weather
+
+EXAMPLE COMMANDS:
+- "Where am I?"
+- "What's the weather?"
+- "Weather forecast"
+
+
+====================================================
+  12. WEB & MEDIA
+====================================================
+
+KEYWORDS:
+open, browse, go to, url, website, search, google, look up,
+wikipedia, wiki, youtube, video, photos, google photos,
+spotify, play, music, stream, listen
+
+EXAMPLE COMMANDS:
+- "Open youtube.com"
+- "Search for Belgian chocolate recipes"
+- "Wikipedia Albert Einstein"
+- "YouTube funny cats"
+- "Play Spotify jazz"
+- "Play music"
+- "Open Google Photos"
+
+
+====================================================
+  13. VOICE & SOUND
+====================================================
+
+KEYWORDS:
+mute, unmute, volume, volume up, volume down, louder, quieter,
+sound, speaker, silent, system mute
+
+EXAMPLE COMMANDS:
+- "Mute"
+- "Unmute"
+- "Volume up"
+- "Volume down"
+- "Mute system"
+
+
+====================================================
+  14. SYSTEM DIAGNOSTICS
+====================================================
+
+KEYWORDS:
+status, system status, health, doctor, check, diagnostics,
+voice diagnostics, voice check, security test, security check,
+security alert, test email
+
+EXAMPLE COMMANDS:
+- "Status"
+- "Doctor"
+- "Voice diagnostics"
+- "Security test"
+
+
+====================================================
+  15. SYSTEM & NETWORK
+====================================================
+
+KEYWORDS:
+system info, system information, os, cpu, ram, memory usage,
+ping, connectivity, ip, ip address, what's my ip, my ip,
+speed test, bandwidth, speedtest, internet speed
+
+EXAMPLE COMMANDS:
+- "System info"
+- "Ping google.com"
+- "What's my IP?"
+- "Speed test"
+
+
+====================================================
+  16. CONVERSATION
+====================================================
+
+KEYWORDS:
+history, show history, conversation, repeat, repeat that,
+say again, what did you say, language, set language,
+switch language, change language
+
+EXAMPLE COMMANDS:
+- "Show history"
+- "Repeat that"
+- "Set language to dutch"
+- "Set language to french"
+
+
+====================================================
+  17. APPROVAL
+====================================================
+
+KEYWORDS:
+pending, show pending, approve, accept, reject, deny,
+clean pending, clear pending, approval
+
+EXAMPLE COMMANDS:
+- "Show pending"
+- "Approve 1"
+- "Reject 2"
+- "Clean pending"
+
+
+====================================================
+  18. CLIPBOARD
+====================================================
+
+KEYWORDS:
+clipboard, summarize clipboard, summarize my clipboard,
+clipboard summary, what's on my clipboard, read clipboard,
+save clipboard, save clipboard to notes, clipboard to notes,
+store clipboard, save my clipboard
+
+EXAMPLE COMMANDS:
+- "Summarize my clipboard"
+- "What's on my clipboard?"
+- "Save clipboard to notes"
+
+
+====================================================
+  19. DOCUMENTS
+====================================================
+
+KEYWORDS:
+summarize file, summarise, summarise file, document summary,
+file summary, sum up file, tldr, tl;dr, pdf, docx, pptx
+
+SUPPORTED FORMATS:
+TXT, PDF, DOCX, PPTX, XLSX, and code files (up to 12,000 chars)
+
+EXAMPLE COMMANDS:
+- "Summarize file C:\report.pdf"
+- "Summarize file C:\notes.txt"
+- "TLDR C:\meeting_notes.docx"
+
+
+====================================================
+  20. FILE SEARCH
+====================================================
+
+KEYWORDS:
+file search, find file, search files, find files, search file,
+search documents, find document, content search
+
+EXAMPLE COMMANDS:
+- "Find file budget"
+- "Search files report"
+- "File search content:hello"
+
+
+====================================================
+  21. USER ADMINISTRATION
+====================================================
+
+KEYWORDS:
+users, show users, who are the users, add user, new user,
+create user, delete user, remove user, set pin, change pin,
+reset pin, user pin, permissions, user permissions,
+show permissions, set permissions, block user, suspend user,
+disable user, unblock user, unsuspend user, activate user,
+enable user
+
+EXAMPLE COMMANDS:
+- "Show users"
+- "Add user lucas"
+- "Delete user lucas"
+- "Set pin lucas 123456"
+- "Permissions lucas"
+- "Block user lucas"
+- "Unblock user lucas"
+
+
+====================================================
+  22. KNOWLEDGE INGESTION
+====================================================
+
+KEYWORDS:
+ingest, ingest downloads, import, import files, scan downloads
+
+EXAMPLE COMMANDS:
+- "Ingest downloads"
+
+
+====================================================
+  LANGUAGE SWITCHING
+====================================================
+
+CHANGE LANGUAGE:
+- "Set language to english"
+- "Set language to dutch"
+- "Set language to french"
+- "Language" (shows current language)
+
+All skills with trilingual aliases also respond to Dutch and French
+keywords. See VOCABULARY-REFERENCE-NL.txt and VOCABULARY-REFERENCE-FR.txt.
+
+
+====================================================
+  TIPS FOR BEST RESULTS
+====================================================
+
+1. USE NATURAL LANGUAGE
+   You don't need exact keywords above — Anora understands variations.
+
+2. FOLLOW-UP QUESTIONS
+   After an answer: "tell me more", "why?", "continue", "go on"
+
+3. PRONOUNS WORK
+   "What is FAISS?" → "How fast is it?" → She knows "it" = FAISS.
+
+4. MULTI-LANGUAGE
+   Switch languages freely. Teach in Dutch, recall in English.
+
+5. COMBINE COMMANDS
+   Use macros to chain: "create macro morning: time, weather, tasks"
+
+====================================================

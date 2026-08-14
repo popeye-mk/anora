@@ -1,0 +1,310 @@
+{
+  "domain": "care",
+  "description": "Seed knowledge for the CareAgent — medication management, check-in routines, fall detection, elderly care, family hub.",
+  "entries": [
+    {
+      "id": "care_medication_management",
+      "text": "Anora manages medications for elderly users. Add a medication with 'add medication paracetamol 500mg twice daily'. Anora stores the name, dosage, frequency, and schedule. Reminders are sent at the scheduled times."
+    },
+    {
+      "id": "care_medication_taken",
+      "text": "When a medication reminder triggers, confirm by saying 'I took my paracetamol' or 'medication taken'. Anora logs the timestamp. If a dose is missed after a configurable window, Anora escalates by repeating the reminder or notifying a caregiver."
+    },
+    {
+      "id": "care_medication_list",
+      "text": "Ask 'what medications am I taking' or 'list my medications' to see all active medications with their dosage, frequency, and last-taken time. Anora also tracks medication status — whether each is up to date or overdue."
+    },
+    {
+      "id": "care_medication_remove",
+      "text": "Remove a medication with 'stop taking paracetamol' or 'remove medication paracetamol'. Anora removes it from the active list and stops sending reminders for that medication."
+    },
+    {
+      "id": "care_checkin_routine",
+      "text": "Anora performs daily check-ins with elderly users. At a scheduled time, Anora asks how they are feeling, whether they need anything, and if they have taken their medications. Responses are logged and shared with designated caregivers."
+    },
+    {
+      "id": "care_fall_detection",
+      "text": "Anora listens for fall-related distress phrases like 'I fell', 'I'm on the ground', or 'help me I fell'. When detected, Anora asks if help is needed, alerts emergency contacts, and can initiate a 112 call if the person is unresponsive."
+    },
+    {
+      "id": "care_escalation_logic",
+      "text": "Anora's care escalation works in stages: first a gentle verbal reminder, then repeated alerts, then notification to the designated caregiver or family member, and finally emergency services if no response is received within the escalation window."
+    },
+    {
+      "id": "care_family_messages",
+      "text": "The Family Hub lets family members exchange messages through Anora. Say 'send a message to Jan: I will be late for dinner'. Family members can check messages with 'do I have any messages'. Messages are stored locally and never sent to external servers."
+    },
+    {
+      "id": "care_shopping_list",
+      "text": "Anora maintains a shared family shopping list. Say 'add milk to the shopping list' to add items. Ask 'what is on the shopping list' to hear the current list. All family members can add to and view the same list."
+    },
+    {
+      "id": "care_chore_management",
+      "text": "Anora tracks household chores with the Family Hub. Assign chores with 'assign vacuuming to Jan'. Check who is doing what with 'show chores'. Chores can be marked complete and rotated among family members."
+    },
+    {
+      "id": "care_family_overview",
+      "text": "Ask 'family overview' to see a summary: pending messages per member, shopping list item count, active chore assignments, and any overdue care check-ins. This gives caregivers a quick status snapshot."
+    },
+    {
+      "id": "care_elderly_independence",
+      "text": "Anora's care system is designed to support elderly independence while providing a safety net. Features include medication tracking, daily check-ins, fall detection, and family communication — all controlled by voice without needing a smartphone or computer."
+    },
+    {
+      "id": "care_caregiver_alerts",
+      "text": "Designated caregivers receive alerts for: missed medications after escalation, fall detection events, failed daily check-ins, and emergency activations. Configure caregivers with 'set caregiver' followed by the contact details."
+    },
+    {
+      "id": "care_medication_interactions",
+      "text": "When multiple medications are tracked, Anora can flag potential timing conflicts. For example, some medications should not be taken together or require spacing. Anora reminds you to maintain the prescribed intervals between doses."
+    },
+    {
+      "id": "care_hydration_reminder",
+      "text": "Elderly users often forget to drink enough water. Anora can set hydration reminders throughout the day. Say 'remind me to drink water every 2 hours'. Proper hydration is especially important when taking certain medications."
+    },
+    {
+      "id": "care_daily_routine_structure",
+      "text": "Anora helps elderly users maintain a structured daily routine: morning check-in, medication times, meal reminders, activity prompts, and evening wind-down. A consistent routine improves wellbeing and reduces confusion."
+    },
+    {
+      "id": "care_mobility_exercises",
+      "text": "Anora can suggest gentle mobility exercises for elderly users: chair-based stretches, balance exercises, and walking prompts. Say 'what exercises can I do today' for age-appropriate movement suggestions."
+    },
+    {
+      "id": "care_sleep_tracking",
+      "text": "Track sleep patterns by telling Anora when you go to bed and wake up. Say 'I went to bed at 10pm' and 'I woke up at 7am'. Anora logs sleep duration and can detect changes in sleep patterns over time."
+    },
+    {
+      "id": "care_meal_reminders",
+      "text": "Anora can remind elderly users to eat regular meals. Say 'remind me about lunch at noon' or configure automatic meal reminders for breakfast, lunch, and dinner at preferred times."
+    },
+    {
+      "id": "care_emergency_bracelet_info",
+      "text": "For users with medical conditions, Anora stores medical bracelet information: blood type, allergies, chronic conditions, and emergency contacts. Say 'store my blood type is O positive' or 'I am allergic to penicillin'."
+    },
+    {
+      "id": "care_social_isolation_check",
+      "text": "Anora monitors for signs of social isolation in elderly users. If no interaction occurs for an unusually long period, Anora gently checks in and can notify caregivers. Social engagement is vital for mental health."
+    },
+    {
+      "id": "care_medication_refill",
+      "text": "Anora can track medication supply levels. Say 'I have 10 paracetamol pills left'. Anora estimates when you will run out based on your dosage schedule and reminds you to arrange a refill before running out."
+    },
+    {
+      "id": "care_vision_hearing_aids",
+      "text": "Anora reminds users about hearing aid battery changes and glasses cleaning. Say 'remind me to change hearing aid batteries every week'. Voice interaction is especially valuable for users with vision impairments."
+    },
+    {
+      "id": "care_weather_dressing",
+      "text": "Anora suggests appropriate clothing based on weather. During morning check-in, it may say 'It is 2 degrees outside, wear a warm coat and scarf'. This helps elderly users who may not check weather before going out."
+    },
+    {
+      "id": "care_visitor_schedule",
+      "text": "Track expected visitors for elderly users. Say 'the nurse comes on Tuesday at 10am' or 'Jan visits every Sunday'. Anora reminds the user before visits and can alert caregivers if an expected visit does not occur."
+    },
+    {
+      "id": "care_cognitive_activities",
+      "text": "Anora can suggest simple cognitive activities for elderly users: word games, memory exercises, current event discussions, and reminiscing prompts. Mental stimulation helps maintain cognitive function in older adults."
+    },
+    {
+      "id": "care_pain_logging",
+      "text": "Log pain levels by saying 'my pain is 6 out of 10' or 'my back hurts today'. Anora tracks pain over time and can share pain trends with caregivers or doctors to help adjust treatment plans."
+    },
+    {
+      "id": "care_belgian_thuiszorg",
+      "text": "Belgian home care (thuiszorg) provides nursing, domestic help, and personal care at home. Major providers include Wit-Gele Kruis (Flanders), Aide et Soins à Domicile (Wallonia), and local OCMW/CPAS services. Ask your mutualiteit about coverage."
+    },
+    {
+      "id": "care_belgian_ocmw",
+      "text": "The OCMW (Openbaar Centrum voor Maatschappelijk Welzijn) or CPAS in Wallonia provides social services including meals on wheels (maaltijddienst), home help, emergency housing, and financial assistance for elderly residents in each gemeente."
+    },
+    {
+      "id": "care_mantelzorg",
+      "text": "Mantelzorg (informal caregiving) is unpaid care provided by family or friends. In Flanders, mantelzorgers can receive a premium (mantelzorgpremie) from their gemeente. Caregiver burnout is a real risk — respite care and support groups help."
+    },
+    {
+      "id": "care_dementia_early_signs",
+      "text": "Early signs of dementia include: forgetting recent events, difficulty finding words, confusion about time or place, misplacing things in unusual places, changes in mood or personality, difficulty with familiar tasks. Consult a doctor if multiple signs appear."
+    },
+    {
+      "id": "care_dementia_communication",
+      "text": "Communicating with dementia patients: speak slowly and clearly, use short sentences, ask yes/no questions, be patient and allow extra time for responses, avoid correcting or arguing, maintain eye contact, and use a calm reassuring tone."
+    },
+    {
+      "id": "care_dementia_daily_support",
+      "text": "Supporting daily life with dementia: maintain consistent routines, use visual cues and labels, simplify choices, create a safe environment by removing trip hazards, use calendar displays showing day and date, and provide gentle orientation reminders."
+    },
+    {
+      "id": "care_dementia_wandering",
+      "text": "Wandering is common in dementia. Safety measures: door alarms or sensors, GPS trackers, ID bracelet with name and phone number, inform neighbours, keep recent photos available. In Belgium, contact the police if someone with dementia goes missing."
+    },
+    {
+      "id": "care_respite_care",
+      "text": "Respite care (respijtzorg) gives temporary relief to regular caregivers. Options include day centres (dagverzorgingscentra), short-stay residential care, volunteer companions, and night care services. Ask your mutualiteit or OCMW about local options."
+    },
+    {
+      "id": "care_belgian_woonzorgcentrum",
+      "text": "A woonzorgcentrum (residential care home) provides 24-hour care for elderly who can no longer live independently. Apply through your gemeente or directly at facilities. Waiting lists can be long. Costs are partially covered by RIZIV/INAMI."
+    },
+    {
+      "id": "care_nutrition_elderly",
+      "text": "Elderly nutrition needs: adequate protein to maintain muscle mass, calcium and vitamin D for bones, fibre for digestion, sufficient fluids. Appetite often decreases with age — smaller, more frequent meals may help. Malnutrition is common and under-detected."
+    },
+    {
+      "id": "care_loneliness_elderly",
+      "text": "Loneliness affects up to 30% of elderly people living alone. Health effects include increased risk of depression, heart disease, and cognitive decline. Solutions: regular social activities, volunteer visitors, senior centres, phone buddy systems, and digital communication."
+    },
+    {
+      "id": "care_incontinence_management",
+      "text": "Urinary incontinence is common in elderly people and should not be a source of shame. Management options include pelvic floor exercises, scheduled bathroom visits, incontinence products, and medical treatment. Belgium reimburses some incontinence materials through mutualiteiten."
+    },
+    {
+      "id": "care_assistive_devices",
+      "text": "Assistive devices for elderly: walking sticks, rollators, wheelchair, grab bars in bathroom, shower seat, raised toilet seat, bed rails, pill organiser boxes, large-button phone, magnifying glass. Many are partially reimbursed by the Vlaams Agentschap or AVIQ."
+    },
+    {
+      "id": "care_physiotherapy_home",
+      "text": "Home physiotherapy (kinesitherapie aan huis) is available in Belgium for patients who cannot travel. A doctor's prescription is needed. Mutualiteiten reimburse part of the cost. Sessions focus on mobility, balance, pain management, and fall prevention."
+    },
+    {
+      "id": "care_occupational_therapy",
+      "text": "Occupational therapists (ergotherapeuten) help elderly adapt daily activities: safer bathing, easier dressing, kitchen adaptations, and wheelchair use training. Home assessments identify fall risks and recommend modifications."
+    },
+    {
+      "id": "care_pressure_sore_prevention",
+      "text": "Pressure sores (doorligwonden/escarres) develop when immobile. Prevention: change position every 2 hours, use pressure-relieving mattresses, keep skin clean and dry, maintain good nutrition, and inspect skin daily. Anora can set repositioning reminders."
+    },
+    {
+      "id": "care_medication_organiser",
+      "text": "Weekly pill organisers (piluliers) help manage multiple medications. Fill once per week and take from the correct compartment each day. Anora complements physical organisers with voice reminders and tracking of whether doses were taken."
+    },
+    {
+      "id": "care_emergency_pendant",
+      "text": "Personal emergency response systems (persoonlijk alarmsysteem) are wearable pendants or wristbands with a button that calls for help. In Belgium, providers include Wit-Gele Kruis Assistance and Tunstall. Anora's voice-based emergency detection supplements these."
+    },
+    {
+      "id": "care_palliative_care",
+      "text": "Palliative care (palliatieve zorg) focuses on comfort and quality of life for terminally ill patients. Belgium has palliative home care teams, day centres, and units in hospitals. Patients on a palliative status receive full medication reimbursement."
+    },
+    {
+      "id": "care_advance_directive",
+      "text": "A wilsverklaring (advance directive) records your medical wishes if you become unable to communicate: resuscitation preferences, artificial nutrition, and euthanasia declaration. Register at your gemeente or with a notary. Discuss with your doctor."
+    },
+    {
+      "id": "care_diabetes_elderly",
+      "text": "Diabetes management in elderly: regular blood sugar monitoring, consistent meal times, foot care checking for wounds daily, medication adherence, and recognizing hypo or hyperglycemia symptoms. Anora can track glucose readings and remind about insulin."
+    },
+    {
+      "id": "care_osteoporosis",
+      "text": "Osteoporosis weakens bones, increasing fracture risk. Common in elderly women. Prevention: calcium and vitamin D intake, weight-bearing exercise, fall prevention. A DEXA scan measures bone density. Prescribed medications can slow bone loss."
+    },
+    {
+      "id": "care_arthritis_management",
+      "text": "Arthritis causes joint pain, stiffness, and reduced mobility. Management: prescribed medication, gentle exercise like swimming and walking, hot or cold therapy, assistive devices, and weight management. Morning stiffness often improves with movement."
+    },
+    {
+      "id": "care_heart_failure_daily",
+      "text": "Daily management of heart failure: weigh yourself each morning since sudden gain may indicate fluid retention, take medications as prescribed, limit salt intake, monitor symptoms like swelling and breathlessness, and stay moderately active."
+    },
+    {
+      "id": "care_copd_management",
+      "text": "COPD (chronic obstructive pulmonary disease) management: use inhalers as prescribed, avoid smoke and pollution, practise breathing exercises, attend pulmonary rehabilitation, get flu vaccination annually. Recognize flare-ups early by increased cough and breathlessness."
+    },
+    {
+      "id": "care_depression_elderly",
+      "text": "Depression in elderly is often undiagnosed. Signs: persistent sadness, withdrawal from activities, sleep changes, fatigue, feelings of worthlessness, and unexplained physical complaints. Treatment includes therapy and medication. Belgian crisis line: 1813."
+    },
+    {
+      "id": "care_hearing_loss",
+      "text": "Age-related hearing loss is gradual and often unnoticed. Signs: asking people to repeat, turning up TV volume, difficulty in noisy environments. Hearing aids are partially reimbursed in Belgium. Regular hearing tests after 60 are recommended."
+    },
+    {
+      "id": "care_vision_loss_elderly",
+      "text": "Common age-related vision problems: macular degeneration, cataracts, glaucoma, and diabetic retinopathy. Symptoms: blurred vision, difficulty reading, seeing halos. Regular eye exams detect problems early. Voice assistants like Anora help with low vision."
+    },
+    {
+      "id": "care_personal_hygiene_support",
+      "text": "Maintaining personal hygiene becomes harder with reduced mobility. Adaptations: shower seat, handheld shower head, long-handled sponge, electric toothbrush, non-slip bath mat. Belgian home care services (gezinszorg) can assist with personal care."
+    },
+    {
+      "id": "care_family_communication_tips",
+      "text": "Tips for family caregivers: hold regular family meetings to share responsibilities, use a shared calendar for appointments, document care routines, discuss finances openly, and recognize when professional help is needed."
+    },
+    {
+      "id": "care_belgian_service_cheques",
+      "text": "Belgian dienstencheques or titres-services let you hire domestic help at reduced cost. Price per cheque is around 9 EUR in Flanders. They cover cleaning, laundry, ironing, meal prep, and errands. Order through Sodexo or Edenred."
+    },
+    {
+      "id": "care_winter_precautions",
+      "text": "Winter care for elderly: heating to at least 18 to 21 degrees Celsius, dress in warm layers, check for ice before going outside, eat hot meals, stay hydrated. Hypothermia risk increases with age as the body regulates temperature less effectively."
+    },
+    {
+      "id": "care_summer_heat",
+      "text": "Heat precautions for elderly: drink extra water, stay indoors during peak heat from 12 to 15h, close curtains during sun hours, wear light clothing, avoid alcohol and caffeine. Belgium issues heatwave alerts for vulnerable people."
+    },
+    {
+      "id": "care_grief_bereavement",
+      "text": "Grief support after losing a spouse or close person: allow time to mourn, maintain social contacts, accept help, consider grief counselling, join a support group. In Belgium, OCMW/CPAS can connect bereaved elderly with professional support."
+    },
+    {
+      "id": "care_pet_therapy",
+      "text": "Pets provide companionship, routine, and emotional comfort for elderly. Dogs encourage walking. Cats offer low-maintenance companionship. If owning a pet is too demanding, animal-assisted therapy visits bring trained animals to homes."
+    },
+    {
+      "id": "care_technology_elderly",
+      "text": "Helping elderly with technology: use voice-controlled devices like Anora, tablet with large icons, simplified phone with big buttons, video calling for family contact, and smart home devices for safety. Patience and repetition are key."
+    },
+    {
+      "id": "care_home_safety_adaptations",
+      "text": "Home safety modifications for elderly: remove loose rugs, install grab bars in bathroom, improve lighting especially on stairs, remove clutter from walkways, add non-slip strips to steps, ensure smoke detectors work, keep emergency numbers visible."
+    },
+    {
+      "id": "care_wound_care_basics",
+      "text": "Basic wound care for elderly with thin fragile skin: clean gently with water, apply appropriate dressing, monitor for infection signs like redness warmth and pus. Diabetic foot wounds require immediate medical attention."
+    },
+    {
+      "id": "care_constipation_elderly",
+      "text": "Constipation is common in elderly due to reduced activity, medications, and low fibre intake. Prevention: drink plenty of fluids, eat fibre-rich foods, stay active, establish regular toilet times. Persistent constipation should be discussed with a doctor."
+    },
+    {
+      "id": "care_uti_elderly",
+      "text": "Urinary tract infections in elderly can cause confusion and behavioural changes rather than typical symptoms. Warning signs: sudden confusion, agitation, frequent urination, burning sensation. UTIs need antibiotic treatment — contact a doctor promptly."
+    },
+    {
+      "id": "care_flu_covid_prevention",
+      "text": "Elderly are at higher risk from flu and COVID. Annual flu vaccination is recommended and free in Belgium for 65+. Hand hygiene, ventilation, and avoiding crowds during outbreaks protect vulnerable people."
+    },
+    {
+      "id": "care_fall_prevention_exercises",
+      "text": "Fall prevention exercises for elderly: standing on one leg while holding a chair, heel-to-toe walking, sit-to-stand repetitions, side leg raises, and ankle circles. Practice balance exercises daily. Even 10 minutes helps reduce fall risk significantly."
+    },
+    {
+      "id": "care_night_safety",
+      "text": "Night safety for elderly: night lights in hallway and bathroom, bedside commode if mobility is limited, phone or Anora within reach, non-slip slippers kept by bedside, bed rails if at risk of falling out of bed."
+    },
+    {
+      "id": "care_driving_assessment",
+      "text": "When should elderly stop driving? Warning signs: near-misses, getting lost on familiar routes, slow reaction times, drifting in lane. Belgium requires medical fitness certificates for licence renewal after 70."
+    },
+    {
+      "id": "care_financial_protection",
+      "text": "Protecting elderly finances: set up direct debits for bills, limit cash at home, be wary of door-to-door salespeople, add a trusted person to bank accounts for monitoring, and discuss any large financial decisions with family first."
+    },
+    {
+      "id": "care_belgisch_zorgbudget",
+      "text": "The Vlaamse Sociale Bescherming provides a zorgbudget (care budget) for people with care needs living at home or in a facility. Apply through your zorgkas (care fund). The amount depends on the care score from a BEL-profiel assessment."
+    },
+    {
+      "id": "care_home_nursing",
+      "text": "Home nursing (thuisverpleging) in Belgium covers wound care, injections, medication preparation, blood draws, catheter care, and vital sign monitoring. Prescribed by a doctor and largely covered by the mutualiteit. Visits can be daily."
+    },
+    {
+      "id": "care_dental_elderly",
+      "text": "Dental health in elderly: brush twice daily, clean dentures nightly, watch for mouth sores, dry mouth from medications, and gum disease. Annual dental check-ups are important. Belgian mutualiteiten reimburse part of dental care costs."
+    },
+    {
+      "id": "care_medication_crushing",
+      "text": "Not all medications can be crushed or split. Some have special coatings for slow release. Ask the pharmacist before crushing pills for elderly who have difficulty swallowing. Liquid alternatives may be available for many medications."
+    }
+  ]
+}

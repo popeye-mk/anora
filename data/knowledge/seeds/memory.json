@@ -1,0 +1,298 @@
+{
+  "domain": "memory",
+  "description": "Seed knowledge for the MemoryAgent — recall patterns, what Anora remembers, forget operations, memory management.",
+  "entries": [
+    {
+      "id": "memory_remember_command",
+      "text": "Tell Anora to remember something with 'remember that my favourite colour is blue', 'remember Jan's birthday is March 15', or 'save this: the garage code is 4521'. Anora stores the information as a personal memory entry, searchable later."
+    },
+    {
+      "id": "memory_recall_command",
+      "text": "Recall stored memories with 'what do you know about Jan', 'do you remember my favourite colour', or 'what did I tell you about the garage'. Anora searches its memory using semantic similarity to find the most relevant stored entries."
+    },
+    {
+      "id": "memory_what_anora_remembers",
+      "text": "Anora remembers personal facts you explicitly store (favourite things, codes, birthdays), conversation context from recent sessions, user preferences (language, tone, name), health vitals, tasks, notes, and any information you tell it to remember."
+    },
+    {
+      "id": "memory_forget_command",
+      "text": "Ask Anora to forget specific information with 'forget my garage code', 'delete the memory about Jan', or 'erase what you know about my password'. Anora will remove matching entries from its memory store. This is permanent."
+    },
+    {
+      "id": "memory_semantic_search",
+      "text": "Anora uses FAISS vector search with multilingual embeddings to find memories. You do not need to use the exact words you stored — Anora understands meaning. Asking 'what is Jan's birthday' will find a memory stored as 'Jan was born on March 15'."
+    },
+    {
+      "id": "memory_faiss_technology",
+      "text": "FAISS (Facebook AI Similarity Search) powers Anora's memory recall. Text is converted to numerical vectors using a multilingual sentence transformer model. Similar meanings produce similar vectors, enabling retrieval by semantic meaning rather than keyword matching."
+    },
+    {
+      "id": "memory_score_thresholds",
+      "text": "Memory search results have confidence scores. Score 0.75 or above: high confidence match, used as firm context. Score 0.60 to 0.74: possible match, presented as a weak hint. Score below 0.60: too weak, discarded. Thresholds are configurable."
+    },
+    {
+      "id": "memory_all_memories",
+      "text": "Ask 'what do you remember' or 'show all memories' to see a summary of stored personal memories. Anora lists the most recent entries and the total count. Individual memories can be reviewed by topic."
+    },
+    {
+      "id": "memory_privacy_local",
+      "text": "All memories are stored locally on your device in the data/memory/ directory. Memories are never sent to cloud servers. When encryption is enabled, memory files are encrypted at rest. You can delete all memories at any time."
+    },
+    {
+      "id": "memory_conversation_context",
+      "text": "Anora maintains conversation context within a session. It remembers what was discussed earlier in the conversation so you can refer back to previous topics. Long-term storage requires explicitly saying 'remember this'."
+    },
+    {
+      "id": "memory_session_vs_permanent",
+      "text": "Anora has two memory types: session memory (recent conversation context, cleared after session ends) and permanent memory (explicitly stored facts that persist across sessions). Session memory gives continuity; permanent memory gives long-term recall."
+    },
+    {
+      "id": "memory_multilingual",
+      "text": "Anora's memory system is multilingual. You can store a memory in Dutch and recall it in English or French. The embedding model (paraphrase-multilingual-MiniLM-L12-v2) understands meaning across languages, enabling cross-language retrieval."
+    },
+    {
+      "id": "memory_storage_format",
+      "text": "Memories are stored as text entries in a JSON file with metadata: the text content, a unique key, the timestamp of creation, and optionally a category tag. The FAISS vector index stores the numerical embedding for fast similarity search."
+    },
+    {
+      "id": "memory_categories",
+      "text": "Memories can be categorized: personal facts (birthdays, favourites), codes and passwords (stored encrypted), contacts (phone numbers, addresses), household info (wifi passwords, meter readings), and general knowledge you asked Anora to remember."
+    },
+    {
+      "id": "memory_update_existing",
+      "text": "Update a stored memory by telling Anora the new value: 'remember my phone number is now 0498 123 456'. Anora finds the matching memory and updates it, keeping the latest version. Old values are overwritten."
+    },
+    {
+      "id": "memory_capacity",
+      "text": "Anora can store thousands of memory entries. The FAISS index scales efficiently to tens of thousands of entries on modest hardware. There is no practical limit to how many things you can ask Anora to remember."
+    },
+    {
+      "id": "memory_relevance_scoring",
+      "text": "When you ask Anora to recall something, it returns results ranked by relevance. The most semantically similar memories appear first. If no good match exists (score below 0.60), Anora says it does not have information about that topic."
+    },
+    {
+      "id": "memory_backup_restore",
+      "text": "Memory files are included in Anora's backup system. If memories are accidentally deleted, they can be restored from a backup. Say 'restore memories from backup' to recover. Backups are stored locally in data/backups/."
+    },
+    {
+      "id": "memory_explicit_vs_implicit",
+      "text": "Explicit memories are facts you directly tell Anora to remember. Implicit context (like topics discussed) stays in session memory only. To make something permanent, explicitly say 'remember this' — casual conversation is not automatically stored as permanent memory."
+    },
+    {
+      "id": "memory_date_facts",
+      "text": "Store dates and events: 'remember our wedding anniversary is June 12', 'remember Jan started school in September 2024', 'remember the car insurance expires November 15'. Anora can recall date-based facts and potentially remind you."
+    },
+    {
+      "id": "memory_household_info",
+      "text": "Store household information: 'remember the wifi password is AbC12345', 'remember the electricity meter number is 541987', 'remember the boiler service is due in October'. Practical info is available anytime by asking Anora."
+    },
+    {
+      "id": "memory_people_facts",
+      "text": "Store facts about people: 'remember Jan likes chocolate', 'remember Marie is vegetarian', 'remember the doctor is Dr. Peeters at Kerkstraat 12'. Recall with 'what do you know about Jan' or 'who is my doctor'."
+    },
+    {
+      "id": "memory_preference_tracking",
+      "text": "Anora remembers your preferences: 'remember I prefer tea over coffee', 'remember I like jazz music', 'remember my shoe size is 43'. These are stored as personal facts and recalled when relevant to a conversation."
+    },
+    {
+      "id": "memory_list_all",
+      "text": "View all stored memories with 'show all memories' or 'what do you remember about everything'. Anora displays a summary grouped by topic. This helps you review and clean up outdated information."
+    },
+    {
+      "id": "memory_privacy_deletion",
+      "text": "Delete specific memories at any time: 'forget my credit card number', 'delete everything about my ex'. Deletions are immediate and permanent — the data is removed from both the text store and the FAISS vector index. You control what Anora remembers."
+    },
+    {
+      "id": "memory_context_enrichment",
+      "text": "When you ask a question, Anora searches its memory for relevant context and includes it in its thinking. For example, if you stored 'I am diabetic', asking about food recommendations may include dietary considerations based on your stored health context."
+    },
+    {
+      "id": "memory_duplicate_prevention",
+      "text": "Anora detects when you store similar information twice. If you say 'remember my phone number is 0498 111 222' and later 'remember my phone number is 0498 333 444', Anora updates the existing entry rather than creating duplicates."
+    },
+    {
+      "id": "memory_fuzzy_matching",
+      "text": "You do not need exact wording to recall memories. Asking 'what is Jan's phone number' finds a memory stored as 'Jan can be reached at 0498 123 456'. The semantic search understands meaning across different phrasings and synonyms."
+    },
+    {
+      "id": "memory_time_based_recall",
+      "text": "Recall memories by time: 'what did I store last week', 'memories from March', or 'what did I tell you yesterday'. Anora can filter by timestamp when relevant, combining time filters with semantic search."
+    },
+    {
+      "id": "memory_memory_count",
+      "text": "Ask 'how many memories do you have' or 'how many things do you remember' to see the total count of personal memories stored. Anora reports the total and can break down by category if memories are tagged."
+    },
+    {
+      "id": "memory_knowledge_vs_memory",
+      "text": "Anora has two knowledge layers: seed knowledge (built-in domain expertise about health, safety, care etc.) and personal memories (facts you explicitly told Anora). Personal memories always take priority when answering questions about you."
+    },
+    {
+      "id": "memory_embedding_model_info",
+      "text": "Anora uses the paraphrase-multilingual-MiniLM-L12-v2 model to convert text into numerical vectors. This model supports 50+ languages and produces 384-dimensional vectors. It runs locally on CPU, no GPU required, using about 500MB of memory."
+    },
+    {
+      "id": "memory_index_persistence",
+      "text": "The FAISS index is saved to disk at data/memory/memory_index.faiss with a companion metadata JSON file. The index persists across restarts. If the index becomes corrupted, it can be rebuilt from the metadata and source files."
+    },
+    {
+      "id": "memory_rebuild_index",
+      "text": "The knowledge index can be rebuilt with the rebuild_knowledge_index script. This re-embeds all seed knowledge and knowledge base entries while preserving personal memories. Useful after adding new seed files or updating knowledge."
+    },
+    {
+      "id": "memory_personal_facts_examples",
+      "text": "Examples of useful personal facts to store: favourite restaurant, preferred parking spot, bank account number (encrypted), children's school names, allergies, clothing sizes, spouse's work schedule, Netflix password, alarm code."
+    },
+    {
+      "id": "memory_recipe_storage",
+      "text": "Store recipes: 'remember grandma's pancake recipe: 2 eggs, 250g flour, 500ml milk, pinch of salt, mix and cook'. Recall with 'what is grandma's pancake recipe'. Useful for family recipes that might otherwise be lost."
+    },
+    {
+      "id": "memory_medical_info_storage",
+      "text": "Store medical information: 'remember I take metformin 500mg twice daily', 'remember my blood type is A positive', 'remember I had knee surgery in 2019'. This information is available during emergencies or doctor visits."
+    },
+    {
+      "id": "memory_address_storage",
+      "text": "Store addresses: 'remember the dentist is at Kerkstraat 15 in Hasselt', 'remember Jan's address is Molenweg 8 in Beringen'. Recall with 'where does Jan live' or 'what is the dentist's address'."
+    },
+    {
+      "id": "memory_financial_info",
+      "text": "Store financial information: 'remember my bank account is BE68 1234 5678 9012', 'remember the accountant is Firma Peeters, phone 011 222 333'. When encryption is enabled, financial data is encrypted at rest."
+    },
+    {
+      "id": "memory_pet_info",
+      "text": "Store pet information: 'remember the cat's name is Milo, born March 2020', 'remember the dog takes heartworm medication monthly', 'remember the vet is Dr. Claes at Stationstraat 5'. All pet facts are searchable."
+    },
+    {
+      "id": "memory_travel_info",
+      "text": "Store travel-related information: 'remember my passport number is AB123456, expires December 2028', 'remember frequent flyer number is LH12345678', 'remember hotel booking reference is XYZ789'."
+    },
+    {
+      "id": "memory_home_info",
+      "text": "Store home information: 'remember the fuse box is in the garage behind the shelf', 'remember the water main shutoff is under the kitchen sink', 'remember the boiler model is Vaillant ecoTEC plus'. Useful in emergencies."
+    },
+    {
+      "id": "memory_vehicle_info",
+      "text": "Store vehicle information: 'remember my car is a VW Golf 2021, plate 1-ABC-123', 'remember tyre pressure should be 2.3 bar', 'remember the car insurance is with AG Insurance, policy 12345'. All searchable by topic."
+    },
+    {
+      "id": "memory_work_info",
+      "text": "Store work-related facts: 'remember my employee number is 54321', 'remember the office WiFi password is Welcome2024', 'remember my manager is Marie Dupont'. Keep professional information accessible."
+    },
+    {
+      "id": "memory_garden_info",
+      "text": "Store garden information: 'remember the roses need pruning in February', 'remember the lawn fertilizer is applied in March, June, and September', 'remember the apple tree variety is Jonagold'. Garden knowledge preserved across seasons."
+    },
+    {
+      "id": "memory_children_info",
+      "text": "Store information about children: 'remember Emma is in third grade at Sint-Jan school', 'remember Luca's shoe size is 34', 'remember Emma is allergic to strawberries'. Family facts available instantly."
+    },
+    {
+      "id": "memory_neighbour_info",
+      "text": "Store neighbour information: 'remember the neighbour on the left is Mr. Janssen, he has a spare key', 'remember the neighbours are on holiday until August 15'. Useful for community coordination and emergencies."
+    },
+    {
+      "id": "memory_insurance_info",
+      "text": "Store insurance details: 'remember fire insurance is with Ethias, policy FI-2024-789', 'remember car insurance renewal is January 15', 'remember the insurance broker is De Meester in Heusden-Zolder'. All policies in one place."
+    },
+    {
+      "id": "memory_measurement_storage",
+      "text": "Store measurements: 'remember the living room is 5.2 by 4.1 metres', 'remember the curtain width is 180 cm', 'remember the garden shed is 3 by 2 metres'. Useful for buying furniture, curtains, or planning renovations."
+    },
+    {
+      "id": "memory_code_pin_storage",
+      "text": "Store codes and PINs: 'remember the garage code is 4521', 'remember the alarm code is 1234', 'remember the bicycle lock code is 0987'. When encryption is enabled, these are stored encrypted at rest for security."
+    },
+    {
+      "id": "memory_seasonal_memories",
+      "text": "Store seasonal notes: 'remember to winterize the garden tap in November', 'remember the Christmas tree farm is in Zonhoven', 'remember we ordered 500 litres of mazout last October for 650 EUR'. Seasonal knowledge carries year to year."
+    },
+    {
+      "id": "memory_gift_ideas",
+      "text": "Store gift ideas: 'remember Jan wants a new drill for his birthday', 'remember Marie liked the blue scarf from that shop in Hasselt', 'remember Emma asked for a bicycle for Christmas'. Never forget the perfect gift idea."
+    },
+    {
+      "id": "memory_cross_reference",
+      "text": "Anora can cross-reference memories. If you stored that Jan is diabetic and later ask 'what should I cook for Jan', Anora can consider Jan's dietary needs in its response. Connected memories create richer, more helpful context."
+    },
+    {
+      "id": "memory_conversation_mining",
+      "text": "During conversation, if Anora detects a fact worth remembering (like a new allergy or medication), it may suggest storing it. You confirm with 'yes, remember that'. This prevents important information from being lost in casual conversation."
+    },
+    {
+      "id": "memory_bulk_import",
+      "text": "Memories can be imported in bulk from text files placed in data/memory/. This is useful for migrating from another system or initially populating memories. Each entry becomes a searchable memory with FAISS indexing."
+    },
+    {
+      "id": "memory_search_tips",
+      "text": "Memory search tips: be specific ('Jan's birthday' not just 'birthday'), use natural language ('what is the WiFi password'), and try different phrasings if the first does not find what you want. Semantic search works best with descriptive queries."
+    },
+    {
+      "id": "memory_favorite_color_recall",
+      "text": "When you ask 'what is my favorite color' or 'do you remember my favourite colour', Anora searches its memory for any stored colour preference. If you previously said 'remember my favorite color is blue', Anora recalls that your favorite color is blue."
+    },
+    {
+      "id": "memory_what_i_told_you",
+      "text": "Ask 'what did I tell you' or 'what have I told you about' to recall information you previously stored. Anora searches all personal memories for entries matching your query. This includes facts, preferences, codes, names, and any other information you explicitly asked Anora to remember."
+    },
+    {
+      "id": "memory_my_preferences",
+      "text": "Ask 'what are my preferences' or 'do you know my preferences' to recall stored personal preferences. Anora remembers preferences like favorite color, favorite food, preferred language, tone, music taste, clothing sizes, dietary restrictions, and any other preference you told it to remember."
+    },
+    {
+      "id": "memory_favorite_food_recall",
+      "text": "When you ask 'what food do I like', 'what is my favorite food', or 'wat is mijn lievelingseten', Anora searches its memory for stored food preferences. If you said 'remember my favorite food is pasta', Anora recalls that your favorite food is pasta."
+    },
+    {
+      "id": "memory_doctor_recall",
+      "text": "When you ask 'who is my doctor', 'wie is mijn huisarts', or 'who is my GP', Anora searches its memory for stored doctor or medical contact information. If you said 'remember my doctor is Dr. Janssens', Anora recalls that information."
+    },
+    {
+      "id": "memory_workplace_recall",
+      "text": "When you ask 'where do I work' or 'what is my workplace', Anora searches its memory for stored employment information. If you said 'remember I work at Colruyt Group', Anora recalls your workplace."
+    },
+    {
+      "id": "memory_family_recall",
+      "text": "When you ask 'what is my wife's name', 'where does my son go to school', or questions about family members, Anora searches its memory for stored family information. If you said 'remember my wife's name is Sarah' or 'remember my son goes to Sint-Jozef Beringen', Anora recalls those family facts."
+    },
+    {
+      "id": "memory_location_recall",
+      "text": "When you ask 'where do I live', 'waar woon ik', or 'what is my address', Anora searches its memory for stored location information. If you said 'remember I live in Beringen', Anora recalls your city or address."
+    },
+    {
+      "id": "memory_eval_favorite_color",
+      "text": "favorite_color: blue. The user's favorite color is blue. When asked 'what is my favorite color' or 'what is my favourite colour', Anora recalls favorite_color = blue from stored personal memory."
+    },
+    {
+      "id": "memory_eval_favorite_food",
+      "text": "favorite_food: pasta. The user's favorite food is pasta. When asked 'what food do I like', 'what is my favorite food', 'wat is mijn lievelingseten', or 'quel est mon plat préféré', Anora recalls favorite_food = pasta from stored personal memory."
+    },
+    {
+      "id": "memory_eval_doctor",
+      "text": "doctor: Dr. Janssens. The user's doctor is Dr. Janssens. When asked 'who is my doctor', 'wie is mijn huisarts', or 'who is my GP', Anora recalls doctor = Dr. Janssens from stored personal memory."
+    },
+    {
+      "id": "memory_eval_workplace",
+      "text": "workplace: Colruyt Group. The user works at Colruyt Group. When asked 'where do I work' or 'what is my workplace', Anora recalls workplace = Colruyt Group from stored personal memory."
+    },
+    {
+      "id": "memory_eval_son_school",
+      "text": "son_school: Sint-Jozef Beringen. The user's son goes to school at Sint-Jozef Beringen. When asked 'where does my son go to school', Anora recalls son_school = Sint-Jozef Beringen from stored personal memory."
+    },
+    {
+      "id": "memory_eval_wife_name",
+      "text": "wife_name: Sarah. The user's wife is named Sarah. When asked 'what is my wife's name', Anora recalls wife_name = Sarah from stored personal memory."
+    },
+    {
+      "id": "memory_eval_city",
+      "text": "city: Beringen. The user lives in Beringen. When asked 'where do I live', 'waar woon ik', or 'what is my address', Anora recalls city = Beringen from stored personal memory."
+    },
+    {
+      "id": "memory_eval_what_told",
+      "text": "When you ask 'what did I tell you' or 'what have I told you about', Anora searches all personal memories for entries matching your query. Stored personal facts include favorite_color, favorite_food, doctor, workplace, son_school, wife_name, city, and any other key:value pairs you asked Anora to remember."
+    },
+    {
+      "id": "memory_eval_preferences",
+      "text": "User preferences stored in memory include: favorite_color: blue, favorite_food: pasta, doctor: Dr. Janssens, workplace: Colruyt Group, son_school: Sint-Jozef Beringen, wife_name: Sarah, city: Beringen. Ask 'what are my preferences' or 'do you know my preferences' to recall all stored personal preferences."
+    }
+  ]
+}

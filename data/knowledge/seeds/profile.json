@@ -1,0 +1,278 @@
+{
+  "domain": "profile",
+  "description": "Seed knowledge for the ProfileAgent — tone settings, language preferences, expertise level, user configuration.",
+  "entries": [
+    {
+      "id": "profile_tone_settings",
+      "text": "Anora supports three response tones: friendly (warm, conversational, uses encouragement), professional (formal, precise, business-like), and concise (brief, to-the-point, minimal extra words). Set your tone with 'set tone to friendly' or 'use professional tone'."
+    },
+    {
+      "id": "profile_tone_change",
+      "text": "Change Anora's response tone by saying 'change tone to concise', 'be more friendly', or 'switch to professional mode'. Anora confirms the change with 'Your tone has been set to [tone]'. The setting persists across sessions."
+    },
+    {
+      "id": "profile_language_preference",
+      "text": "Set your preferred language in your profile with 'set my language to Dutch', 'my language is French', or 'I prefer English'. This becomes the default language Anora uses when it cannot detect the language from your input."
+    },
+    {
+      "id": "profile_current_language",
+      "text": "Ask 'what language am I using' or 'what is my language setting' to see your current language preference. Anora responds with the configured language: English, Dutch (Nederlands), or French (Français)."
+    },
+    {
+      "id": "profile_expertise_level",
+      "text": "Set your expertise level to control how detailed Anora's explanations are. Options: beginner (simple language, more explanations), intermediate (standard detail), expert (technical terms, minimal hand-holding). Set with 'set expertise to beginner'."
+    },
+    {
+      "id": "profile_user_name",
+      "text": "Set your name with 'my name is Jan' or 'call me Marie'. Anora uses your name in greetings and responses. Ask 'what is my name' to check the stored name. Update it anytime with a new 'my name is' command."
+    },
+    {
+      "id": "profile_location",
+      "text": "Set your location with 'I live in Beringen' or 'my city is Brussels'. Location is used for weather forecasts, garbage collection schedules, pharmacy lookups, and other location-dependent features. Ask 'where do I live' to check."
+    },
+    {
+      "id": "profile_gemeente",
+      "text": "For Belgian-specific features, set your gemeente (municipality) with 'my gemeente is Beringen'. This determines your garbage collection schedule, local pharmacy roster, and administrative services. The gemeente is stored in your user profile."
+    },
+    {
+      "id": "profile_overview",
+      "text": "Ask 'show my profile', 'what are my settings', or 'profile overview' to see all your configured preferences: name, language, tone, expertise level, location, gemeente, and any custom settings."
+    },
+    {
+      "id": "profile_multiple_users",
+      "text": "Anora supports multiple user profiles. Each user has their own name, language preference, tone, expertise level, health data, and memories. Users are identified by speaker recognition or by saying 'this is Jan' to switch profiles."
+    },
+    {
+      "id": "profile_reset",
+      "text": "Reset profile settings with 'reset my profile' to return to defaults: English language, friendly tone, intermediate expertise. Individual settings can be changed one at a time without resetting everything."
+    },
+    {
+      "id": "profile_persistence",
+      "text": "Profile settings are saved to the local data/users/ directory and persist across restarts. Changes take effect immediately. When encryption is enabled, profile data is encrypted at rest like all other personal data."
+    },
+    {
+      "id": "profile_wake_word",
+      "text": "Anora responds to the wake word 'Anora' followed by a command. You can also interact without a wake word when voice listening is active. The wake word sensitivity can be adjusted to reduce false activations."
+    },
+    {
+      "id": "profile_daily_brief_time",
+      "text": "Configure when your daily briefing runs: 'set daily briefing to 7:30am' or 'I want my morning briefing at 8am'. The briefing includes weather, appointments, tasks, and reminders. Disable with 'turn off daily briefing'."
+    },
+    {
+      "id": "profile_units_preference",
+      "text": "Set your preferred units: metric (kilometres, Celsius, kilograms) or imperial (miles, Fahrenheit, pounds). Belgium uses metric by default. Anora converts units in responses based on your preference."
+    },
+    {
+      "id": "profile_accessibility",
+      "text": "Anora supports accessibility needs: slower speech rate for hearing-impaired users, louder volume, simpler language for cognitive accessibility, and voice-only operation for visually impaired users. All interactions work without a screen."
+    },
+    {
+      "id": "profile_notification_preferences",
+      "text": "Control which notifications Anora announces: medication reminders (always on for safety), smart home alerts, task deadlines, weather warnings, garbage collection reminders. Enable or disable each category individually."
+    },
+    {
+      "id": "profile_quiet_hours",
+      "text": "Set quiet hours to prevent Anora from making announcements: 'quiet hours from 11pm to 7am'. During quiet hours, only emergency alerts are spoken. All other notifications are queued for the next active period."
+    },
+    {
+      "id": "profile_voice_selection",
+      "text": "Choose Anora's voice: different TTS voices are available for each language. Say 'change voice' to hear options. Voice characteristics include pitch, speed, and style. Select the voice that is most pleasant and clear for you."
+    },
+    {
+      "id": "profile_timezone",
+      "text": "Anora uses the Belgian timezone (CET/CEST) by default. If you travel, say 'set timezone to London' or 'I am in New York now' to adjust. Reminders and briefings follow the active timezone."
+    },
+    {
+      "id": "profile_family_roles",
+      "text": "Family members can have roles: admin (full access), adult (standard access), child (restricted access), and guest (limited access). Admins can manage other users and configure system settings. Set roles with 'set Jan as admin'."
+    },
+    {
+      "id": "profile_data_export",
+      "text": "Export all your profile data with 'export my data' or 'download my profile'. Anora creates a zip file containing your settings, memories, health data, tasks, and notes. This supports GDPR data portability rights."
+    },
+    {
+      "id": "profile_initial_setup",
+      "text": "First-time setup asks for: your name, preferred language, location, and tone preference. These can all be changed later. The setup wizard helps new users configure Anora quickly without technical knowledge."
+    },
+    {
+      "id": "profile_speaker_recognition",
+      "text": "Anora can recognize different speakers by their voice characteristics. This allows automatic profile switching in multi-user households: Jan gets Jan's tasks and reminders, Marie gets Marie's. Voice enrollment takes about 30 seconds."
+    },
+    {
+      "id": "profile_appearance_age",
+      "text": "Profile settings adapt Anora's behaviour by user category: elderly users get slower speech, care features, and simpler language. Children get age-appropriate content filtering. Standard users get the full feature set."
+    },
+    {
+      "id": "profile_feedback",
+      "text": "Give feedback on Anora's responses: 'that was helpful', 'that was wrong', or 'I did not like that answer'. Feedback helps identify which skills and responses need improvement. All feedback is stored locally."
+    },
+    {
+      "id": "profile_birthday",
+      "text": "Set your birthday with 'my birthday is March 15' or 'I was born on 15 maart 1955'. Anora uses this for birthday greetings, age-appropriate health advice, and calculating age when needed for medical reference ranges."
+    },
+    {
+      "id": "profile_emergency_contacts",
+      "text": "Store emergency contacts in your profile: 'my emergency contact is Marie, 0477 12 34 56'. Multiple contacts can be added. In emergencies, Anora can quickly display or announce emergency contact information."
+    },
+    {
+      "id": "profile_medical_contacts",
+      "text": "Store your doctor and pharmacy details: 'my doctor is Dr. Janssen at 011 22 33 44' or 'my pharmacy is Apotheek Centrum'. These contacts are used in health emergencies and when Anora suggests calling a healthcare provider."
+    },
+    {
+      "id": "profile_allergies",
+      "text": "Record allergies in your profile: 'I am allergic to penicillin' or 'I have a nut allergy'. Allergies are flagged in health-related responses and can be included in emergency information. Update with 'remove my penicillin allergy'."
+    },
+    {
+      "id": "profile_dietary_preferences",
+      "text": "Set dietary preferences: 'I am vegetarian', 'I follow a low-sodium diet', or 'I am lactose intolerant'. These preferences influence recipe suggestions and nutritional advice. Multiple dietary constraints can be stored."
+    },
+    {
+      "id": "profile_interests",
+      "text": "Tell Anora about your interests: 'I like gardening', 'I enjoy cycling', 'I am interested in history'. Interests help personalize daily briefings, small talk, and proactive suggestions relevant to your hobbies."
+    },
+    {
+      "id": "profile_mobility_status",
+      "text": "Indicate mobility level if relevant: 'I use a walker', 'I have limited mobility', 'I am in a wheelchair'. This information helps Anora tailor health advice, exercise suggestions, and accessibility-related features."
+    },
+    {
+      "id": "profile_hearing_status",
+      "text": "If you have hearing difficulties, tell Anora: 'I am hard of hearing' or 'I have hearing loss in my left ear'. Anora adjusts: louder default volume, slower speech rate, and preference for visual/text output where possible."
+    },
+    {
+      "id": "profile_vision_status",
+      "text": "For users with vision impairments: 'I have low vision' or 'I am visually impaired'. Anora prioritizes voice output, speaks all information rather than displaying it, and provides extra audio cues for navigation and feedback."
+    },
+    {
+      "id": "profile_preferred_name",
+      "text": "Set how Anora addresses you: 'call me Oma' instead of your legal name. Anora uses your preferred name in all interactions. For formal settings, you can have a separate formal name: 'in formal mode call me Mevrouw Janssen'."
+    },
+    {
+      "id": "profile_address",
+      "text": "Store your home address: 'my address is Kerkstraat 15, 3580 Beringen'. The address is used for weather location, navigation starting point, and local services lookup. Say 'what is my address' to verify stored information."
+    },
+    {
+      "id": "profile_postal_code",
+      "text": "Your postal code determines local services: pharmacy on-call schedule, garbage collection, local weather station, and municipality services. Set it with 'my postal code is 3580' or it is derived from your gemeente setting."
+    },
+    {
+      "id": "profile_household_size",
+      "text": "Indicate your household size: 'I live alone', 'we are a family of four', or 'I live with my partner'. This helps Anora tailor care features — for users living alone, check-in features become more important."
+    },
+    {
+      "id": "profile_pet_info",
+      "text": "Add pet information: 'I have a dog named Max' or 'I have two cats'. Pet info helps with reminders for vet appointments, feeding schedules, and medication. Anora can set recurring pet care reminders."
+    },
+    {
+      "id": "profile_car_info",
+      "text": "Store vehicle details: 'my car is a VW Golf, licence plate 1-ABC-234'. Useful for reminders about car inspection (autokeuring), insurance renewal, road tax, and maintenance schedules. Say 'when is my car inspection due'."
+    },
+    {
+      "id": "profile_work_schedule",
+      "text": "Set your typical schedule: 'I work Monday to Friday, 9 to 5' or 'I am retired'. This helps Anora time reminders appropriately and avoid interruptions during work hours. Retired users get more flexible scheduling."
+    },
+    {
+      "id": "profile_custom_greeting",
+      "text": "Customize how Anora greets you: 'greet me with good morning sunshine' or 'use a simple hi'. The custom greeting is used at session start and in the daily briefing. Reset with 'use the default greeting'."
+    },
+    {
+      "id": "profile_response_detail_level",
+      "text": "Control response verbosity beyond tone: 'give me short answers' for minimal responses or 'explain things in detail' for comprehensive answers. This works alongside the expertise level to fine-tune how much information Anora provides."
+    },
+    {
+      "id": "profile_favourite_music",
+      "text": "Share music preferences: 'I like classical music', 'my favourite artist is Jacques Brel'. If integrated with a music service, Anora can play preferred genres. Music preferences also personalize small talk and suggestions."
+    },
+    {
+      "id": "profile_weather_preferences",
+      "text": "Customize weather reports: 'always include rain probability', 'I care about wind speed for cycling', or 'include UV index in summer'. Anora tailors weather briefings to the information you find most useful."
+    },
+    {
+      "id": "profile_news_preferences",
+      "text": "Set news interests: 'I want local Limburg news', 'show me tech news', or 'no sports news please'. If news briefing is enabled, Anora filters topics based on your preferences for the daily briefing."
+    },
+    {
+      "id": "profile_tts_voice_speed",
+      "text": "Fine-tune speech speed on a scale: 'set speech speed to 80 percent' for slower delivery or 'speech speed 120 percent' for faster. Default is 100 percent. The exact speed setting is stored in your profile for consistent behaviour."
+    },
+    {
+      "id": "profile_confirm_actions",
+      "text": "Toggle action confirmation: 'always confirm before executing' makes Anora ask for approval before every action. 'Skip confirmations' lets Anora execute commands immediately. Default is to confirm destructive actions and skip simple ones."
+    },
+    {
+      "id": "profile_data_deletion",
+      "text": "Delete your entire profile and associated data with 'delete my account' or 'remove all my data'. Anora asks for double confirmation before permanent deletion. This complies with GDPR right to erasure. Deletion is irreversible."
+    },
+    {
+      "id": "profile_backup_restore",
+      "text": "Profile data is included in system backups. If your profile becomes corrupted, it can be restored from the last backup. Say 'restore my profile from backup' to recover settings. Backups are stored locally in data/backups/."
+    },
+    {
+      "id": "profile_login_switch",
+      "text": "Switch between user profiles by saying 'this is Marie' or 'switch to Jan's profile'. Anora loads the appropriate settings, memories, and health data. Speaker recognition can automate this switch when voice profiles are enrolled."
+    },
+    {
+      "id": "profile_child_restrictions",
+      "text": "Child profiles have restrictions: no access to smart home controls, limited DNS changes, age-appropriate content only, and parental controls active. Parents (admin role) configure which features children can access."
+    },
+    {
+      "id": "profile_guest_mode",
+      "text": "Guest mode provides basic functionality without personal data access. Guests can ask general questions, check weather, and use timers but cannot access memories, health data, or smart home controls. Activate with 'switch to guest mode'."
+    },
+    {
+      "id": "profile_auto_language",
+      "text": "When auto language detection is enabled, Anora responds in whatever language you speak regardless of your profile setting. Disable with 'always respond in Dutch' to force a single language even when you mix languages."
+    },
+    {
+      "id": "profile_morning_routine",
+      "text": "Configure your morning routine: 'my morning routine is weather, tasks, then medications'. Anora follows this order in your daily briefing. You can reorder, add, or remove briefing sections to match your preferred morning flow."
+    },
+    {
+      "id": "profile_evening_routine",
+      "text": "Set an evening routine: 'at 9pm give me tomorrow's overview and medication reminder'. Evening routines help prepare for the next day. Include task review, next-day weather, and medication reminders for a complete wind-down."
+    },
+    {
+      "id": "profile_contact_list",
+      "text": "Build a contact list in your profile: 'add Jan as a contact, phone 0477 11 22 33' or 'my daughter is Marie, 0478 44 55 66'. Contacts are used for calling, messaging reminders, and emergency features."
+    },
+    {
+      "id": "profile_important_dates",
+      "text": "Store important dates: 'remember that our anniversary is June 12', 'Jan's birthday is August 3'. Anora can remind you before these dates: 'remind me one week before Jan's birthday'. Dates are stored in the profile."
+    },
+    {
+      "id": "profile_insurance_info",
+      "text": "Store insurance details: 'my health insurance is CM' or 'my mutualiteit is Solidaris'. This helps Anora provide relevant healthcare advice and pharmacy reimbursement information specific to your insurance fund."
+    },
+    {
+      "id": "profile_blood_type",
+      "text": "Record your blood type: 'my blood type is A positive'. This is stored as emergency medical information. While Anora does not make medical decisions based on blood type, it can display this in emergency scenarios."
+    },
+    {
+      "id": "profile_current_medications",
+      "text": "List your medications in your profile: 'I take metformin 500mg twice daily'. Anora uses this for medication reminders and can flag potential interactions when new medications are added. Update with 'I stopped taking aspirin'."
+    },
+    {
+      "id": "profile_gp_appointment_preference",
+      "text": "Set your GP preferences: 'I prefer morning appointments' or 'my doctor has consultation on Tuesday and Thursday'. Anora uses this context when reminding you to schedule appointments or when discussing healthcare planning."
+    },
+    {
+      "id": "profile_transport_preference",
+      "text": "Set transport preferences: 'I drive a car', 'I use public transport', or 'I cycle everywhere'. This affects navigation suggestions, commute information, and travel time estimates provided by Anora."
+    },
+    {
+      "id": "profile_energy_provider",
+      "text": "Store your energy provider: 'my electricity provider is Engie' or 'I am with Luminus'. Anora can reference this when discussing energy tips, solar panel optimization, or comparing tariffs."
+    },
+    {
+      "id": "profile_smart_home_preferences",
+      "text": "Set smart home defaults in your profile: 'I like the lights at 70 percent brightness', 'my preferred temperature is 21 degrees'. These defaults are applied when you give unspecified commands like 'turn on the lights'."
+    },
+    {
+      "id": "profile_privacy_level",
+      "text": "Control your privacy level: 'maximum privacy' encrypts all data and minimizes logging. 'Standard privacy' keeps normal logging for debugging. 'Verbose mode' logs everything for development. Default is standard privacy."
+    },
+    {
+      "id": "profile_sleep_schedule",
+      "text": "Set your typical sleep schedule: 'I go to bed at 10:30pm and wake up at 7am'. Anora uses this for quiet hours, morning briefing timing, and sleep-related health tracking. Adjust with 'I go to bed later on weekends'."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Anora
+GenericName=Local Assistant
+Comment=Start Anora in GUI mode (browser interface + voice; host mic/voice stay off)
+# GUI mode: start-anora.sh --gui sets ANORA_GUI_MODE=1 so the host does not run
+# the wake-word mic listener or speak — the browser owns the voice (no fighting).
+Exec=bash -c 'cd /path/to/anora && bash start-anora.sh --gui'
+Path=/path/to/anora
+Icon=/path/to/anora/assets/anora_new.png
+Terminal=false
+Categories=Utility;AudioVideo;
+Keywords=anora;assistant;voice;
+StartupNotify=true

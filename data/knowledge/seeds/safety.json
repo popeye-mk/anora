@@ -1,0 +1,278 @@
+{
+  "domain": "safety",
+  "description": "Seed knowledge for the SafetyAgent — emergency procedures, scam detection, gas/fire/flood, panic button.",
+  "entries": [
+    {
+      "id": "safety_emergency_112",
+      "text": "In Belgium and the EU, the universal emergency number is 112. This connects to fire, ambulance, and police dispatch. Anora can help you call 112 by initiating the emergency protocol when you say 'help me' or 'emergency'."
+    },
+    {
+      "id": "safety_panic_button",
+      "text": "Anora has a panic button feature. Saying 'help me', 'I need help', or 'panic' triggers the emergency protocol: Anora confirms the emergency, can dial 112, alerts emergency contacts, captures a camera snapshot if available, and logs the event."
+    },
+    {
+      "id": "safety_scam_detection",
+      "text": "Anora can check if a message or phone call might be a scam. Say 'is this a scam' followed by the message. Common scam indicators include urgent payment requests, fake prize notifications, phishing links, impersonation of authorities, and requests to share PINs or passwords."
+    },
+    {
+      "id": "safety_scam_indicators",
+      "text": "Common scam warning signs: urgency and pressure to act fast, requests for personal data or bank details, too-good-to-be-true offers, grammatical errors and suspicious links, threats of legal action, and unsolicited contact claiming to be from banks or government."
+    },
+    {
+      "id": "safety_gas_leak",
+      "text": "If you smell gas: do not switch on lights or electrical devices, open windows, leave the house immediately, and call the gas emergency number. In Belgium, call Fluvius (gas emergency) at 0800 65 0 65 or 112. Anora can guide you through gas leak steps."
+    },
+    {
+      "id": "safety_fire_protocol",
+      "text": "In case of fire: alert everyone in the house, leave immediately without gathering belongings, close doors behind you to slow the spread, call 112 once safely outside, and do not re-enter the building. Anora logs fire emergencies and alerts contacts."
+    },
+    {
+      "id": "safety_flood_response",
+      "text": "During flooding: move to higher ground, turn off electricity at the main switch if safe, avoid walking through moving water, document damage for insurance, and call emergency services if trapped. In Belgium, contact your gemeente for sandbag distribution."
+    },
+    {
+      "id": "safety_carbon_monoxide",
+      "text": "Carbon monoxide (CO) is an odourless, colourless gas that can be lethal. Symptoms include headaches, dizziness, and nausea. If a CO detector sounds: open windows, leave the house, call 112. Have heating systems inspected annually."
+    },
+    {
+      "id": "safety_emergency_contacts",
+      "text": "Anora maintains a list of emergency contacts for each user. During an emergency, Anora can notify these contacts with a message including the situation and location. Set contacts with 'add emergency contact' and the person's name and phone number."
+    },
+    {
+      "id": "safety_elderly_fall",
+      "text": "If an elderly person falls, Anora's care system can detect distress via voice commands like 'I fell' or 'help me I'm on the floor'. The system triggers an alert to caregivers, logs the incident, and can initiate 112 if the person is injured or unresponsive."
+    },
+    {
+      "id": "safety_weather_warnings",
+      "text": "Anora can inform you about severe weather warnings for Belgium. Extreme heat, storms, ice, and flooding alerts are shared proactively. Say 'any weather warnings' to check the current status."
+    },
+    {
+      "id": "safety_home_security",
+      "text": "Anora supports home security awareness: door and window sensor monitoring, motion detection alerts from cameras, and automatic snapshot capture during emergencies. Ask 'are all windows closed' for a sensor status check."
+    },
+    {
+      "id": "safety_audit_logging",
+      "text": "All safety and emergency events are logged in the security audit trail. This includes emergency activations, scam checks performed, panic button presses, and sensor alerts. Review the log with 'show security events' or 'safety audit'."
+    },
+    {
+      "id": "safety_belgian_numbers",
+      "text": "Key Belgian emergency numbers: 112 (general emergency), 101 (police), 100 (fire and ambulance), 070 245 245 (Antigifcentrum/poison control), 0800 65 0 65 (Fluvius gas emergency), 1813 (suicide prevention line)."
+    },
+    {
+      "id": "safety_phishing_email_signs",
+      "text": "Phishing email red flags: sender address does not match the company, generic greeting instead of your name, spelling and grammar errors, urgent tone demanding immediate action, suspicious links that do not match the claimed website, and requests for passwords or bank details."
+    },
+    {
+      "id": "safety_belgian_bank_fraud",
+      "text": "Belgian banks like KBC, Belfius, BNP Paribas Fortis, ING, and Argenta will NEVER ask for your PIN, password, or card reader codes via email, SMS, or phone. If someone claims to be your bank and asks for these, it is a scam. Contact your bank directly using the number on your card."
+    },
+    {
+      "id": "safety_itsme_scam_warning",
+      "text": "Itsme, the Belgian digital identity app, will NEVER send links via SMS or email asking you to re-verify or update your account. Any message with a link claiming to be from itsme is a phishing attempt. Only use the official itsme app."
+    },
+    {
+      "id": "safety_phone_scam_tactics",
+      "text": "Common phone scam tactics: claiming to be police or tax authority, tech support scams saying your computer is infected, fake lottery winnings requiring a fee, romance scams building trust over weeks before asking for money, and investment scams promising guaranteed high returns."
+    },
+    {
+      "id": "safety_social_engineering",
+      "text": "Social engineering manipulates people into giving up information or money. Techniques include pretexting (fake scenario), baiting (tempting offer), tailgating (following into secure areas), and quid pro quo (offering help in exchange for information). Always verify identity independently."
+    },
+    {
+      "id": "safety_safe_online_shopping",
+      "text": "Safe online shopping: check for HTTPS and padlock icon, use trusted payment methods (Bancontact, credit card with buyer protection), be wary of prices far below market value, check seller reviews, never pay by bank transfer to unknown sellers."
+    },
+    {
+      "id": "safety_password_security",
+      "text": "Strong password guidelines: minimum 12 characters, mix of upper and lowercase, numbers, and symbols. Use a different password for each account. Consider a password manager. Never share passwords via email or message. Enable two-factor authentication where available."
+    },
+    {
+      "id": "safety_safeonweb_be",
+      "text": "Safeonweb.be is the Belgian government cybersecurity awareness platform. Forward suspicious emails to verdacht@safeonweb.be for analysis. The site provides current scam alerts and prevention tips specific to Belgium."
+    },
+    {
+      "id": "safety_power_outage_response",
+      "text": "During a power outage: check if your circuit breaker tripped, check if neighbours are also affected (area outage), call Fluvius at 078 35 35 00 for Belgian electricity emergencies. Keep a flashlight accessible and avoid opening the freezer to preserve food."
+    },
+    {
+      "id": "safety_first_aid_basics",
+      "text": "Basic first aid: for burns, cool under running water for 20 minutes. For cuts, apply pressure with clean cloth. For choking, perform the Heimlich manoeuvre. For suspected heart attack, call 112 and give aspirin if not allergic. CPR: 30 compressions, 2 breaths."
+    },
+    {
+      "id": "safety_child_safety_online",
+      "text": "Protect children online: use parental controls, discuss online safety openly, monitor screen time, teach them never to share personal information with strangers, and be aware of cyberbullying signs. Belgian helpline for children: 102 (Kindertelefoon) or 103 (Ecoute-Enfants)."
+    },
+    {
+      "id": "safety_medication_poisoning",
+      "text": "If someone accidentally takes too much medication or the wrong medication: call the Antigifcentrum immediately at 070 245 245 (24/7, free). Do not induce vomiting unless specifically instructed. Keep the medication packaging for identification."
+    },
+    {
+      "id": "safety_home_fire_prevention",
+      "text": "Fire prevention: install smoke detectors on every floor (mandatory in Flanders and Brussels), test monthly, replace batteries yearly. Never leave cooking unattended. Keep a fire blanket in the kitchen. Have an escape plan and practice it with family."
+    },
+    {
+      "id": "safety_identity_theft_response",
+      "text": "If you suspect identity theft: contact your bank immediately to freeze accounts, file a police report, report to Card Stop (078 170 170) to block bank cards, check and monitor your credit report, change passwords on all accounts."
+    },
+    {
+      "id": "safety_road_accident_steps",
+      "text": "After a road accident in Belgium: ensure safety first (warning triangle at 30m), call 112 if injured, exchange insurance details (green card), fill in the European accident statement (aanrijdingsformulier), take photos. Do not admit fault at the scene."
+    },
+    {
+      "id": "safety_earthquake_response",
+      "text": "Belgium occasionally has minor earthquakes (Limburg mining area). During an earthquake: drop, cover (under sturdy furniture), and hold on. After: check for gas leaks, avoid damaged buildings. Major earthquakes are rare in Belgium but preparedness matters."
+    },
+    {
+      "id": "safety_storm_preparation",
+      "text": "Before a storm in Belgium: secure loose outdoor items, park away from trees, charge devices, close windows and shutters. During: stay indoors, away from windows. After: watch for fallen power lines, report damage to your insurance and gemeente."
+    },
+    {
+      "id": "safety_ice_snow_safety",
+      "text": "Winter ice and snow safety in Belgium: wear shoes with grip, walk with short steps on ice, keep paths salted or sanded (homeowner responsibility in many gemeenten), drive slowly with winter tyres, keep distance on icy roads."
+    },
+    {
+      "id": "safety_swimming_water_safety",
+      "text": "Water safety: never swim alone, supervise children constantly near water, learn to recognize drowning (it is silent, not splashing), do not swim after drinking alcohol. Belgian drowning prevention: 1680 (general info number) or 112 for emergencies."
+    },
+    {
+      "id": "safety_food_safety_basics",
+      "text": "Food safety: wash hands before cooking, separate raw meat from other foods, cook meat to safe temperatures (chicken 75°C, beef 63°C), refrigerate leftovers within 2 hours, check expiry dates. Food poisoning symptoms: nausea, vomiting, diarrhea within hours."
+    },
+    {
+      "id": "safety_choking_response",
+      "text": "Choking response: if person can cough, encourage coughing. If unable to breathe: stand behind, give 5 back blows between shoulder blades, then 5 abdominal thrusts (Heimlich). For infants: 5 back blows face-down on forearm, then 5 chest thrusts. Call 112 if not resolved."
+    },
+    {
+      "id": "safety_burn_treatment",
+      "text": "Burn first aid: cool under lukewarm running water for at least 20 minutes (not ice). Remove jewellery near burn. Cover with clean non-stick dressing. Do not pop blisters or apply butter or cream. Seek medical help for burns larger than a palm or on face, hands, or joints."
+    },
+    {
+      "id": "safety_allergic_reaction",
+      "text": "Severe allergic reaction (anaphylaxis) signs: swelling of throat or tongue, difficulty breathing, rapid heartbeat, dizziness, loss of consciousness. Use EpiPen if available (inject into outer thigh), call 112 immediately. Position person lying down with legs raised."
+    },
+    {
+      "id": "safety_heatstroke",
+      "text": "Heatstroke is a medical emergency. Signs: high body temperature (above 40°C), confusion, hot dry skin, rapid pulse. Action: call 112, move to cool area, remove excess clothing, cool with water (spray or wet towels), fan the person. Do not give fluids if unconscious."
+    },
+    {
+      "id": "safety_hypothermia_signs",
+      "text": "Hypothermia occurs when body temperature drops below 35°C. Signs: intense shivering (stops in severe cases), confusion, drowsiness, slurred speech. Action: move to warm area, remove wet clothing, warm gradually with blankets, give warm drinks if conscious. Call 112 for severe cases."
+    },
+    {
+      "id": "safety_electrical_safety",
+      "text": "Electrical safety: do not touch someone being electrocuted (switch off power first), do not use damaged cables or plugs, keep electrical devices away from water, use RCD (differentieelschakelaar) protection. Belgian homes should have a certificated electrical installation."
+    },
+    {
+      "id": "safety_belgian_civil_protection",
+      "text": "Belgian civil protection (civiele bescherming) handles large-scale emergencies: floods, industrial accidents, and natural disasters. The BE-Alert system sends text messages to phones in affected areas. Register your number at be-alert.be for location-based alerts."
+    },
+    {
+      "id": "safety_seveso_sites",
+      "text": "Belgium has Seveso sites — facilities handling large quantities of dangerous substances. Residents near Seveso sites receive information about risks and emergency procedures. Siren tests occur annually. If you hear a real siren: go inside, close doors and windows, follow media."
+    },
+    {
+      "id": "safety_nuclear_emergency",
+      "text": "Belgium has nuclear power plants (Doel, Tihange). In a nuclear emergency: go inside, close doors and windows and ventilation, take iodine tablets if instructed by authorities (distributed to residents within 20km), follow BE-Alert messages and official media."
+    },
+    {
+      "id": "safety_terrorist_threat",
+      "text": "Belgium uses the OCAM/OCAD threat level system (1-4). Level 3 (serious) and 4 (very serious) increase security measures. If caught in an attack: Run (escape if possible), Hide (find cover, silence phone), Tell (call 112 when safe). Follow police instructions."
+    },
+    {
+      "id": "safety_domestic_violence",
+      "text": "Domestic violence help in Belgium: call 1712 (Flemish violence helpline), police 101 for immediate danger, 112 for emergencies. Centres: CAW provides shelter and counselling. Violence is never the victim's fault. Help is confidential and free."
+    },
+    {
+      "id": "safety_child_abuse_reporting",
+      "text": "Suspected child abuse in Belgium: contact Vertrouwenscentrum Kindermishandeling (Flanders), SOS Enfants (Wallonia), or call 1712. Teachers, doctors, and care workers have reporting obligations. Anonymous reporting is possible. The child's safety is the priority."
+    },
+    {
+      "id": "safety_elder_abuse",
+      "text": "Elder abuse includes physical, emotional, financial exploitation and neglect. Warning signs: unexplained injuries, fear around certain people, sudden financial changes, withdrawal, poor hygiene. Report concerns to OCMW/CPAS or call 1712."
+    },
+    {
+      "id": "safety_workplace_accident",
+      "text": "Belgian workplace accident: employer must report to insurance within 8 days. Worker receives medical care covered by arbeidsongevallenverzekering. If unable to work, compensation is 90% of salary. Report all accidents, even minor ones, for legal protection."
+    },
+    {
+      "id": "safety_bicycle_safety",
+      "text": "Bicycle safety in Belgium: helmet recommended (mandatory for speed pedelecs), lights required after dark (white front, red rear), use bicycle lanes where available, signal turns, wear reflective clothing. Belgian cities are investing in separated cycle paths."
+    },
+    {
+      "id": "safety_playground_safety",
+      "text": "Playground safety for children: supervise according to age, check equipment for damage, ensure surface under equipment is soft (rubber, sand), teach children to take turns, check for hot metal surfaces in summer. Report broken equipment to the gemeente."
+    },
+    {
+      "id": "safety_gas_boiler_maintenance",
+      "text": "Belgian law requires annual gas boiler maintenance (onderhoud). In Flanders, a heating audit (verwarmingsaudit) is also needed periodically. Regular maintenance prevents carbon monoxide leaks, improves efficiency, and is required for insurance validity."
+    },
+    {
+      "id": "safety_chimney_fire",
+      "text": "Chimney fire prevention: have chimney swept annually (schoorsteenveger), burn only dry wood, do not burn treated wood or plastic, install a chimney cap. Signs of chimney fire: roaring sound, dense smoke, intense heat. Call 112, get everyone out."
+    },
+    {
+      "id": "safety_insurance_basics",
+      "text": "Essential Belgian insurance: car insurance (BA, mandatory), fire insurance (brandverzekering, covers home damage including water and storm), familiale (personal liability), hospitalisatieverzekering (hospital supplements). Review coverage annually."
+    },
+    {
+      "id": "safety_smoke_detector_law",
+      "text": "Smoke detectors are mandatory in Flanders (all homes must have them on each floor) and Brussels (rental properties). In Wallonia, mandatory for rentals. Test monthly by pressing the button. Replace batteries yearly and the entire detector every 10 years."
+    },
+    {
+      "id": "safety_radon_gas",
+      "text": "Radon is a naturally occurring radioactive gas that seeps from the ground into buildings. Southern Belgium (Wallonia, especially Ardennes) has higher radon levels. Test with a radon detector. Mitigation: seal cracks in floors, improve ventilation. FANC/AFCN provides free test kits."
+    },
+    {
+      "id": "safety_asbestos_awareness",
+      "text": "Many Belgian buildings built before 1998 contain asbestos. Do NOT disturb asbestos materials (drilling, breaking). It causes lung cancer and mesothelioma. For removal, hire a certified company. Flanders has an asbestos inventory requirement for buildings via OVAM."
+    },
+    {
+      "id": "safety_lead_paint",
+      "text": "Houses built before 1970 may contain lead paint. Dangerous when deteriorating or during renovation (dust and chips). Especially harmful to young children (brain development). Test before renovating old homes. Professional removal is recommended."
+    },
+    {
+      "id": "safety_cyberbullying",
+      "text": "Cyberbullying includes harassment, threats, spreading rumours, or sharing private information online. In Belgium, cyberbullying can be prosecuted. Keep evidence (screenshots), report to the platform, tell a trusted adult, contact CHILD FOCUS (116 000) or police."
+    },
+    {
+      "id": "safety_sextortion_scam",
+      "text": "Sextortion scams claim to have intimate footage and demand payment (usually cryptocurrency). These are almost always fake. Do NOT pay. Do not click links. Report to police and forward the email to verdacht@safeonweb.be. Block the sender."
+    },
+    {
+      "id": "safety_qr_code_scam",
+      "text": "QR code scams place fake QR codes over legitimate ones (parking meters, menus). Scanning leads to phishing sites. Check the URL after scanning, verify it matches the expected website, do not enter payment details on unfamiliar sites."
+    },
+    {
+      "id": "safety_cpr_basics",
+      "text": "CPR for adults: call 112, push hard and fast on centre of chest (5-6 cm deep, 100-120 per minute), tilt head back to open airway, give 2 breaths after every 30 compressions. AED devices are in many Belgian public buildings. Continue until help arrives."
+    },
+    {
+      "id": "safety_aed_locations",
+      "text": "Automated External Defibrillators (AEDs) are placed in many Belgian public locations: train stations, sports halls, shopping centres, and some businesses. The AED gives voice instructions. Anyone can use one. Call 112 — the dispatcher can guide you to the nearest AED."
+    },
+    {
+      "id": "safety_poisonous_plants",
+      "text": "Common poisonous plants in Belgian gardens: foxglove (vingerhoedskruid), lily of the valley (lelietje-van-dalen), yew (taxus), monkshood (monnikskap). Keep children and pets away. If ingested, call Antigifcentrum: 070 245 245 with the plant if possible."
+    },
+    {
+      "id": "safety_tick_bite",
+      "text": "Ticks in Belgium can carry Lyme disease. After outdoor activities, check body for ticks. Remove with fine tweezers, pulling straight up. Disinfect the area. Watch for expanding red ring around the bite (erythema migrans) for weeks — see a doctor if it appears."
+    },
+    {
+      "id": "safety_wasp_bee_sting",
+      "text": "Wasp and bee sting first aid: remove stinger (scrape sideways), apply cold compress, take antihistamine for swelling. Allergic reaction (anaphylaxis): difficulty breathing, swelling of face and throat — use EpiPen and call 112 immediately."
+    },
+    {
+      "id": "safety_mushroom_poisoning",
+      "text": "Never eat wild mushrooms unless identified by an expert. Belgium has deadly species (death cap/groene knolamaniet). Symptoms may appear 6-12 hours after eating. If suspected: call Antigifcentrum (070 245 245), bring mushroom samples to the hospital."
+    },
+    {
+      "id": "safety_evacuation_plan",
+      "text": "Every household should have an evacuation plan: identify two exits per room, designate a meeting point outside, practice the plan twice a year, keep important documents accessible, prepare an emergency kit (water, torch, medications, phone charger, first aid kit)."
+    },
+    {
+      "id": "safety_emergency_kit",
+      "text": "Emergency kit essentials: water (2L per person per day for 3 days), non-perishable food, torch and batteries, first aid kit, medications, phone charger or power bank, warm blankets, copies of important documents, cash, whistle. Store in an accessible location."
+    }
+  ]
+}

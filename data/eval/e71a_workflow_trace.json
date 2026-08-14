@@ -1,0 +1,44 @@
+[
+  {
+    "query": "Add a task: buy groceries tomorrow",
+    "label": "task",
+    "raw_skill_output": null,
+    "raw_agent_id": "(coordinator returned None — routed via LLM)",
+    "raw_skill_id": null,
+    "raw_is_definitive": false,
+    "final_response": "Something went wrong running that command. The error has been logged.",
+    "final_agent_id": "workflow",
+    "final_skill_id": "taskadd",
+    "final_is_definitive": false,
+    "unchanged": false,
+    "verdict": "UNKNOWN — coordinator did not handle; LLM path used"
+  },
+  {
+    "query": "Remind me to call the dentist at 3pm",
+    "label": "reminder",
+    "raw_skill_output": null,
+    "raw_agent_id": "(coordinator returned None — routed via LLM)",
+    "raw_skill_id": null,
+    "raw_is_definitive": false,
+    "final_response": "Use time like 17:30",
+    "final_agent_id": "workflow",
+    "final_skill_id": "remind",
+    "final_is_definitive": false,
+    "unchanged": false,
+    "verdict": "UNKNOWN — coordinator did not handle; LLM path used"
+  },
+  {
+    "query": "Take a note: meeting agenda for Friday",
+    "label": "note",
+    "raw_skill_output": null,
+    "raw_agent_id": "(coordinator returned None — routed via LLM)",
+    "raw_skill_id": null,
+    "raw_is_definitive": false,
+    "final_response": "Something went wrong running that command. The error has been logged.",
+    "final_agent_id": "workflow",
+    "final_skill_id": "note",
+    "final_is_definitive": false,
+    "unchanged": false,
+    "verdict": "UNKNOWN — coordinator did not handle; LLM path used"
+  }
+]
